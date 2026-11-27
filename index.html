@@ -191,8 +191,8 @@ main{flex:1;overflow-y:auto;padding:24px;}
 }
 .btn-primary{background:var(--navy);color:#fff;}
 .btn-primary:hover{background:var(--navy-2);}
-.btn-green{background:var(--green);color:#fff;}
-.btn-green:hover{background:#268a4f;}
+.btn-green{background:var(--navy);color:#fff;}
+.btn-green:hover{background:var(--navy-2);}
 .btn-ghost{background:var(--grey);color:var(--ink);border:1.5px solid var(--grey-line);}
 .btn-ghost:hover{background:#e8edf1;}
 .btn-danger{background:var(--red-bg);color:var(--red);border:1.5px solid #f3c5cd;}
@@ -223,7 +223,7 @@ main{flex:1;overflow-y:auto;padding:24px;}
 }
 .tab.active{border-color:var(--navy);color:var(--navy);background:var(--navy-soft);}
 .tab.active .tn{background:var(--navy);color:#fff;}
-.tab.done .tn{background:var(--green);color:#fff;}
+.tab.done .tn{background:var(--navy);color:#fff;}
 
 /* ===== Tables ===== */
 table{width:100%;border-collapse:collapse;}
@@ -792,6 +792,78 @@ body.fh-open{overflow:visible}
 .fh-reuse{display:flex;gap:10px;align-items:center;background:var(--navy-soft);border-radius:10px;padding:12px;margin:0 0 14px;font-size:14px;cursor:pointer}
 .fh-reuse input{width:24px;height:24px;flex:none}
 .fh-sheet select,.fh-sheet input,.fh-sheet textarea{font-size:16px}
+/* ===== RC5.5 fotos + send ===== */
+.ph-ov{position:fixed;inset:0;z-index:250;background:#14181f;display:flex;flex-direction:column;color:#fff}
+.ph-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--navy)}
+.ph-back{flex:0 0 auto;background:#fff;color:var(--navy);font-weight:700;border:0;border-radius:10px;min-height:48px;padding:0 16px;font-size:16px;cursor:pointer}
+.ph-count{flex:1;text-align:center;font-size:14px}
+.ph-b{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;min-height:48px;min-width:48px;font-size:18px;cursor:pointer}
+.ph-b:disabled{opacity:.35}
+.ph-stage{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;touch-action:pan-x pan-y pinch-zoom}
+.ph-stage img{max-width:100%;max-height:100%;object-fit:contain}
+.ph-stage.zoom{display:block}.ph-stage.zoom img{max-width:none;max-height:none;width:220%}
+.ph-foot{background:#fff;color:var(--ink,#111);padding:10px 12px}
+.ph-meta{font-size:12px;color:var(--grey-mid);margin-bottom:6px}
+.ph-cap{width:100%;font-size:16px;min-height:44px;border:1px solid #c5d0dc;border-radius:10px;padding:0 12px;margin-bottom:8px}
+.ph-capro{font-size:14px;margin-bottom:8px}
+.ph-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.ph-nav .ph-b{background:var(--navy-soft);color:var(--navy);border-color:#b9cde3}
+.ph-ask{font-size:13px;flex:1;min-width:120px}
+.ph-rep{cursor:pointer;margin:0}
+.ph-t{cursor:pointer;position:relative}.ph-tc{position:absolute;right:2px;bottom:2px;font-size:11px}
+.ph-add{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:64px;border:2px dashed #9fb4cc;border-radius:10px;background:var(--navy-soft);color:var(--navy);font-size:16px;cursor:pointer}
+.ph-step-add{display:flex;gap:8px;margin-left:auto}
+.ph-step-add label{min-width:48px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #b9cde3;border-radius:10px;background:var(--navy-soft);font-size:16px;cursor:pointer}
+.send-sheet{max-width:720px}.send-opts{display:flex;flex-direction:column;gap:8px}
+.fh-ready{font-size:13px;background:var(--navy-soft);border-radius:8px;padding:8px 10px;margin:6px 0}
+#sd_to.bad{border-color:var(--red);background:#fdecef}
+.send-sheet textarea{width:100%}
+
+.konk-status{font-size:13px;font-weight:700;padding:8px 10px;border-radius:8px;margin:6px 0}
+.konk-status.warn{background:#FFF4D6;color:#8A5A00;border:1px solid #E8C566}
+.konk-status.ok{background:#E3F5EA;color:#1F7A44;border:1px solid #8FD0A8}
+.konk-box textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--grey-light,#cfd6dc);border-radius:8px;margin-bottom:8px}
+
+/* ===== RC5.5 layoutoptimering ===== */
+.fh-mk,.fh-i{min-height:44px}
+.fh-i{min-width:44px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.home{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:18px;padding-top:4px}
+.home-brand{position:relative;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #dfe6ee;border-radius:16px;padding:16px 20px;text-decoration:none;min-height:76px;box-shadow:var(--shadow)}
+.home-brand img{height:44px;max-width:80%;object-fit:contain}
+.home-brand-ext{position:absolute;right:12px;top:10px;color:#7b8794;display:flex}
+.home-brand:hover{border-color:var(--accent)}
+.home-actions{display:flex;flex-direction:column;gap:12px}
+.home-primary{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:88px;border:0;border-radius:16px;background:var(--navy);color:#fff;font:700 22px 'Oswald',sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 18px rgba(0,48,95,.28)}
+.home-primary:hover{background:var(--navy-2)}
+.home-primary .hi{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.14)}
+.home-secondary{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:12px 18px;border:2px solid var(--navy);border-radius:16px;background:#fff;color:var(--navy);cursor:pointer;text-align:left;font:inherit}
+.home-secondary .ht{display:flex;flex-direction:column;gap:2px}.home-secondary b{font-size:17px}.home-secondary small{font-size:13px;color:var(--grey-mid)}
+.home-secondary .hi{display:flex;color:var(--navy)}
+.home-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.home-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;padding:12px;border:1px solid #dfe6ee;border-radius:16px;background:#fff;color:var(--navy);font:600 15px inherit;font-family:inherit;text-align:center;cursor:pointer;box-shadow:var(--shadow)}
+.home-tile:hover{border-color:var(--accent);background:var(--navy-soft)}
+.home-tile .hi{display:flex;color:var(--navy)}
+.home-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 10px}
+.home-foot .system-link-btn{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;color:#7b8794;font-size:13px;padding:10px 6px;margin:0!important;cursor:pointer;min-height:44px}
+.home-ext{display:inline-flex;align-items:center;gap:6px;color:var(--navy);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.home-ext-i{display:inline-flex}
+@media(min-width:900px){.home{max-width:640px}}
+/* eftersynsbar */
+.insp-ctx{position:sticky;top:0;z-index:15;margin:0 0 16px;padding:12px 16px 10px;background:var(--navy);color:#fff;border-radius:14px;border-bottom:3px solid var(--accent);box-shadow:0 4px 14px rgba(0,48,95,.25)}
+.ctx-l1{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ctx-cust{font-size:17px;letter-spacing:.02em}
+.ctx-st{font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.14);color:#fff}
+.ctx-st.closed{background:var(--accent);color:var(--navy)}
+.ctx-l2{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:flex-end;margin-top:6px}
+.ctx-i{display:flex;flex-direction:column;font-size:14px;font-weight:600;min-width:0}
+.ctx-i i{font-style:normal;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);font-weight:700}
+.ctx-cp{flex:1 1 150px}
+.ctx-next{margin-left:auto;min-height:40px;padding:6px 14px;border:1.5px solid var(--accent);border-radius:10px;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+@media(max-width:600px){.insp-ctx{margin:0 0 12px;padding:10px 14px 8px}}
+.photo-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.photo-actions .photo-capture-primary{margin:0;min-height:130px;padding:14px 8px}
+.photo-actions .photo-lib{background:#fff;border-color:var(--navy);border-style:solid;color:var(--navy)}
 </style>
 </head>
 <body>
@@ -1246,7 +1318,7 @@ function render(){
   const v = document.getElementById('view');
   window.scrollTo(0,0);
   switch(state.view){
-    case 'home': setCrumb(''); v.innerHTML = renderHome(); break;
+    case 'home': setCrumb('',false); v.innerHTML = renderHome(); break;
     case 'newInspection': setCrumb('Start nyt eftersyn'); v.innerHTML = renderNewInspectionForm(); break;
     case 'openList': setCrumb('Fortsæt eftersyn'); v.innerHTML = renderOpenList(); break;
     case 'wizard': setCrumb(getInspection(state.currentInspectionId)?.customerName + ' · Eftersyn'); v.innerHTML = renderWizard(); break;
@@ -1278,37 +1350,36 @@ function getInspection(id){ return DB.inspections.find(i=>i.id===id); }
 /* =========================================================
    HOME
 ========================================================= */
+const ICO={
+  play:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>',
+  folder:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+  doc:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+  book:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  ext:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>'
+};
+const REOLER_URL='https://reoler-as.dk/';
 function renderHome(){
   const open = DB.inspections.filter(i=>i.status==='open');
   return `
-  <div class="home-hero">
-    <div>
-      <h1>ReolScan</h1>
-      <p>Professionelle reoleftersyn</p>
+  <div class="home">
+    <a class="home-brand" id="homeLogoLink" href="${REOLER_URL}" target="_blank" rel="noopener noreferrer" title="Åbner Reoler A/S' hjemmeside i en ny fane" aria-label="Reoler A/S — åbner hjemmesiden i en ny fane">
+      <img src="${BRAND.files.light}" alt="Reoler A/S" onerror="this.onerror=null;this.src=brandFallback('logoLight')">
+      <span class="home-brand-ext">${ICO.ext}</span>
+    </a>
+    <div class="home-actions">
+      <button class="home-primary" id="homeNew" onclick="state.view='newInspection';render()"><span class="hi">${ICO.play}</span><span>Nyt eftersyn</span></button>
+      ${open.length?`<button class="home-secondary" id="homeContinue" onclick="state.view='openList';render()"><span class="hi">${ICO.folder}</span><span class="ht"><b>Fortsæt eftersyn</b><small>${open.length} i gang — ${esc(open[0].customerName)}</small></span></button>`:''}
+      <div class="home-row">
+        <button class="home-tile" id="homeReports" onclick="state.view='reports';render()"><span class="hi">${ICO.doc}</span><span>Tidligere eftersyn og rapporter</span></button>
+        <button class="home-tile" id="homeHelp" onclick="state.view='fagligHjaelp';render()"><span class="hi">${ICO.book}</span><span>Faglig hjælp</span></button>
+      </div>
     </div>
-  </div>
-
-  <div class="tile-grid worktool-grid">
-    <div class="tile accent worktool-tile" onclick="state.view='newInspection';render()">
-      <div class="icon">▶</div>
-      <h3>Start reoleftersyn</h3>
+    <div class="home-foot">
+      <button class="system-link-btn" id="homeSystem" onclick="openAdminPinPrompt()">${ICO.lock}<span>System</span></button>
+      <a class="home-ext" id="homeSiteLink" href="${REOLER_URL}" target="_blank" rel="noopener noreferrer">Besøg Reoler A/S <span class="home-ext-i">${ICO.ext}</span><span class="sr-only"> (åbner i ny fane)</span></a>
     </div>
-    <div class="tile worktool-tile" onclick="state.view='openList';render()">
-      <div class="icon">📂</div>
-      <h3>Fortsæt eftersyn</h3>
-      ${open.length?`<p>${open.length} igangværende${open.length===1?'':'e'}${open[0]?' — '+esc(open[0].customerName):''}</p>`:''}
-    </div>
-    <div class="tile worktool-tile" onclick="state.view='reports';render()">
-      <div class="icon">📄</div>
-      <h3>Eftersynsrapporter</h3>
-    </div>
-  </div>
-
-  <div class="system-link-row">
-    <button class="system-link-btn" onclick="state.view='fagligHjaelp';render()">📘 Faglig hjælp</button>
-    <button class="system-link-btn" style="margin-left:10px" onclick="openAdminPinPrompt()">🔒 System</button>
-  </div>
-  `;
+  </div>`;
 }
 
 /* =========================================================
@@ -1531,6 +1602,45 @@ const WIZARD_TABS = [
   {key:'afslut', n:6, label:'Afslut'}
 ];
 
+/* ---- Eftersynsbar: kunde, hal, reol, kontrolpunkt og status — altid synlig under eftersynet ---- */
+function ctxData(insp,f){
+  const reolId = f ? (f.reolId||'') : ((state.fhReol && insp.reoler.some(r=>r.id===state.fhReol)) ? state.fhReol : ((insp.reoler[0]||{}).id||''));
+  const r = insp.reoler.find(x=>x.id===reolId)||null;
+  const pts = ctrlPoints(insp); const cs = ctrlSummary(insp); const cl = insp.checklist||{};
+  const ck = f ? f.ctrlKey : (state.fhCur || ((pts.find(h=>!(cl[h.key]==='ok'||cl[h.key]==='fejl'||cl[h.key]==='ikr'))||{}).key));
+  const cp = pts.find(h=>h.key===ck);
+  return {reolId, hal:(r&&r.hal)||'', cp:cp?cp.label:'', next:!f&&!state.fhCur, cs, nReol:insp.reoler.length};
+}
+function inspCtxHtml(insp,f){
+  const d=ctxData(insp,f); const closed=insp.status==='closed';
+  const st = closed ? 'Afsluttet' : 'I gang · '+d.cs.done+'/'+d.cs.total+' kontrolleret · '+insp.skader.length+' skade'+(insp.skader.length===1?'':'r');
+  return `<div class="insp-ctx" id="inspCtx" data-reol="${esc(d.reolId)}">
+    <div class="ctx-l1"><b class="ctx-cust">${esc(insp.customerName)}</b><span class="ctx-st ${closed?'closed':'open'}">${esc(st)}</span></div>
+    <div class="ctx-l2">
+      <span class="ctx-i"><i>Lager/hal</i>${esc(d.hal||'—')}</span>
+      <span class="ctx-i"><i>Reol</i>${esc(d.reolId||'—')}</span>
+      <span class="ctx-i ctx-cp"><i>${d.next?'Næste kontrolpunkt':'Kontrolpunkt'}</i>${esc(d.cp||(d.cs.unc?'—':'Alle kontrolleret'))}</span>
+      ${(!f && !closed && d.nReol>1)?'<button class="ctx-next" onclick="ctxNextReol()">Næste reol ›</button>':''}
+    </div>
+  </div>`;
+}
+function ctxRefresh(){
+  const el=document.getElementById('inspCtx'); if(!el) return;
+  const insp=getInspection(state.currentInspectionId); if(!insp) return;
+  const f = state.view==='workScreen' ? state.workForm : null;
+  const tmp=document.createElement('div'); tmp.innerHTML=inspCtxHtml(insp,f); el.replaceWith(tmp.firstElementChild);
+}
+function curReolPrefill(){
+  const insp=getInspection(state.currentInspectionId); if(!insp) return undefined;
+  if(state.fhReol && insp.reoler.some(r=>r.id===state.fhReol)) return state.fhReol;
+  return insp.reoler.length===1 ? insp.reoler[0].id : undefined;
+}
+function ctxNextReol(){
+  const insp=getInspection(state.currentInspectionId); if(!insp||!insp.reoler.length) return;
+  const cur=ctxData(insp,null).reolId; const i=insp.reoler.findIndex(r=>r.id===cur);
+  state.fhReol=insp.reoler[(i+1)%insp.reoler.length].id; ctxRefresh();
+}
+
 function renderWizard(){
   const insp = getInspection(state.currentInspectionId);
   if(!insp) return emptyState('⚠️','Eftersyn ikke fundet','Gå tilbage til forsiden.');
@@ -1549,15 +1659,7 @@ function renderWizard(){
   }).join('');
 
   return `
-  <div class="wizard-head">
-    <div class="meta">
-      <h2>${esc(insp.customerName)}</h2>
-      <div class="sub">${esc(insp.address||'')} · CVR <span class="mono">${esc(insp.cvr||'—')}</span> · Inspektør ${esc(insp.inspector)} · ${fmtDate(insp.date)}
-      ${insp.status==='closed' ? `<br><span class="pill green" style="margin-top:6px">Afsluttet · Rapport ${esc(insp.reportNumber)}</span>`:''}
-      </div>
-    </div>
-    ${insp.status==='open' ? `<button class="topbtn primary" onclick="state.view='openList';render()">📂 Åbne eftersyn</button>`:''}
-  </div>
+  ${inspCtxHtml(insp,null)}
   <div class="tabbar">${tabs}</div>
   <div id="wizardContent">${renderWizardTab(insp)}</div>
   `;
@@ -2150,7 +2252,7 @@ function wizardSkader(insp){
     ${fhCtrlPanel(insp)}
     ${fhHistoryPanel(insp)}
     <div class="btn-row">
-      <button class="btn btn-green btn-lg" onclick="startWorkScreen()">📷 Ny skade</button>
+      <button class="btn btn-green btn-lg" onclick="startWorkScreen(curReolPrefill())">📷 Ny skade</button>
       <button class="btn btn-ghost" onclick="openBrochure(1)">📘 Faglig hjælp</button>
       <button class="btn btn-primary" onclick="setWizardTab('underskrift')">Næste: Underskrift →</button>
     </div>
@@ -2179,7 +2281,7 @@ function renderDmgCard(group, insp){
   const ids = arr.map(s=>s.id).join(',');
   return `
   <div class="dmg-card ${cls}">
-    <div class="thumb">${first.photos&&first.photos[0]?`<img src="${first.photos[0]}">`:'📷'}</div>
+    <div class="thumb">${(first.photos||[]).find(p=>!PH(p))?`<img src="${(first.photos||[]).find(p=>!PH(p))}">`:'📷'}</div>
     <div class="body">
       <div class="top">
         <div>
@@ -2199,7 +2301,7 @@ function renderDmgCard(group, insp){
         ${first.deadline?` · Deadline: <strong>${fmtDate(first.deadline)}</strong>`:''}
         ${first.udfortDato?` · Udført: <strong>${fmtDate(first.udfortDato)}</strong>`:''}
       </div>
-      ${first.photos&&first.photos.length>1?`<div class="photo-grid" style="margin-top:8px">${first.photos.slice(1).map(p=>`<div class="photo-thumb"><img src="${p}"></div>`).join('')}</div>`:''}
+      ${phCardPhotos(arr, insp)}
       ${first.photosAfter&&first.photosAfter.length?`<div class="meta" style="margin-top:6px;font-weight:700">Efter reparation:</div><div class="photo-grid" style="margin-top:4px">${first.photosAfter.map(p=>`<div class="photo-thumb"><img src="${p}"></div>`).join('')}</div>`:''}
       ${first.voiceNote?renderVoiceNoteSummary(first.voiceNote,false):''}
       <div class="btn-row" style="margin-top:10px">
@@ -2208,9 +2310,10 @@ function renderDmgCard(group, insp){
     </div>
   </div>`;
 }
-function removeSkadeGroup(idsStr){
+function removeSkadeGroup(idsStr, confirmed){
   const ids = idsStr.split(',');
   const insp = getInspection(state.currentInspectionId);
+  if(confirmed!==true){ const rows=insp.skader.filter(s=>ids.includes(s.id)); const n=rows[0]?(rows[0].photos||[]).filter(p=>!PH(p)).length:0; fhConfirm('Fjern skaden'+(n?' og dens '+n+' foto'+(n===1?'':'s'):'')+'? Det kan ikke fortrydes.','Ja, fjern',()=>removeSkadeGroup(idsStr,true)); return; }
   insp.skader = insp.skader.filter(s=>!ids.includes(s.id));
   saveDB(DB); render();
 }
@@ -2228,6 +2331,7 @@ function startWorkScreen(prefillReolId, ctrlKey){
   const insp = getInspection(state.currentInspectionId);
   state.workForm = {
     photos: [],
+    photoCaptions: [],
     locationMode: prefillReolId ? 'reolid' : 'reolid',
     reolId: prefillReolId || '',
     manualLocation: '',
@@ -2259,6 +2363,7 @@ function renderWorkScreen(){
   const hasAction = Object.values(f.actions).some(Boolean);
 
   let html = `<div class="work-screen">`;
+  html += inspCtxHtml(insp, f);
 
   html += `
     <div class="offline-pill" id="offlinePill">${navigator.onLine===false ? '🟢 Offline klar' : '🌐 Synkroniseret'}</div>
@@ -2281,8 +2386,12 @@ function renderWorkScreen(){
     <div class="step-done" onclick="workJumpToStep('photo')">
       <span class="step-done-check">✓</span>
       <div class="photo-grid" style="flex:1;margin:0">
-        ${f.photos.slice(0,4).map(p=>`<div class="photo-thumb" style="width:44px;height:44px"><img src="${p}"></div>`).join('')}
+        ${f.photos.slice(0,4).map((p,i)=>`<div class="photo-thumb" style="width:44px;height:44px" onclick="event.stopPropagation();fhPhotoOpen({kind:'work'},${i})"><img src="${p}"></div>`).join('')}
         ${f.photos.length>4?`<div class="meta">+${f.photos.length-4}</div>`:''}
+      </div>
+      <div class="ph-step-add" onclick="event.stopPropagation()">
+        <label aria-label="Tag flere fotos">📷＋<input type="file" accept="image/*" capture="environment" style="display:none" onchange="workAddPhoto(event)"></label>
+        <label aria-label="Vælg fra enhed">🖼＋<input type="file" accept="image/*" multiple style="display:none" onchange="workAddPhoto(event)"></label>
       </div>
     </div>`;
   }else{
@@ -2290,14 +2399,22 @@ function renderWorkScreen(){
     <div class="work-step active-step" id="step-photo">
       <div class="big-step-label">📷 Tag billede</div>
       ${f.photos.length ? `<div class="photo-grid" style="margin-bottom:12px">
-        ${f.photos.map((p,i)=>`<div class="photo-thumb" style="width:104px;height:104px"><img src="${p}"><button class="rm" onclick="event.stopPropagation();workRemovePhoto(${i})">✕</button></div>`).join('')}
+        ${f.photos.map((p,i)=>`<div class="photo-thumb ph-t" style="width:104px;height:104px" onclick="fhPhotoOpen({kind:'work'},${i})"><img src="${p}"><button class="rm" onclick="event.stopPropagation();workRemovePhoto(${i})">✕</button></div>`).join('')}
       </div>` : ''}
-      <label class="photo-capture-primary">
-        <span class="photo-capture-icon">📷</span>
-        <strong>${f.photos.length ? '+ Tilføj billede' : 'Tag billede'}</strong>
-        <span class="photo-capture-sub">${f.photos.length ? 'Nærbillede, oversigtsbillede eller ekstra dokumentation' : 'Oversigtsbillede af skadestedet'}</span>
-        <input type="file" accept="image/*" capture="environment" multiple style="display:none" onchange="workAddPhoto(event)">
-      </label>
+      <div class="photo-actions">
+        <label class="photo-capture-primary">
+          <span class="photo-capture-icon">📷</span>
+          <strong>${f.photos.length ? 'Tag endnu et foto' : 'Tag foto'}</strong>
+          <span class="photo-capture-sub">Åbner kameraet</span>
+          <input type="file" accept="image/*" capture="environment" multiple style="display:none" onchange="workAddPhoto(event)">
+        </label>
+        <label class="photo-capture-primary photo-lib">
+          <span class="photo-capture-icon">🖼</span>
+          <strong>Vælg fra enhed</strong>
+          <span class="photo-capture-sub">Eksisterende fotos</span>
+          <input type="file" accept="image/*" multiple style="display:none" onchange="workAddPhoto(event)">
+        </label>
+      </div>
     </div>`;
     html += `</div>`;
     return html;
@@ -2421,11 +2538,11 @@ function workJumpToStep(stepKey){
 }
 
 function workAddPhoto(e){
-  const files = Array.from(e.target.files);
-  let remaining = files.length;
+  const files = Array.from(e.target.files); e.target.value='';
+  let remaining = files.length; const f0 = state.workForm; f0.photoCaptions = f0.photoCaptions||[];
   files.forEach(file=>{
     compressImage(file, 1400, 0.72).then(data=>{
-      if(data) state.workForm.photos.push(data); else toast('Billedet kunne ikke læses');
+      if(data){ state.workForm.photos.push(data); state.workForm.photoCaptions.push(''); } else toast('Billedet kunne ikke læses');
       remaining--;
       if(remaining<=0){ render(); scrollToActiveStep(); }
     });
@@ -2437,7 +2554,7 @@ function scrollToActiveStep(){
     if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'start'});
   }, 80);
 }
-function workRemovePhoto(i){ state.workForm.photos.splice(i,1); render(); }
+function workRemovePhoto(i){ fhConfirm('Slet dette foto? Det kan ikke fortrydes.','Ja, slet foto',()=>{ const f=state.workForm; f.photos.splice(i,1); (f.photoCaptions||[]).splice(i,1); render(); }); }
 function workSetLocationMode(mode){ state.workForm.locationMode = mode; render(); }
 function workSetField(field, value){ state.workForm[field] = value; }
 function workSetReolId(reolId){
@@ -2516,7 +2633,9 @@ function workAISuggest(){
   };
   checked.forEach(t=>{ const x=suggestAction[t.key]; if(x) f.suggestActions[x]=true; });
 }
-function cancelWorkScreen(){
+function cancelWorkScreen(force){
+  const _f=state.workForm;
+  if(force!==true && _f && _f.photos && _f.photos.length){ fhConfirm('Annullér og kassér '+_f.photos.length+' ikke-gemt foto'+(_f.photos.length===1?'':'s')+'?','Ja, kassér fotos',()=>cancelWorkScreen(true)); return; }
   state.workForm=null;
   voiceState='idle'; state.voiceTranscript=''; state.voiceAudioData=null;
   state.view='wizard'; state.wizardTab='skader';
@@ -2541,6 +2660,7 @@ function saveAndNext(){
   const actionText = actionLabels.join(', ');
   const groupId = uid('grp');
   const photos = f.photos.length ? f.photos.slice() : [placeholderPhoto('#7C8A99','Intet foto')];
+  const photoCaps = f.photos.length ? (f.photoCaptions||[]).slice() : [];
 
   typeKeys.forEach(key=>{
     const typeDef = SKADE_TYPES.find(t=>t.key===key);
@@ -2558,6 +2678,7 @@ function saveAndNext(){
       kommentar: actionText,
       desc: f.desc || '',
       photos,
+      photoCaptions: photoCaps.slice(),
       photosAfter: [],
       voiceNote: f.voiceNote || null,
       date: insp.date || todayISO(),
@@ -2742,6 +2863,7 @@ function saveSkade(){
   if(val('m_status')==='Lukket' && !data.resolvedDate){ data.resolvedDate = data.udfortDato || todayISO(); }
   if(state.editingSkadeId){
     const idx = insp.skader.findIndex(s=>s.id===state.editingSkadeId);
+    { const _o=insp.skader[idx]; data.photoCaptions = (_o.photos&&_o.photos.length===data.photos.length) ? (_o.photoCaptions||[]) : []; }
     insp.skader[idx] = {...insp.skader[idx], ...data};
   }else{
     insp.skader.push({id:uid('sk'), ...data});
@@ -3147,10 +3269,12 @@ function wizardAfslut(insp){
         <div class="yellow"><strong>${counts.yellow}</strong><span>Gul</span></div>
         <div class="red"><strong>${counts.red}</strong><span>Rød</span></div>
       </div>
+      <div style="margin:8px 0">${fhMailBadge(insp.id)}</div>
       ${(()=>{const c=ctrlSummary(insp);return `<div class="fh-afslut ${c.unc?'warn':''}" style="margin:10px 0">Kontrolliste: ${c.done} af ${c.total} kontrolleret · ${c.unc} ikke kontrolleret</div>`;})()}
       ${vm?`<div class="completion-vurdering pill ${vm.pill}">${vm.emoji} ${vm.label}</div>`:''}
 
       <div class="completion-actions">
+        <button class="btn btn-primary completion-btn" onclick="openSendReport('${insp.id}')">📧 Send rapport til kunde</button>
         <button class="btn btn-green completion-btn" onclick="generatePDF('${insp.id}')">⬇️ Download PDF</button>
         <button class="btn btn-primary completion-btn share-btn" onclick="sharePDF('${insp.id}')">🔗 Del PDF</button>
         <button class="btn btn-ghost completion-btn" onclick="printReport('${insp.id}')">🖨️ Udskriv</button>
@@ -3162,7 +3286,7 @@ function wizardAfslut(insp){
       </div>
     </div>`;
   }
-  const ready = insp.reoler.length>0 && !!insp.vurdering;
+  const ready = insp.reoler.length>0 && !!insp.vurdering && !!(insp.konklusion&&insp.konklusion.approved);
   return `
   <div class="panel">
     <h2><span class="num">6</span> Afslut eftersyn</h2>
@@ -3181,12 +3305,19 @@ function wizardAfslut(insp){
         </div>`).join('')}
     </div>
 
+    <div class="field full konk-box" style="margin-top:18px">
+      <label>Eftersynets konklusion (til rapporten)</label>
+      <div id="konkStatus" class="konk-status ${konkState(insp).approved?'ok':'warn'}">${konkState(insp).approved?'✓ Konklusionen er gennemgået og godkendt af inspektøren.':'UDKAST — genereret ud fra dine registreringer. Gennemgå, ret og godkend den.'}</div>
+      <textarea id="konkText" rows="5" oninput="konkEdit(this.value)">${esc(konkState(insp).text)}</textarea>
+      <button class="btn btn-ghost" id="konkApprove" onclick="konkApprove()" ${konkState(insp).approved?'disabled':''}>${konkState(insp).approved?'✓ Godkendt':'✓ Godkend konklusion'}</button>
+      <p style="font-size:12px;color:var(--grey-mid);margin-top:6px">Konklusionen bygger på dine registreringer og din egen samlede vurdering. ReolScan konkluderer ikke selv, at et reolsystem er sikkert eller godkendt.</p>
+    </div>
+
     <p style="font-size:13px;color:var(--grey-mid);margin-top:14px">Ved afslutning genereres rapportnummer automatisk, næste eftersyn beregnes (+12 måneder), og eftersynet flyttes til <strong>Rapporter</strong>. Ingen data slettes.</p>
     <div class="btn-row">
-      <button class="btn btn-green btn-lg" onclick="finishInspection()" ${ready?'':'disabled'}>✅ Afslut eftersyn og generér rapport</button>
+      <button class="btn btn-green btn-lg" id="finishBtn" onclick="finishInspection()" ${ready?'':'disabled'}>✅ Afslut eftersyn og generér rapport</button>
     </div>
-    ${!ready?'<p style="font-size:12px;color:var(--red);margin-top:8px">Tilføj mindst én reol i Reolregister før afslutning.</p>':''}
-    ${insp.reoler.length>0 && !insp.vurdering ? '<p style="font-size:12px;color:var(--red);margin-top:8px">Vælg samlet vurdering for at afslutte — godkendelsen foretages af inspektøren, ikke af ReolScan.</p>':''}
+    <p id="finishHint" style="font-size:12px;color:var(--red);margin-top:8px">${esc(finishHint(insp))}</p>
   </div>`;
 }
 function selectVurdering(key){
@@ -3194,10 +3325,12 @@ function selectVurdering(key){
   insp.vurdering = key;
   saveDB(DB);
   document.querySelectorAll('#vurderingRow .tagclass').forEach(el=>el.classList.toggle('sel', el.dataset.cls===key));
+  konkRefresh();
 }
 function finishInspection(){
   const insp = getInspection(state.currentInspectionId);
   if(!insp.vurdering){ toast('Vælg samlet vurdering — den foretages af inspektøren'); return; }
+  if(!(insp.konklusion&&insp.konklusion.approved&&insp.konklusion.text)){ toast('Gennemgå og godkend eftersynets konklusion, før du afslutter'); return; }
   const closedCount = DB.inspections.filter(i=>i.status==='closed').length;
   insp.reportNumber = 'RS-'+ (new Date(insp.date)).getFullYear() + '-' + String(closedCount+1).padStart(4,'0');
   const next = new Date(insp.date);
@@ -3224,7 +3357,7 @@ function prepareReportMail(insp){
     subject: `Reoleftersyn ${insp.reportNumber} — ${c.name}`,
     body,
     date: todayISO(),
-    status: mc.autosend ? 'sendt' : 'klargjort'
+    status: 'klargjort'   // RC5.5: aldrig 'sendt' uden inspektørens egen bekræftelse
   });
 }
 
@@ -3277,22 +3410,6 @@ function sharePDF(inspId){
 /* sendReportMail — DORMANT i v1.0.
    SMTP/Microsoft 365-integration implementeres i v1.1.
    Funktionen bevares her som udgangspunkt for v1.1-implementering. */
-function sendReportMail(inspId){
-  const insp = getInspection(inspId);
-  const c = DB.customers.find(x=>x.id===insp.customerId);
-  if(!c){ toast('Kunde ikke fundet'); return; }
-  const mc = c.mailConfig || defaultMailConfig(c);
-  const subject = `Reoleftersyn ${insp.reportNumber} — ${c.name}`;
-  const body = (mc.template||'').replace('{RAPPORTNUMMER}', insp.reportNumber).replace('{DATO}', fmtDate(insp.date));
-  const mailto = `mailto:${encodeURIComponent(mc.email||c.email||'')}${mc.cc?'?cc='+encodeURIComponent(mc.cc)+'&':'?'}subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body+'\n\n(PDF-rapport vedhæftes manuelt — download via "Download PDF")')}`;
-  window.open(mailto, '_blank');
-  DB.mailLog = DB.mailLog || [];
-  const existing = DB.mailLog.find(m=>m.inspectionId===inspId);
-  if(existing){ existing.status='sendt'; }
-  else{ DB.mailLog.push({id:uid('mail'), customerId:c.id, inspectionId:inspId, to:mc.email||c.email||'', cc:mc.cc||'', subject, body, date:todayISO(), status:'sendt'}); }
-  saveDB(DB);
-  toast('Mailklient åbnet');
-}
 function renderReports(){
   const closed = DB.inspections.filter(i=>i.status==='closed').sort((a,b)=>b.date.localeCompare(a.date));
   if(!closed.length) return emptyState('📄','Ingen rapporter endnu','Afslut et eftersyn for at generere den første PDF-rapport.');
@@ -3316,6 +3433,8 @@ function renderReports(){
         <div class="btn-row" style="margin-top:0">
           <button class="btn btn-ghost" onclick="state.currentInspectionId='${i.id}';state.view='wizard';state.wizardTab='reoler';render()">Vis detaljer</button>
           <button class="btn btn-primary" onclick="generatePDF('${i.id}')">⬇️ Download PDF</button>
+          <button class="btn btn-green" onclick="openSendReport('${i.id}')">📧 Send rapport til kunde</button>
+          <span style="align-self:center">${fhMailBadge(i.id)}</span>
           <button class="btn btn-ghost share-btn" onclick="sharePDF('${i.id}')">🔗 Del PDF</button>
           <button class="btn btn-ghost" onclick="testQR('${i.id}')" title="Åbner rapporten på denne enhed">🔗 Test QR</button>
         </div>
@@ -4000,7 +4119,7 @@ function renderAIPlaceholder(){
       <div class="report-list-item"><div class="info"><h4>AI genkender reoler på tegning</h4><div class="meta">Foreslår pins for reoler og zoner ud fra uploadet tegning.</div></div></div>
       <div class="report-list-item"><div class="info"><h4>AI finder mønstre i skader</h4><div class="meta">Identificerer gentagne fejltyper og lokationer over tid.</div></div></div>
       <div class="report-list-item"><div class="info"><h4>AI foreslår risikoområder</h4><div class="meta">Peger på zoner/reoler med forhøjet skaderisiko.</div></div></div>
-      <div class="report-list-item"><div class="info"><h4>AI genererer ledelsesresume</h4><div class="meta">Kort opsummering af tilstand, status og anbefalinger til ledelsen.</div></div></div>
+      <div class="report-list-item"><div class="info"><h4>Automatisk udkast til konklusion</h4><div class="meta">Regelbaseret udkast ud fra registreringerne — inspektøren gennemgår, retter og godkender.</div></div></div>
     </div>
     <p style="font-size:12px;color:var(--grey-mid);margin-top:14px">Ingen reoler, zoner eller skader oprettes automatisk — brugeren skal altid godkende AI-forslag, før de gemmes.</p>
   </div>`;
@@ -4253,7 +4372,7 @@ function renderAdminMail(){
       <div class="mail-card">
         <div class="mhead">
           <div><h4>${esc(m.subject)}</h4><div class="mmeta">Til: <span class="mono">${esc(m.to)}</span>${m.cc?' · CC: '+esc(m.cc):''} · ${fmtDate(m.date)}</div></div>
-          <span class="pill ${m.status==='sendt'?'green':m.status==='klargjort'?'yellow':'grey'}">${esc(m.status)}</span>
+          <span class="pill ${/^sendt/.test(m.status)?'green':m.status==='klargjort'?'grey':'yellow'}">${esc(m.status)}</span>
         </div>
       </div>`).join('') : '<p style="font-size:13px;color:var(--grey-mid)">Ingen mails endnu.</p>'}
   </div>
@@ -4656,6 +4775,49 @@ function aiAnalyzeInspection(insp){
   return {repeatedDefects, repeatedReoler, riskReoler, topHal, topRaekke, years, trend};
 }
 
+/* ---- Eftersynets konklusion: udkast ud fra registreringer → inspektøren gennemgår, retter og godkender ---- */
+function konklusionDraft(insp){
+  const c={green:0,yellow:0,red:0}; insp.skader.forEach(x=>{ if(c[x.classification]!==undefined) c[x.classification]++; });
+  const cs=ctrlSummary(insp);
+  let nx=insp.nextInspection; if(!nx){ const d=new Date(insp.date); d.setMonth(d.getMonth()+12); nx=d.toISOString().slice(0,10); }
+  return 'Eftersynet omfatter '+insp.reoler.length+' reoler og '+insp.skader.length+' registrerede observationer: '+c.red+' røde, '+c.yellow+' gule og '+c.green+' grønne (klassificeret af inspektøren). '
+    +cs.done+' af '+cs.total+' kontrolpunkter er kontrolleret'+(cs.unc?', '+cs.unc+' er ikke kontrolleret':'')+'. Anbefalet næste eftersyn senest '+fmtDate(nx)+'.';
+}
+function konklusionPdf(insp){
+  const k=insp.konklusion;
+  if(k&&k.approved&&k.text) return {text:k.text, approved:true, at:k.approvedAt};
+  return {text:(k&&k.text)||konklusionDraft(insp), approved:false};
+}
+function konkNote(doc,KP,insp,x,y,w){
+  doc.setFontSize(9);
+  if(KP.approved){ doc.setFont('helvetica','italic'); doc.setTextColor(90,100,110);
+    const t=doc.splitTextToSize('Konklusionen bygger på inspektørens registreringer og egen samlede vurdering og er gennemgået og godkendt af inspektøren'+(insp.inspector?' ('+insp.inspector+')':'')+(KP.at?', '+fmtDate(KP.at):'')+'.',w);
+    doc.text(t,x,y); doc.setTextColor(0,0,0); return t.length*4.5+2; }
+  doc.setFont('helvetica','bold'); doc.setTextColor(180,30,50);
+  const t=doc.splitTextToSize('UDKAST — genereret automatisk ud fra registreringerne og endnu ikke gennemgået og godkendt af inspektøren. Teksten er ikke en faglig vurdering.',w);
+  doc.text(t,x,y); doc.setTextColor(0,0,0); doc.setFont('helvetica','normal'); return t.length*4.5+2;
+}
+function konkState(insp){ const k=insp.konklusion; return {text:(k&&k.text!=null)?k.text:konklusionDraft(insp), approved:!!(k&&k.approved)}; }
+function finishHint(insp){
+  if(!insp.reoler.length) return 'Tilføj mindst én reol i Reolregister før afslutning.';
+  if(!insp.vurdering) return 'Vælg samlet vurdering for at afslutte — godkendelsen foretages af inspektøren, ikke af ReolScan.';
+  if(!(insp.konklusion&&insp.konklusion.approved)) return 'Godkend konklusionen for at afslutte — den er et udkast, indtil du har gennemgået den.';
+  return '';
+}
+function konkRefresh(){
+  const insp=getInspection(state.currentInspectionId); if(!insp) return; const k=konkState(insp);
+  const st=document.getElementById('konkStatus'); if(st){ st.className='konk-status '+(k.approved?'ok':'warn'); st.textContent=k.approved?'✓ Konklusionen er gennemgået og godkendt af inspektøren.':'UDKAST — genereret ud fra dine registreringer. Gennemgå, ret og godkend den.'; }
+  const ab=document.getElementById('konkApprove'); if(ab){ ab.disabled=k.approved; ab.textContent=k.approved?'✓ Godkendt':'✓ Godkend konklusion'; }
+  const fh=document.getElementById('finishHint'); if(fh) fh.textContent=finishHint(insp);
+  const fb=document.getElementById('finishBtn'); if(fb) fb.disabled=!(insp.reoler.length>0&&insp.vurdering&&k.approved);
+}
+function konkEdit(v){ const insp=getInspection(state.currentInspectionId); insp.konklusion={text:v,approved:false}; saveDB(DB); konkRefresh(); }
+function konkApprove(){
+  const insp=getInspection(state.currentInspectionId); const ta=document.getElementById('konkText'); const t=((ta&&ta.value)||'').trim();
+  if(!t){ toast('Skriv eller ret konklusionen, før du godkender'); return; }
+  insp.konklusion={text:t,approved:true,approvedAt:new Date().toISOString().slice(0,10)}; saveDB(DB); konkRefresh(); toast('Konklusion godkendt af inspektøren');
+}
+
 function aiManagementSummary(insp){
   const a = aiAnalyzeInspection(insp);
   const counts={green:0,yellow:0,red:0}; insp.skader.forEach(s=>counts[s.classification]++);
@@ -4680,7 +4842,7 @@ function aiManagementSummary(insp){
   return parts.join(' ');
 }
 
-function generatePDF(inspId){
+function generatePDFSync(inspId, opts){
   try{
   const insp = getInspection(inspId);
   if(!insp){ toast('Eftersyn ikke fundet'); return; }
@@ -4786,15 +4948,12 @@ function generatePDF(inspId){
   doc.setDrawColor(220,225,230); doc.setLineWidth(0.4);
   doc.line(M, y, W-M, y); y+=8;
   doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.setTextColor(...navy);
-  doc.text('Konklusion', M, y); y+=8;
+  doc.text('Eftersynets konklusion', M, y); y+=8;
   doc.setFont('helvetica','normal'); doc.setFontSize(11); doc.setTextColor(0,0,0);
-  let conclusion = `Eftersynet omfatter ${insp.reoler.length} reoler og ${insp.skader.length} registrerede observationer. `+
-    `${counts.red} kritisk(e) skade(r) kræver øjeblikkelig handling, ${counts.yellow} skade(r) skal udbedres, og ${counts.green} observation(er) er uden akut handling. `+
-    `Næste eftersyn anbefales senest ${fmtDate(insp.nextInspection)}.`;
-  { const c0=ctrlSummary(insp); if(c0.unc) conclusion += ' '+c0.unc+' af '+c0.total+' kontrolpunkter er ikke kontrolleret.'; }
+  const KP = konklusionPdf(insp); const conclusion = KP.text;
   const lines = doc.splitTextToSize(conclusion, W-2*M);
-  doc.text(lines, M, y);
-  y += lines.length*6 + 10;
+  doc.text(lines, M, y); y += lines.length*6 + 2; y += konkNote(doc,KP,insp,M,y,W-2*M);
+  y += 6;
 
   // Klassifikation badges
   const badge=(label,col,xx)=>{
@@ -4810,21 +4969,16 @@ function generatePDF(inspId){
     y+=20;
     const vMap={green:['GODKENDT',colors.green], yellow:['GODKENDT MED BEMÆRKNINGER',colors.yellow], red:['IKKE GODKENDT',colors.red]};
     const vm=vMap[insp.vurdering];
-    doc.setFillColor(...vm[1]); doc.roundedRect(M, y, 120, 13, 2, 2, 'F');
+    doc.setFillColor(...vm[1]); doc.roundedRect(M, y, 150, 13, 2, 2, 'F');
     doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(11);
-    doc.text('Samlet vurdering: '+vm[0], M+60, y+8.5, {align:'center'});
+    doc.text('Inspektørens samlede vurdering: '+vm[0], M+75, y+8.5, {align:'center'});
     doc.setTextColor(0,0,0); doc.setFont('helvetica','normal');
   }
   footer();
 
-  // --- AI Ledelsesresumé + Tjekliste (afvigelser) ---
+  // --- Kontrolliste, målinger og mønsteroversigt (konklusionen står på forsiden og på underskriftssiden) ---
   doc.addPage(); header();
-  doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.setTextColor(...navy);
-  doc.text('AI Ledelsesresumé', M, 32); doc.setTextColor(0,0,0);
-  doc.setFont('helvetica','normal'); doc.setFontSize(11);
-  let sy=42;
-  const summaryLines = doc.splitTextToSize(aiManagementSummary(insp), W-2*M);
-  doc.text(summaryLines, M, sy); sy += summaryLines.length*6 + 10;
+  let sy=32;
 
   { // RC5.5: komplet kontrolliste med fire tydeligt adskilte statusser
     const cs = ctrlSummary(insp), pts = ctrlPoints(insp), cl = insp.checklist||{};
@@ -4864,7 +5018,7 @@ function generatePDF(inspId){
   // AI mønsteranalyse
   const ai = aiAnalyzeInspection(insp);
   sy+=4;
-  doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.text('AI Mønsteranalyse', M, sy); sy+=8;
+  doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.text('Mønsteroversigt (regelbaseret optælling — ikke en faglig vurdering)', M, sy); sy+=8;
   doc.setFont('helvetica','normal'); doc.setFontSize(10);
   const aiLines = [];
   if(ai.repeatedDefects.length) aiLines.push('Gentagne fejl: '+ai.repeatedDefects.slice(0,5).map(([d,c])=>`${d} (${c}×)`).join(', '));
@@ -4897,7 +5051,7 @@ function generatePDF(inspId){
   insp.reoler.forEach(r=>{
     if(y>270){ footer(); doc.addPage(); header(); y=32; }
     x=M;
-    const vals=[r.id,r.zone,r.location,r.type,r.producer, r.loadSign==='ja'?'Ja':'Nej', r.notes||'—'];
+    const vals=[r.id,r.zone||'—',r.location||r.hal||'—',r.type||'—',r.producer||'—', r.loadSign==='ja'?'Ja':'Nej', r.notes||'—'];
     vals.forEach((v,i)=>{
       const t = doc.splitTextToSize(String(v), colW[i]-2);
       doc.text(t[0]||'', x, y);
@@ -4919,9 +5073,10 @@ function generatePDF(inspId){
     return groups;
   })();
 
+  const PHOTOS=[], LINKS=[]; const tier=fhPdfTier((opts&&opts.imgStats&&opts.imgStats.total)||0);
   skadeGroups.forEach((group,idx)=>{
     const s = group[0]; // fælles felter: reol, lokation, prioritet, foto, kommentar, tale
-    doc.addPage(); header();
+    doc.addPage(); header(); const dmgPage=doc.internal.getNumberOfPages();
     doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.setTextColor(...navy);
     doc.text('Skade '+(idx+1)+' af '+skadeGroups.length, M, 32);
     doc.setTextColor(0,0,0);
@@ -4973,18 +5128,41 @@ function generatePDF(inspId){
       doc.text(vnl, M, y); y += vnl.length*6 + 4;
     }
 
-    if(s.photos && s.photos.length){
-      const photos = s.photos.slice(0,6);
-      const imgW = 82, imgH = 62, gap = 6;
-      // 2 photos per row, much larger than before
-      photos.forEach((p,i)=>{
-        const col = i%2; const row = Math.floor(i/2);
-        const px = M + col*(imgW+gap);
-        const py2 = y + row*(imgH+gap);
-        try{ doc.addImage(p,'JPEG',px,py2,imgW,imgH); }
-        catch(e){ try{ doc.addImage(p,'PNG',px,py2,imgW,imgH); }catch(e2){} }
-      });
-      y += Math.ceil(photos.length/2)*(imgH+gap);
+    { // Kompakt PDF: miniaturer (klikbare) — store billeder ligger samlet i Fotobilag bagest i rapporten
+      const caps = s.photoCaptions||[];
+      const list = [];
+      (s.photos||[]).forEach((p,i)=>{ if(p && !/^data:image\/svg/.test(p)) list.push({p, cap:caps[i]||'', after:false}); });
+      (s.photosAfter||[]).forEach(p=>{ if(p && !/^data:image\/svg/.test(p)) list.push({p, cap:'', after:true}); });
+      const hdr = ()=>{ doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.setTextColor(...navy); doc.text('Fotos — skade '+(idx+1)+' (reol '+s.reolId+')', M, y); doc.setTextColor(0,0,0); y+=5; };
+      if(list.length){
+        const TW=32, TH=24, COLS=5, GAP=(W-2*M-COLS*TW)/(COLS-1), ROWH=TH+9;
+        if(y+ROWH+16>272){ footer(); doc.addPage(); header(); y=32; }
+        hdr();
+        doc.setFont('helvetica','italic'); doc.setFontSize(8); doc.setTextColor(90,100,110);
+        doc.text(list.length+' foto'+(list.length===1?'':'s')+' — klik på et miniaturebillede for at se det store foto i Fotobilag bagest i rapporten.', M, y); y+=5;
+        doc.setTextColor(0,0,0);
+        list.forEach((x,i)=>{
+          const col=i%COLS;
+          if(col===0 && i>0) y+=ROWH;
+          if(col===0 && y+ROWH>274){ footer(); doc.addPage(); header(); y=32; hdr(); }
+          const tx=M+col*(TW+GAP);
+          const kT=PDFIMG.get(fhImgKey(x.p,'T',tier));
+          let drawn=false;
+          if(kT && !kT.fail){
+            const k=Math.min(TW/kT.w, TH/kT.h), iw=kT.w*k, ih=kT.h*k;
+            try{ doc.addImage(kT.data,'JPEG',tx+(TW-iw)/2,y+(TH-ih)/2,iw,ih); drawn=true; }catch(e){}
+          }
+          doc.setDrawColor(drawn?190:200, drawn?198:60, drawn?205:60); doc.rect(tx,y,TW,TH); doc.setDrawColor(0,0,0);
+          if(!drawn){ doc.setFontSize(6); doc.setTextColor(200,60,60); doc.text(doc.splitTextToSize('FOTO KUNNE IKKE INDLÆSES',TW-4), tx+2, y+6); doc.setTextColor(0,0,0); }
+          doc.setFont('helvetica','normal'); doc.setFontSize(7); doc.setTextColor(30,90,160);
+          doc.text('Foto '+(i+1)+(x.after?' (efter rep.)':'')+' › stort', tx, y+TH+4);
+          doc.setTextColor(0,0,0);
+          const ph={p:x.p,cap:x.cap,after:x.after,i:i+1,n:list.length,s,dn:idx+1,fejltyper,prioritet,damagePage:dmgPage};
+          PHOTOS.push(ph);
+          LINKS.push({page:doc.internal.getNumberOfPages(),x:tx,y:y,w:TW,h:TH+5,ph});
+        });
+        y+=ROWH;
+      }
     }
     footer();
   });
@@ -5002,20 +5180,61 @@ function generatePDF(inspId){
   doc.line(M,137,M+80,137);
 
   let fy=150;
-  doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.text('Konklusion', M, fy); fy+=8;
+  doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.text('Eftersynets konklusion', M, fy); fy+=8;
   doc.setFont('helvetica','normal'); doc.setFontSize(11);
   const fl = doc.splitTextToSize(conclusion, W-2*M);
-  doc.text(fl, M, fy); fy += fl.length*6 + 6;
+  doc.text(fl, M, fy); fy += fl.length*6 + 2; fy += konkNote(doc,KP,insp,M,fy,W-2*M) + 4;
   const overall = insp.vurdering ? (VURDERING_META[insp.vurdering].label+' (vurderet af inspektøren)') : 'Ikke angivet af inspektøren';
-  doc.setFont('helvetica','bold'); doc.text('Samlet vurdering:', M, fy);
-  doc.setFont('helvetica','normal'); doc.text(overall, M+45, fy); fy+=10;
+  doc.setFont('helvetica','bold'); doc.text('Inspektørens samlede vurdering:', M, fy);
+  doc.setFont('helvetica','normal'); doc.text(overall, M+68, fy); fy+=10;
   doc.setFont('helvetica','bold'); doc.text('Anbefalet næste eftersyn:', M, fy);
   doc.setFont('helvetica','normal'); doc.text(fmtDate(insp.nextInspection), M+62, fy);
   footer();
 
+  // --- Fotobilag: samlet billedsektion efter hoveddelen (2 store billeder pr. side) + "Tilbage til skaden" ---
+  const BACK=[];
+  if(PHOTOS.length){
+    const labelsB={green:'GRØN',yellow:'GUL',red:'RØD'};
+    PHOTOS.forEach((ph,k)=>{
+      const slot=k%2;
+      if(slot===0){
+        doc.addPage(); header();
+        doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.setTextColor(...navy);
+        doc.text('Fotobilag — store billeder ('+(k+1)+(k+1<PHOTOS.length?'–'+Math.min(k+2,PHOTOS.length):'')+' af '+PHOTOS.length+')', M, 30); doc.setTextColor(0,0,0);
+      }
+      ph.imgPage=doc.internal.getNumberOfPages();
+      const y0=36+slot*122, BW=W-2*M, BH=80;
+      if(slot===1){ doc.setDrawColor(200,205,210); doc.line(M,y0-3,W-M,y0-3); doc.setDrawColor(0,0,0); }
+      const kL=PDFIMG.get(fhImgKey(ph.p,'L',tier));
+      let ih=BH, iw=BW, drawn=false;
+      if(kL && !kL.fail){
+        const kk=Math.min(BW/kL.w,BH/kL.h); iw=kL.w*kk; ih=kL.h*kk;
+        try{ doc.addImage(kL.data,'JPEG',M,y0,iw,ih); drawn=true; }catch(e){}
+      }
+      if(!drawn){ ih=BH; doc.setDrawColor(200,60,60); doc.rect(M,y0,BW,BH); doc.setFontSize(10); doc.setTextColor(200,60,60); doc.text('FOTO KUNNE IKKE INDLÆSES I RAPPORTEN', M+4, y0+10); doc.setTextColor(0,0,0); doc.setDrawColor(0,0,0); }
+      let ty=y0+ih+5; const s2=ph.s;
+      const put=(t,style,maxL)=>{ doc.setFont('helvetica',style||'normal'); doc.setFontSize(9); let wl=doc.splitTextToSize(t,BW); if(maxL&&wl.length>maxL){ wl=wl.slice(0,maxL); wl[maxL-1]=wl[maxL-1].replace(/.{0,3}$/,'…'); } doc.text(wl,M,ty); ty+=wl.length*4.3+0.6; };
+      put('Foto '+ph.i+' af '+ph.n+(ph.after?' — efter reparation':'')+' · skade '+ph.dn+' · Reol: '+s2.reolId+(s2.location?' · '+s2.location:''),'bold',2);
+      put('Skade: '+ph.fejltyper+(s2.desc?' — '+s2.desc:''),'normal',2);
+      put('Risiko: '+ph.prioritet+' ('+labelsB[s2.classification]+')  ·  Dato: '+fmtDate(s2.date),'normal',1);
+      put('Handling: '+(s2.kommentar||'ikke angivet'),'normal',1);
+      if(ph.cap) put('Billedtekst: '+ph.cap,'italic',2);
+      doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(30,90,160);
+      const bt='« Tilbage til skaden (side '+ph.damagePage+')';
+      doc.text(bt,M,ty+1);
+      BACK.push({page:ph.imgPage,x:M,y:ty-3,w:doc.getTextWidth(bt)+2,h:6,target:ph.damagePage});
+      doc.setTextColor(0,0,0);
+      if(slot===1||k===PHOTOS.length-1) footer();
+    });
+    LINKS.forEach(l=>{ doc.setPage(l.page); doc.link(l.x,l.y,l.w,l.h,{pageNumber:l.ph.imgPage}); });
+    BACK.forEach(l=>{ doc.setPage(l.page); doc.link(l.x,l.y,l.w,l.h,{pageNumber:l.target}); });
+    doc.setPage(doc.internal.getNumberOfPages());
+  }
+
   finalizePageNumbers();
-  doc.save((insp.reportNumber||'eftersyn')+'_'+insp.customerName.replace(/[^a-z0-9]+/gi,'_')+'.pdf');
-  toast('PDF-rapport downloadet');
+  const _fn=(insp.reportNumber||'eftersyn')+'_'+insp.customerName.replace(/[^a-z0-9]+/gi,'_')+'.pdf';
+  if(opts && opts.asBlob){ return {blob:doc.output('blob'), filename:_fn, pages:doc.getNumberOfPages()}; }
+  { const _b=doc.output('blob'); doc.save(_fn); toast('PDF-rapport downloadet ('+fhFmtSize(_b.size)+(opts&&opts.imgStats?', '+opts.imgStats.total+' foto':'')+')'); }
   }catch(err){
     console.error('PDF fejl:',err);
     toast('PDF-generering fejlede — prøv igen');
@@ -5211,6 +5430,7 @@ function ctrlSummary(insp){
 /* ---------- Hjælpeark (ⓘ) — overlay, rører ikke eftersynet bagved ---------- */
 function fhHelp(kind, key){
   const e = fhEntry(kind, key); if(!e) return;
+  if(kind==='ctrl'){ state.fhCur=key; try{ ctxRefresh(); }catch(_){} }
   fhCloseHelp();
   const o = document.createElement('div');
   o.className='modal-overlay'; o.id='fhHelpOverlay';
@@ -5462,11 +5682,12 @@ function fhRefreshPanel(insp){
 function fhMark(key, val){
   const insp = getInspection(state.currentInspectionId); if(!insp) return;
   insp.checklist = insp.checklist || {};
+  state.fhCur = key;
   if(insp.checklist[key]===val) delete insp.checklist[key]; else insp.checklist[key]=val;
-  saveDB(DB); fhRefreshPanel(insp);   // kun panelet opdateres — scroll og øvrige felter urørt
+  saveDB(DB); fhRefreshPanel(insp); ctxRefresh();   // kun panelet og eftersynsbaren opdateres — scroll og øvrige felter urørt
   if(insp.checklist[key]==='fejl') toast('Afvigelse markeret — tryk "＋ Registrér skade" for at registrere den');
 }
-function fhRegisterDamage(key){ startWorkScreen(null, key); }
+function fhRegisterDamage(key){ state.fhCur=key; const i=getInspection(state.currentInspectionId); const r=curReolPrefill()||null; startWorkScreen(r, key); }
 
 /* ---------- Målinger ---------- */
 function fhReadPhoto(file){
@@ -5483,6 +5704,7 @@ function fhCloseMeasure(){ const o=document.getElementById('fhMeasureOverlay'); 
 function fhMeasure(key){
   const insp=getInspection(state.currentInspectionId); if(!insp){ toast('Åbn et eftersyn først'); return; }
   const m=FAGLIG.measure[key]; if(!m) return;
+  state.fhCur=key; ctxRefresh();
   fhCloseMeasure();
   const o=document.createElement('div'); o.className='modal-overlay'; o.id='fhMeasureOverlay'; o.dataset.key=key;
   o.onclick=ev=>{ if(ev.target===o) fhCloseMeasure(); };
@@ -5584,6 +5806,319 @@ function fhReuseData(customerId){
 
 /* Offline-cache (kun http/https) */
 try{ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
+</script>
+<script id="photoMailScript">
+/* =========================================================
+   RC5.5 — FOTOS (lightbox, flere fotos, billedtekst, udskift/slet) + BILLEDER I PDF + SEND RAPPORT
+   Intet markeres som "sendt" uden inspektørens egen bekræftelse.
+========================================================= */
+const PH = p=>/^data:image\/svg/.test(p||'');
+function phScrollKeep(fn){ const y=window.scrollY; fn(); try{ window.scrollTo(0,y); }catch(e){} }
+
+/* ---------- generisk bekræftelse (aldrig sletning uden advarsel) ---------- */
+function fhConfirm(msg, okLabel, fn){
+  const o=document.createElement('div'); o.className='modal-overlay'; o.id='fhConfirmOv'; o.style.zIndex=400;
+  o.innerHTML=`<div class="modal" style="max-width:380px"><h2>Bekræft</h2><p style="font-size:15px;line-height:1.45">${esc(msg)}</p>
+    <div class="btn-row"><button class="btn btn-danger btn-lg" id="fhConfirmOk">${esc(okLabel)}</button><button class="btn btn-ghost btn-lg" id="fhConfirmNo">Annullér</button></div></div>`;
+  document.body.appendChild(o);
+  document.getElementById('fhConfirmNo').onclick=()=>o.remove();
+  document.getElementById('fhConfirmOk').onclick=()=>{ o.remove(); fn(); };
+}
+
+/* ---------- foto-adgang: arbejdsform eller gemt skade (gruppe) ---------- */
+function phGet(ctx){
+  if(ctx.kind==='work'){
+    const f=state.workForm; if(!f) return null;
+    f.photoCaptions=f.photoCaptions||[]; while(f.photoCaptions.length<f.photos.length) f.photoCaptions.push('');
+    return { editable:true, photos:f.photos, caps:f.photoCaptions,
+      info:{ reol:f.reolId||f.manualLocation||'', types:SKADE_TYPES.filter(t=>f.types[t.key]).map(t=>t.label).join(', '), date:null },
+      save(p,c){ f.photos=p; f.photoCaptions=c; } };
+  }
+  const insp=getInspection(state.currentInspectionId); if(!insp) return null;
+  const rows=insp.skader.filter(s=>(s.groupId||s.id)===ctx.gid); if(!rows.length) return null;
+  const r0=rows[0]; const caps=(r0.photoCaptions||[]).slice(); while(caps.length<(r0.photos||[]).length) caps.push('');
+  return { editable: insp.status==='open', photos:(r0.photos||[]).slice(), caps,
+    info:{ reol:r0.reolId, types:rows.map(r=>r.defectType).join(', '), date:r0.date, cust:insp.customerName, rep:insp.reportNumber||'' },
+    save(p,c){ rows.forEach(r=>{ r.photos=p.slice(); r.photoCaptions=c.slice(); }); if(!saveDB(DB)) toast('⚠️ Foto-ændring er IKKE gemt — lageret er fuldt. Tag backup.'); } };
+}
+function phItems(g){ return g.photos.map((p,i)=>({p,i,cap:g.caps[i]||''})).filter(x=>!PH(x.p)); }
+
+/* ---------- lightbox ---------- */
+const PHV = { ctx:null, pos:0, changed:false, confirm:false, zoom:false };
+function fhPhotoOpen(ctx,pos){ PHV.ctx=ctx; PHV.pos=pos||0; PHV.changed=false; PHV.confirm=false; PHV.zoom=false; phRender(); }
+function phRender(){
+  let o=document.getElementById('phOv');
+  const g=phGet(PHV.ctx); if(!g){ phClose(); return; }
+  const items=phItems(g);
+  if(!items.length){ phClose(); return; }
+  PHV.pos=Math.max(0,Math.min(items.length-1,PHV.pos)); const it=items[PHV.pos];
+  if(!o){ o=document.createElement('div'); o.id='phOv'; o.className='ph-ov'; o.setAttribute('role','dialog'); o.setAttribute('aria-label','Foto'); document.body.appendChild(o); }
+  const meta=[g.info.cust, g.info.rep, g.info.reol?'Reol '+g.info.reol:'', g.info.types, g.info.date?fmtDate(g.info.date):''].filter(Boolean).join(' · ');
+  o.innerHTML=`
+    <div class="ph-bar"><button class="ph-back" onclick="phClose()">← Tilbage</button><span class="ph-count">Foto ${PHV.pos+1} af ${items.length}</span>
+      <button class="ph-b" onclick="phZoom()" aria-label="Forstør">🔍 ${PHV.zoom?'Tilpas':'Forstør'}</button></div>
+    <div class="ph-stage ${PHV.zoom?'zoom':''}"><img src="${it.p}" alt="Foto ${PHV.pos+1}"></div>
+    <div class="ph-foot">
+      <div class="ph-meta">${esc(meta)}</div>
+      ${g.editable?`<input id="phCap" class="ph-cap" maxlength="140" placeholder="Billedtekst (kort)" value="${esc(it.cap)}" oninput="PHV.capTmp=this.value" onchange="phSetCap(this.value)" onblur="phSetCap(this.value)">`
+                   :`<div class="ph-capro">${it.cap?esc(it.cap):'<i>Ingen billedtekst</i>'}</div>`}
+      <div class="ph-nav">
+        <button class="ph-b" onclick="phStepTo(-1)" ${PHV.pos===0?'disabled':''} aria-label="Forrige">‹</button>
+        ${g.editable?(PHV.confirm
+          ?`<span class="ph-ask">Slet dette foto? Det kan ikke fortrydes.</span><button class="btn btn-danger" onclick="phDelete()">Ja, slet foto</button><button class="btn btn-ghost" onclick="PHV.confirm=false;phRender()">Annullér</button>`
+          :`<label class="btn btn-ghost ph-rep">🔄 Udskift<input type="file" accept="image/*" style="display:none" onchange="phReplace(event)"></label><button class="btn btn-danger" onclick="PHV.confirm=true;phRender()">🗑 Slet</button>`):'<span class="ph-ask">Rapporten er afsluttet — fotos kan ikke ændres.</span>'}
+        <button class="ph-b" onclick="phStepTo(1)" ${PHV.pos>=items.length-1?'disabled':''} aria-label="Næste">›</button>
+      </div>
+    </div>`;
+}
+function phZoom(){ PHV.zoom=!PHV.zoom; phRender(); }
+function phStepTo(d){ phSetCap((document.getElementById('phCap')||{}).value); PHV.pos+=d; PHV.confirm=false; phRender(); }
+function phSetCap(v){
+  if(v===undefined) return; const g=phGet(PHV.ctx); if(!g||!g.editable) return;
+  const items=phItems(g); const it=items[PHV.pos]; if(!it||(g.caps[it.i]||'')===v) return;
+  g.caps[it.i]=v; g.save(g.photos.slice(),g.caps.slice()); PHV.changed=true;
+}
+function phDelete(){
+  const g=phGet(PHV.ctx); if(!g||!g.editable) return; const it=phItems(g)[PHV.pos]; if(!it) return;
+  const p=g.photos.slice(), c=g.caps.slice(); p.splice(it.i,1); c.splice(it.i,1); g.save(p,c);
+  PHV.changed=true; PHV.confirm=false; toast('Foto slettet'); phRender();
+}
+async function phReplace(e){
+  const f=e.target.files[0]; if(!f) return; const g=phGet(PHV.ctx); if(!g||!g.editable) return;
+  const it=phItems(g)[PHV.pos]; const data=await compressImage(f,1400,0.72);
+  if(!data){ toast('Billedet kunne ikke læses — det gamle foto er bevaret'); return; }
+  const p=g.photos.slice(); p[it.i]=data; g.save(p,g.caps.slice()); PHV.changed=true; phRender(); toast('Foto udskiftet');
+}
+function phClose(){
+  const g=PHV.ctx&&phGet(PHV.ctx); if(g&&g.editable){ const v=(document.getElementById('phCap')||{}).value; phSetCap(v); }
+  const o=document.getElementById('phOv'); if(o) o.remove();
+  if(PHV.changed){ PHV.changed=false; phScrollKeep(()=>render()); }
+}
+window.addEventListener('keydown', e=>{
+  if(e.key==='Escape' && !document.getElementById('fhViewer') && document.getElementById('phOv')){ phClose(); e.stopImmediatePropagation(); }
+  else if(document.getElementById('phOv') && !document.getElementById('fhViewer') && (e.key==='ArrowRight'||e.key==='ArrowLeft') && document.activeElement.id!=='phCap'){ phStepTo(e.key==='ArrowRight'?1:-1); }
+}, true);
+
+/* tilføj fotos til en gemt skade (kamera eller enhed) */
+async function phAddToSkade(gid, e){
+  const insp=getInspection(state.currentInspectionId); if(!insp||insp.status!=='open') return;
+  const files=Array.from(e.target.files||[]); if(!files.length) return;
+  const rows=insp.skader.filter(s=>(s.groupId||s.id)===gid); if(!rows.length) return;
+  let photos=(rows[0].photos||[]).slice(), caps=(rows[0].photoCaptions||[]).slice();
+  const keep=photos.map((p,i)=>PH(p)?-1:i).filter(i=>i>=0); photos=keep.map(i=>photos[i]); caps=keep.map(i=>caps[i]||'');
+  let fail=0;
+  for(const f of files){ const d=await compressImage(f,1400,0.72); if(d){ photos.push(d); caps.push(''); } else fail++; }
+  rows.forEach(r=>{ r.photos=photos.slice(); r.photoCaptions=caps.slice(); });
+  if(!saveDB(DB)) toast('⚠️ Fotoet er IKKE gemt — lageret er fuldt. Tag backup.'); else toast(fail?(files.length-fail)+' foto tilføjet, '+fail+' kunne ikke læses':'Foto tilføjet');
+  phScrollKeep(()=>render());
+}
+function phCardPhotos(group, insp){
+  const r0=group[0], gid=r0.groupId||r0.id; const caps=r0.photoCaptions||[];
+  const items=(r0.photos||[]).map((p,i)=>({p,cap:caps[i]||''})).filter(x=>!PH(x.p));
+  const edit=insp.status==='open';
+  return `<div class="photo-grid" style="margin-top:8px">${items.map((x,n)=>`<div class="photo-thumb ph-t" onclick="fhPhotoOpen({kind:'skade',gid:'${gid}'},${n})" title="${esc(x.cap)}"><img src="${x.p}" alt="Foto ${n+1}">${x.cap?'<span class="ph-tc">💬</span>':''}</div>`).join('')}
+    ${edit?`<label class="ph-add" aria-label="Tag foto">📷＋<input type="file" accept="image/*" capture="environment" style="display:none" onchange="phAddToSkade('${gid}',event)"></label>
+    <label class="ph-add" aria-label="Vælg fra enhed">🖼＋<input type="file" accept="image/*" multiple style="display:none" onchange="phAddToSkade('${gid}',event)"></label>`:''}</div>
+    ${items.length?`<div class="meta">${items.length} foto${items.length===1?'':'s'} · tryk for at forstørre${edit?', skrive billedtekst, udskifte eller slette':''}</div>`:''}`;
+}
+
+/* ---------- billeder i PDF: komprimér store billeder, bevar læsbar kvalitet ---------- */
+const PDFIMG = new Map();
+/* Kompakt PDF: ét stort billede (1000 px, eller 900 px ved >25 fotos) + én lille miniature (200 px) pr. foto. */
+function fhPdfTier(total){ return total>25 ? {id:'s',max:900,q:0.6} : {id:'n',max:1000,q:0.68}; }
+function fhImgKey(p,kind,tier){ return kind+tier.id+'|'+p; }
+function fhRecompress(src, maxDim, q){
+  return new Promise(res=>{
+    const img=new Image();
+    img.onload=()=>{ try{
+      const w0=img.naturalWidth||img.width,h0=img.naturalHeight||img.height; const k=Math.min(1,maxDim/Math.max(w0,h0));
+      const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w0*k)); c.height=Math.max(1,Math.round(h0*k));
+      const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height);
+      res({data:c.toDataURL('image/jpeg',q), w:c.width, h:c.height});
+    }catch(e){ res(null); } };
+    img.onerror=()=>res(null); img.src=src;
+  });
+}
+async function fhPrepPdfImages(insp){
+  let fail=0; const all=[]; const seenG=new Set();
+  for(const s of insp.skader){
+    const g=s.groupId||s.id; if(seenG.has(g)) continue; seenG.add(g);
+    for(const p of [].concat(s.photos||[], s.photosAfter||[])){ if(p&&!PH(p)) all.push(p); }
+  }
+  const total=all.length; const tier=fhPdfTier(total); const done=new Set();
+  for(const p of all){
+    if(done.has(p)) continue; done.add(p);
+    const kL=fhImgKey(p,'L',tier), kT=fhImgKey(p,'T',tier);
+    if(!PDFIMG.has(kL)){ const r=await fhRecompress(p,tier.max,tier.q); PDFIMG.set(kL, r||{fail:true}); }
+    if(!PDFIMG.has(kT)){ const r=await fhRecompress(p,200,0.55); PDFIMG.set(kT, r||{fail:true}); }
+    if(PDFIMG.get(kL).fail) fail++;
+  }
+  return {total, fail, tier:tier.id};
+}
+
+/* ---------- generatePDF: forbereder billeder, bygger PDF, gemmer ---------- */
+async function generatePDF(inspId, opts){
+  const insp=getInspection(inspId); if(!insp){ toast('Eftersyn ikke fundet'); return null; }
+  const st=await fhPrepPdfImages(insp);
+  const r=generatePDFSync(inspId, Object.assign({}, opts||{}, {imgStats:st}));
+  if(r && r.blob){ r.photos=st.total; r.fail=st.fail; }
+  if(st.fail) toast('⚠️ '+st.fail+' foto kunne ikke indlæses i rapporten — se markering i PDF\'en');
+  return r||null;
+}
+
+/* ---------- Send rapport til kunde ---------- */
+const SEND = { insp:null, report:null, building:null };
+function fhFmtSize(n){ return n>1048576 ? (n/1048576).toFixed(1).replace('.',',')+' MB' : Math.round(n/1024)+' kB'; }
+function fhEmailsOk(s){ const a=String(s||'').split(/[;,\s]+/).filter(Boolean); return a.length>0 && a.every(x=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x)); }
+function fhDefaultBody(insp, c){
+  const nm=insp.inspector||getInspectorName();
+  return `Kære ${insp.contact||c.contact||'kunde'},\n\nHermed rapport ${insp.reportNumber} for reoleftersyn udført ${fmtDate(insp.date)}.\nRapporten er udarbejdet af sagkyndig inspektør ${nm}.\n\nHar du spørgsmål til rapporten, er du velkommen til at kontakte os.\n\nMed venlig hilsen\n${nm}\nReoler A/S`;
+}
+function fhMailEntry(inspId){ return (DB.mailLog||[]).find(m=>m.inspectionId===inspId); }
+function fhMailBadge(inspId){
+  const m=fhMailEntry(inspId); const st=m?m.status:'';
+  if(/^sendt/.test(st)) return `<span class="pill green">✔ Sendt — bekræftet af inspektør${m.confirmedAt?' '+esc(m.confirmedAt):''}</span>`;
+  if(st && st!=='klargjort') return `<span class="pill yellow">${esc(st)} — IKKE bekræftet sendt</span>`;
+  return `<span class="pill grey">Ikke sendt</span>`;
+}
+function fhMailLog(inspId, status, action, extra){
+  const insp=getInspection(inspId); const c=DB.customers.find(x=>x.id===insp.customerId)||{};
+  DB.mailLog=DB.mailLog||[]; let m=fhMailEntry(inspId);
+  if(!m){ m={id:uid('mail'),customerId:insp.customerId,inspectionId:inspId,to:'',cc:'',subject:'',body:'',date:todayISO(),status:'klargjort',log:[]}; DB.mailLog.push(m); }
+  Object.assign(m, extra||{}); m.status=status; m.date=todayISO(); m.log=m.log||[]; m.log.push({ts:new Date().toISOString(), action});
+  saveDB(DB);
+}
+function openSendReport(inspId){
+  const insp=getInspection(inspId); if(!insp){ toast('Eftersyn ikke fundet'); return; }
+  if(insp.status!=='closed' || !insp.vurdering){ toast('Afslut og vurdér eftersynet (inspektørens samlede vurdering) før rapporten sendes'); return; }
+  const c=DB.customers.find(x=>x.id===insp.customerId)||{}; const mc=c.mailConfig||{};
+  const prev=fhMailEntry(inspId);
+  SEND.insp=inspId; SEND.report=null;
+  const old=document.getElementById('sendOv'); if(old) old.remove();
+  const o=document.createElement('div'); o.className='modal-overlay'; o.id='sendOv'; o.style.zIndex=150;
+  o.innerHTML=`<div class="modal fh-sheet send-sheet" role="dialog" aria-label="Send rapport til kunde">
+    <button class="modal-close" onclick="closeSendReport()" aria-label="Luk">✕</button>
+    <h2>📧 Send rapport til kunde</h2>
+    <div class="fh-info"><b>Sådan virker det:</b> ReolScan har ingen mailserver og kan derfor ikke sende e-mail selv. Du sender fra din egen e-mail eller enhed. Rapporten markeres <b>kun</b> som sendt, når du selv bekræfter det nederst.</div>
+    <div class="formgrid">
+      <div class="field full"><label>Til (fra kundekortet — kan rettes)</label><input id="sd_to" type="email" multiple inputmode="email" value="${esc((prev&&prev.to)||mc.email||c.email||insp.email||'')}" oninput="this.classList.remove('bad')"></div>
+      <div class="field full"><label>CC (valgfri)</label><input id="sd_cc" value="${esc((prev&&prev.cc)||mc.cc||'')}"></div>
+      <div class="field full"><label>Emne</label><input id="sd_sub" value="${esc((prev&&prev.subject)||('Reoleftersyn '+insp.reportNumber+' — '+insp.customerName))}"></div>
+      <div class="field full"><label>Tekst</label><textarea id="sd_body" rows="9">${esc((prev&&prev.body&&!/Vedhæftet finder/.test(prev.body))?prev.body:fhDefaultBody(insp,c))}</textarea></div>
+    </div>
+    <div class="fh-sec"><b>1. Gennemse rapporten</b>
+      <div class="fh-ready" id="sd_ready">Forbereder rapporten med fotos…</div>
+      <div class="btn-row"><button class="btn btn-primary" id="sd_view" onclick="fhPreviewReport()" disabled>👁 Vis rapporten</button></div></div>
+    <div class="fh-sec"><b>2. Send — vælg metode</b>
+      <div class="send-opts">
+        <button class="btn btn-green btn-lg" id="sd_share" onclick="fhSendShare()" disabled style="display:none">📤 Del PDF til e-mail-app (PDF vedhæftes af enheden)</button>
+        <button class="btn btn-ghost btn-lg" id="sd_mailto" onclick="fhSendMailto()" disabled>✉️ Download PDF og åbn e-mailprogram (du vedhæfter selv)</button>
+        <button class="btn btn-ghost btn-lg" id="sd_eml" onclick="fhSendEml()" disabled>📎 Hent mailudkast (.eml) med PDF vedhæftet</button>
+        <button class="btn btn-ghost" id="sd_dl" onclick="fhSendDownload()" disabled>⬇ Kun download PDF</button>
+      </div>
+      <p class="fh-disc" id="sd_note"></p></div>
+    <div class="fh-sec"><b>3. Bekræft</b><p class="fh-disc" style="margin:2px 0 8px">Tryk først, når du selv har sendt e-mailen med rapporten.</p>
+      <div id="sd_status">${fhMailBadge(inspId)}</div>
+      <div class="btn-row"><button class="btn btn-ghost" id="sd_confirm" onclick="fhConfirmSent()">✔ Jeg har sendt rapporten</button></div></div>
+  </div>`;
+  document.body.appendChild(o);
+  fhPrepareReport(inspId);
+}
+function closeSendReport(){ const o=document.getElementById('sendOv'); if(o) o.remove(); }
+async function fhPrepareReport(inspId){
+  const rdy=document.getElementById('sd_ready');
+  try{
+    const r=await generatePDF(inspId,{asBlob:true}); if(!r) throw new Error('PDF-generering fejlede');
+    SEND.report=r;
+    if(!document.getElementById('sendOv')) return;
+    rdy.innerHTML=`✔ Rapport klar: <b>${esc(r.filename)}</b> · ${fhFmtSize(r.blob.size)}${r.pages?' · '+r.pages+' sider':''} · ${r.photos} foto${r.photos===1?'':'s'} i rapporten${r.fail?` · <b style="color:var(--red)">${r.fail} kunne ikke indlæses</b>`:''}${r.blob.size>20*1048576?'<br><b style="color:var(--red)">Filen er over 20 MB — mange mailsystemer afviser den.</b>':''}`;
+    ['sd_view','sd_mailto','sd_eml','sd_dl'].forEach(id=>{ const b=document.getElementById(id); if(b) b.disabled=false; });
+    const file=new File([r.blob], r.filename, {type:'application/pdf'});
+    const canShare=!!(navigator.canShare && navigator.share && navigator.canShare({files:[file]}));
+    const sb=document.getElementById('sd_share'); if(canShare){ sb.style.display=''; sb.disabled=false; }
+    document.getElementById('sd_note').textContent = canShare ? 'Anbefalet her: "Del PDF…" — vælg din e-mail-app, så er PDF\'en vedhæftet.' : 'Denne browser kan ikke dele filer direkte. Brug "Download PDF og åbn e-mailprogram" (vedhæft filen selv) eller mailudkastet (.eml, åbnes i fx Outlook).';
+  }catch(e){ if(rdy) rdy.innerHTML='<b style="color:var(--red)">Rapporten kunne ikke forberedes ('+esc(e.message||e)+').</b> Intet er sendt.'; }
+}
+function fhSendFields(){
+  const to=val('sd_to').trim(); const el=document.getElementById('sd_to');
+  if(!fhEmailsOk(to)){ if(el){el.classList.add('bad'); el.focus();} toast('Ret modtagerens e-mailadresse'); return null; }
+  const cc=val('sd_cc').trim(); if(cc && !fhEmailsOk(cc)){ toast('Ret CC-adressen'); return null; }
+  return {to:to.replace(/[;\s]+/g,','), cc:cc.replace(/[;\s]+/g,','), subject:val('sd_sub'), body:val('sd_body')};
+}
+function fhSaveBlob(blob, filename){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function fhOpenMailto(url){ const a=document.createElement('a'); a.href=url; a.style.display='none'; document.body.appendChild(a); a.click(); a.remove(); }
+function fhSetStatus(){ const s=document.getElementById('sd_status'); if(s) s.innerHTML=fhMailBadge(SEND.insp); }
+async function fhSendShare(){
+  const f=fhSendFields(); const r=SEND.report; if(!f||!r) return;
+  const file=new File([r.blob], r.filename, {type:'application/pdf'});
+  try{
+    await navigator.share({files:[file], title:f.subject, text:f.body});
+    fhMailLog(SEND.insp,'delt via enhedens delingsmenu','share',{to:f.to,cc:f.cc,subject:f.subject,body:f.body});
+    fhSetStatus(); toast('Delingsmenuen blev gennemført — det er IKKE bekræftet, at mailen er sendt');
+  }catch(e){ if(e&&e.name!=='AbortError') toast('Deling mislykkedes — prøv en anden metode'); }
+}
+function fhSendMailto(){
+  const f=fhSendFields(); const r=SEND.report; if(!f||!r) return;
+  fhSaveBlob(r.blob, r.filename);
+  const body=f.body+'\n\n[Husk: vedhæft filen '+r.filename+' før du sender]';
+  fhOpenMailto('mailto:'+f.to+'?'+(f.cc?'cc='+encodeURIComponent(f.cc)+'&':'')+'subject='+encodeURIComponent(f.subject)+'&body='+encodeURIComponent(body));
+  fhMailLog(SEND.insp,'e-mailprogram åbnet (PDF downloadet, ikke vedhæftet)','mailto',{to:f.to,cc:f.cc,subject:f.subject,body:f.body});
+  fhSetStatus(); toast('PDF downloadet og e-mailprogram åbnet — vedhæft '+r.filename+' selv. IKKE markeret som sendt.');
+}
+async function fhBuildEml(f, r){
+  const dataUrl=await new Promise(res=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result); fr.readAsDataURL(r.blob); });
+  const b64=dataUrl.split(',')[1]; const wrap=s=>s.replace(/(.{76})/g,'$1\r\n');
+  const enc=s=>'=?UTF-8?B?'+btoa(unescape(encodeURIComponent(s)))+'?=';
+  const tb=btoa(unescape(encodeURIComponent(f.body.replace(/\r?\n/g,'\r\n'))));
+  const bd='----ReolScan'+Date.now().toString(36);
+  return ['X-Unsent: 1','To: '+f.to, f.cc?'Cc: '+f.cc:null,'Subject: '+enc(f.subject),'MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="'+bd+'"','',
+    '--'+bd,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',wrap(tb),
+    '--'+bd,'Content-Type: application/pdf; name="'+r.filename+'"','Content-Transfer-Encoding: base64','Content-Disposition: attachment; filename="'+r.filename+'"','',wrap(b64),'--'+bd+'--',''].filter(x=>x!==null).join('\r\n');
+}
+async function fhSendEml(){
+  const f=fhSendFields(); const r=SEND.report; if(!f||!r) return;
+  const eml=await fhBuildEml(f,r); window.__lastEml=eml;
+  fhSaveBlob(new Blob([eml],{type:'message/rfc822'}), (r.filename||'rapport').replace(/\.pdf$/i,'')+'.eml');
+  fhMailLog(SEND.insp,'mailudkast (.eml) hentet','eml',{to:f.to,cc:f.cc,subject:f.subject,body:f.body});
+  fhSetStatus(); toast('Mailudkast hentet — åbn filen i dit e-mailprogram og send. IKKE markeret som sendt.');
+}
+function fhSendDownload(){
+  const r=SEND.report; if(!r) return; fhSaveBlob(r.blob, r.filename);
+  fhMailLog(SEND.insp,'PDF downloadet','download'); fhSetStatus(); toast('PDF downloadet — ikke sendt');
+}
+function fhConfirmSent(){
+  const f=fhSendFields(); if(!f) return;
+  fhConfirm('Bekræfter du, at du selv har sendt rapporten til '+f.to+'?','Ja, jeg har sendt den',()=>{
+    const d=new Date(); const ts=fmtDate(todayISO())+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    fhMailLog(SEND.insp,'sendt (bekræftet af inspektør)','bekræftet af inspektør',{to:f.to,cc:f.cc,subject:f.subject,body:f.body,confirmedAt:ts});
+    fhSetStatus(); toast('Registreret som sendt (bekræftet af dig)');
+    if(state.view==='wizard'||state.view==='reports') phScrollKeep(()=>render());
+  });
+}
+/* eftersyn: forhåndsvisning af den færdige PDF (pdf.js) */
+async function fhPreviewReport(){
+  const r=SEND.report; if(!r) return;
+  const v=document.createElement('div'); v.id='repView'; v.className='fh-viewer'; v.style.zIndex=320;
+  v.innerHTML=`<div class="fh-bar"><button class="fh-back" onclick="document.getElementById('repView').remove()">← Tilbage til afsendelse</button>
+    <span class="fh-title" style="flex:0 1 auto;color:#fff">${esc(r.filename)} · ${fhFmtSize(r.blob.size)}</span></div><div class="fh-body" id="repBody"><div class="fh-msg">Åbner rapport…</div></div>`;
+  document.body.appendChild(v);
+  try{
+    if(!window.pdfjsLib) await fhLoadScript(FAGLIG.pdfjsUrl); window.pdfjsLib.GlobalWorkerOptions.workerSrc=FAGLIG.workerUrl;
+    const pdf=await window.pdfjsLib.getDocument({data:new Uint8Array(await r.blob.arrayBuffer())}).promise;
+    const body=document.getElementById('repBody'); if(!body) return; body.innerHTML='';
+    const avail=Math.max(240,body.clientWidth-16), dpr=Math.min(window.devicePixelRatio||1,2);
+    for(let i=1;i<=pdf.numPages;i++){
+      const pg=await pdf.getPage(i); const v0=pg.getViewport({scale:1}); const vp=pg.getViewport({scale:avail/v0.width*dpr});
+      const w=document.createElement('div'); w.className='fh-page'; const c=document.createElement('canvas'); c.width=vp.width; c.height=vp.height; c.style.width=(vp.width/dpr)+'px'; c.style.height=(vp.height/dpr)+'px';
+      w.appendChild(c); body.appendChild(w); if(!document.getElementById('repBody')) return;
+      await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+    }
+  }catch(e){ const b=document.getElementById('repBody'); if(b) b.innerHTML='<div class="fh-msg">Rapporten kunne ikke vises her. Brug "Kun download PDF".</div>'; }
+}
+function sendReportMail(inspId){ openSendReport(inspId); }
+
 </script>
 <script id="brandFallbackScript">
 /* Indlejret reserve-logo – bruges kun hvis filerne i logo/ ikke kan indlæses. Kan ignoreres. */

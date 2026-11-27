@@ -114,3 +114,9 @@ PASS · Ingen JavaScript-fejl```
 - Tjekket for "ikke-gemte indtastninger" på arbejdsskærmen bruger en testindsat tekstboks (DOM-probe), fordi ⓘ ved skadetyper kun vises, før typen er valgt; de reelle ikke-gemte felter (måleformularen) testes direkte.
 - Ikke testet på fysisk tablet/mobil eller Safari/iOS; kamera ("capture") og tale-til-tekst er ikke afprøvet på enheder. Android-tilbageknap er testet som browserhistorik (goBack).
 - Offline kræver at appen har været åbnet én gang via http/https.
+
+## RC5.5 – Fotos og fremsendelse (automatiske tests, Chromium/Playwright)
+102 af 102 kontroller bestået på PC (1280×800), tablet (820×1180) og mobil (390×844). Fuld liste: TESTRESULTAT_FOTO_MAIL.txt. Skærmbilleder og en eksempelrapport med 10 fotos ligger i testbilleder/.
+Dækker: kamera-/enhedsvalg, flere fotos pr. skade, forstør/billedtekst/udskift/slet, fotos bevaret ved faglig hjælp og genindlæsning, alle fotos i PDF, PDF-størrelse (10 fotos á ~1,3 MB → under 4 MB), tekst ved hvert foto, mailto på PC, delingsmenu på mobil (simuleret), .eml med byte-identisk PDF, ingen "sendt" uden bekræftelse. RC5.5 del 1-testen (99 kontroller) er kørt igen uden fejl.
+**Ikke testet i sandkassen (skal prøves på rigtige enheder):** ægte kamera, rigtig delingsmenu/e-mail-app på iPhone/Android, hvordan Outlook/Apple Mail åbner .eml, og at mailto åbner det installerede e-mailprogram. Disse er simuleret/afprøvet via kode, ikke på hardware.
+Bemærk: nogle ældre testkontroller (indlejret logo, gammelt hjælpeark-layout) er forældede siden RC5.4/5.5 og er ikke regressioner; logo fra fil er bekræftet.
