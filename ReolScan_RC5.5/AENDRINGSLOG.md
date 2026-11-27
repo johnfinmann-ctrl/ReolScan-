@@ -77,3 +77,26 @@ Adressesøgning, Ingen tegning, reolregister, QR, fotos/skader, historik, backup
 - Konklusionsteksten genereres som **UDKAST** på afslutningsskærmen (kun tal fra registreringerne). Inspektøren kan rette den og skal trykke "Godkend konklusion", før eftersynet kan afsluttes. Ændres teksten bagefter, bortfalder godkendelsen. Rapporten viser "gennemgået og godkendt af inspektøren"; uden godkendelse (fx ældre rapporter) vises tydeligt "UDKAST … ikke gennemgået og godkendt af inspektøren".
 - "AI Mønsteranalyse" hedder nu "Mønsteroversigt (regelbaseret optælling — ikke en faglig vurdering)". Pladsholderen "AI genererer ledelsesresume" under Kommende er omdøbt til "Automatisk udkast til konklusion".
 - Uændret: små klikbare miniaturer, fotobilag, interne links, "Tilbage til skaden", komprimering, alle fotos i én PDF, deling/mail (ingen automatisk afsendelse). Gammel funktion `aiManagementSummary` ligger uændret, men bruges ikke.
+
+## RC5.5 – Sidste layoutoptimering og firmalink
+**Kort analyse af det eksisterende layout (før):** Forsiden havde en stor tekstbanner, tre lige store felter (også "Fortsæt eftersyn" uden at et eftersyn var i gang), Faglig hjælp/System som små knapper nederst og en meningsløs "← Forside"-knap på selve forsiden. Under eftersynet stod kundedata i en bred overskrift, men reol, hal, kontrolpunkt og status var ikke samlet synlige; "Åbne eftersyn" i overskriften duplikerede navigation; grønne knapper blev brugt til almindelige handlinger. Foto-trinnet viste kameraknappen stort og "vælg fra enhed" som en lille ghost-knap. I PDF'en stod "undefined" i reoloversigten, og konklusionen blev gentaget tre gange.
+
+**Forside**
+- Rækkefølge: logo (link) → **Nyt eftersyn** (stor hovedknap) → **Fortsæt eftersyn** (sekundær; vises kun når et eftersyn er i gang) → Tidligere eftersyn og rapporter + Faglig hjælp → System (diskret) → "Besøg Reoler A/S".
+- "Tidligere eftersyn" og "Rapporter" var samme liste og er samlet i ét felt for ikke at vise funktionen dobbelt.
+- Teksten-banneret er fjernet. "← Forside"-knappen skjules på forsiden. Ensartede streg-ikoner.
+- **Firmalink:** logoet og "Besøg Reoler A/S" åbner https://reoler-as.dk/ i en ny fane (rel=noopener) med ekstern-link-ikon; eftersynet i appen berøres ikke. Topbjælkens logo er uændret (det skjulte System-tryk på logoet er bevaret).
+
+**Under eftersynet**
+- Fast eftersynsbar (sticky) med kunde, lager/hal, reol, kontrolpunkt og status (I gang · x/18 kontrolleret · n skader / Afsluttet). Opdateres live ved OK/Afvigelse/Ikke relevant, ⓘ, måling og "Næste reol ›".
+- "Næste reol ›" skifter aktuel reol; "Ny skade" og "Registrér skade" starter med den aktuelle reol forvalgt (færre gentagne valg).
+- OK/Afvigelse/Ikke relevant og ⓘ: min. 44 px trykflade på alle enheder.
+- Duplikatknappen "Åbne eftersyn" i overskriften er fjernet.
+
+**Fotos:** to lige store knapper "Tag foto" (kamera) og "Vælg fra enhed". Miniaturer, stort foto + "← Tilbage", flere fotos pr. skade og tilknytning til reol/skade er uændret.
+
+**Farver:** mørkeblå #00305F og lyseblå #65BDDA er profilfarver for knapper, fremdrift og eftersynsbar; grøn/gul/rød bruges til sikkerhedsklassifikationer (almindelige knapper og fremdriftsmærker er ikke længere grønne). Originalt Reoler A/S-logo er uændret.
+
+**PDF-rapport:** konklusionen står nu på forsiden og på underskriftssiden (ikke tre gange); side 2 er kontrolliste + mønsteroversigt. Teksten "undefined" i reoloversigten er rettet. Logo, konklusion, godkendelse, kontrolliste, skader/risikoklasser, miniaturer, fotobilag og tilbagehenvisninger er uændret; filstørrelse uændret.
+
+**Ikke ændret:** alle funktioner (18 kontrolpunkter, fire statusser, faglig hjælp/brochure, adressesøgning, ingen tegning, reolregister/historik, genbrug, fotos/målinger, underskrifter, inspektørgodkendelse, send rapport, backup/import, offline). Ingen nye eksterne tjenester, databaser eller abonnementer.

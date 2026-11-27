@@ -1,0 +1,102 @@
+ReolScan RC5.5 – Layoutoptimering og firmalink – testresultater
+Miljø: Chromium (Playwright) på PC 1280×800, tablet 820×1180 og mobil 390×844; poppler/pypdf/pdf.js til PDF. Ekstern hjemmeside er mocket i testen (ingen rigtig forbindelse).
+
+== Hele forløbet kundeoprettelse → færdig PDF-rapport (test60: 67 kontroller, alle bestået) ==
+BESTÅET · PC forside uden igangværende: kun "Nyt eftersyn" som hovedknap — ingen "Fortsæt"-knap
+BESTÅET · PC forside: ingen "← Forside"-knap på forsiden selv
+BESTÅET · PC forsidens rækkefølge: logo-link, Nyt eftersyn, Tidligere/rapporter, Faglig hjælp, System, Besøg Reoler A/S — homeLogoLink,homeNew,homeReports,homeHelp,homeSystem,homeSiteLink
+BESTÅET · PC forside: ingen duplikerede funktioner (hver handling findes én gang)
+BESTÅET · PC logo og "Besøg Reoler A/S" → https://reoler-as.dk/ i NY fane med noopener (og ekstern-markering)
+BESTÅET · PC forsiden vandret uden overløb og trykflader ≥ 44 px
+BESTÅET · PC klik på logo åbner hjemmesiden i ny fane; ReolScan-fanen er uændret
+BESTÅET · PC eftersynsbar viser kunde, lager/hal, reol, kontrolpunkt og status — Helt Nyt Lager A/S I gang · 0/18 kontrolleret · 0 skader LAGER/HAL Hal A REOL A-01 NÆSTE KONTROLPUNKT Stolper & søjler Næste reol ›
+BESTÅET · PC "Næste reol ›" skifter reol og hal i baren
+BESTÅET · PC ved markering OK opdateres baren live (1/18, kontrolpunkt) uden genindlæsning — Helt Nyt Lager A/S I gang · 1/18 kontrolleret · 0 skader LAGER/HAL Hal B REOL A-02 KONTROLPUNKT Stolper & søjler Næste reol ›
+BESTÅET · PC eftersynsbaren er "sticky" — står synlig ved scroll
+BESTÅET · PC OK / Afvigelse / Ikke relevant: store trykflader (≥ 44 px) — 44,44,44,44
+BESTÅET · PC "Registrér skade" fra afvigelse: reol (A-02) er allerede valgt, kontrolpunkt vist i baren
+BESTÅET · PC foto-trin: to tydelige store knapper "Tag foto" (kamera) og "Vælg fra enhed" — {"n":2,"cap":"environment","lib":null,"h":[130,130]}
+BESTÅET · PC miniaturer vises efter optagelse; tryk åbner stort foto med "← Tilbage"
+BESTÅET · PC skade gemt med fotos knyttet til reol A-02
+BESTÅET · PC work/wizard uden vandret overløb
+BESTÅET · PC eftersyn afsluttet (vurdering + godkendt konklusion + rapportnummer)
+BESTÅET · PC PDF: logo, konklusion, godkendelse, kontrolliste (18), skade, fotobilag og tilbage-henvisning — 209 kB
+BESTÅET · PC PDF: ingen "undefined"/"NaN" og ingen "AI"-tekst
+BESTÅET · PC "Send rapport til kunde" åbner dialog med modtager fra kundekortet; status ikke "sendt"
+BESTÅET · PC backup/import findes stadig i System
+BESTÅET · TABLET forside uden igangværende: kun "Nyt eftersyn" som hovedknap — ingen "Fortsæt"-knap
+BESTÅET · TABLET forside: ingen "← Forside"-knap på forsiden selv
+BESTÅET · TABLET forsidens rækkefølge: logo-link, Nyt eftersyn, Tidligere/rapporter, Faglig hjælp, System, Besøg Reoler A/S — homeLogoLink,homeNew,homeReports,homeHelp,homeSystem,homeSiteLink
+BESTÅET · TABLET forside: ingen duplikerede funktioner (hver handling findes én gang)
+BESTÅET · TABLET logo og "Besøg Reoler A/S" → https://reoler-as.dk/ i NY fane med noopener (og ekstern-markering)
+BESTÅET · TABLET forsiden vandret uden overløb og trykflader ≥ 44 px
+BESTÅET · TABLET klik på logo åbner hjemmesiden i ny fane; ReolScan-fanen er uændret
+BESTÅET · TABLET eftersynsbar viser kunde, lager/hal, reol, kontrolpunkt og status — Helt Nyt Lager A/S I gang · 0/18 kontrolleret · 0 skader LAGER/HAL Hal A REOL A-01 NÆSTE KONTROLPUNKT Stolper & søjler Næste reol ›
+BESTÅET · TABLET "Næste reol ›" skifter reol og hal i baren
+BESTÅET · TABLET ved markering OK opdateres baren live (1/18, kontrolpunkt) uden genindlæsning — Helt Nyt Lager A/S I gang · 1/18 kontrolleret · 0 skader LAGER/HAL Hal B REOL A-02 KONTROLPUNKT Stolper & søjler Næste reol ›
+BESTÅET · TABLET eftersynsbaren er "sticky" — står synlig ved scroll
+BESTÅET · TABLET OK / Afvigelse / Ikke relevant: store trykflader (≥ 44 px) — 44,44,44,44
+BESTÅET · TABLET "Registrér skade" fra afvigelse: reol (A-02) er allerede valgt, kontrolpunkt vist i baren
+BESTÅET · TABLET foto-trin: to tydelige store knapper "Tag foto" (kamera) og "Vælg fra enhed" — {"n":2,"cap":"environment","lib":null,"h":[130,130]}
+BESTÅET · TABLET miniaturer vises efter optagelse; tryk åbner stort foto med "← Tilbage"
+BESTÅET · TABLET skade gemt med fotos knyttet til reol A-02
+BESTÅET · TABLET work/wizard uden vandret overløb
+BESTÅET · TABLET eftersyn afsluttet (vurdering + godkendt konklusion + rapportnummer)
+BESTÅET · TABLET PDF: logo, konklusion, godkendelse, kontrolliste (18), skade, fotobilag og tilbage-henvisning — 209 kB
+BESTÅET · TABLET PDF: ingen "undefined"/"NaN" og ingen "AI"-tekst
+BESTÅET · TABLET "Send rapport til kunde" åbner dialog med modtager fra kundekortet; status ikke "sendt"
+BESTÅET · TABLET backup/import findes stadig i System
+BESTÅET · MOBIL forside uden igangværende: kun "Nyt eftersyn" som hovedknap — ingen "Fortsæt"-knap
+BESTÅET · MOBIL forside: ingen "← Forside"-knap på forsiden selv
+BESTÅET · MOBIL forsidens rækkefølge: logo-link, Nyt eftersyn, Tidligere/rapporter, Faglig hjælp, System, Besøg Reoler A/S — homeLogoLink,homeNew,homeReports,homeHelp,homeSystem,homeSiteLink
+BESTÅET · MOBIL forside: ingen duplikerede funktioner (hver handling findes én gang)
+BESTÅET · MOBIL logo og "Besøg Reoler A/S" → https://reoler-as.dk/ i NY fane med noopener (og ekstern-markering)
+BESTÅET · MOBIL forsiden vandret uden overløb og trykflader ≥ 44 px
+BESTÅET · MOBIL klik på logo åbner hjemmesiden i ny fane; ReolScan-fanen er uændret
+BESTÅET · MOBIL eftersynsbar viser kunde, lager/hal, reol, kontrolpunkt og status — Helt Nyt Lager A/S I gang · 0/18 kontrolleret · 0 skader LAGER/HAL Hal A REOL A-01 NÆSTE KONTROLPUNKT Stolper & søjler Næste reol ›
+BESTÅET · MOBIL "Næste reol ›" skifter reol og hal i baren
+BESTÅET · MOBIL ved markering OK opdateres baren live (1/18, kontrolpunkt) uden genindlæsning — Helt Nyt Lager A/S I gang · 1/18 kontrolleret · 0 skader LAGER/HAL Hal B REOL A-02 KONTROLPUNKT Stolper & søjler Næste reol ›
+BESTÅET · MOBIL eftersynsbaren er "sticky" — står synlig ved scroll
+BESTÅET · MOBIL OK / Afvigelse / Ikke relevant: store trykflader (≥ 44 px) — 44,44,44,44
+BESTÅET · MOBIL "Registrér skade" fra afvigelse: reol (A-02) er allerede valgt, kontrolpunkt vist i baren
+BESTÅET · MOBIL foto-trin: to tydelige store knapper "Tag foto" (kamera) og "Vælg fra enhed" — {"n":2,"cap":"environment","lib":null,"h":[143,143]}
+BESTÅET · MOBIL miniaturer vises efter optagelse; tryk åbner stort foto med "← Tilbage"
+BESTÅET · MOBIL skade gemt med fotos knyttet til reol A-02
+BESTÅET · MOBIL work/wizard uden vandret overløb
+BESTÅET · MOBIL eftersyn afsluttet (vurdering + godkendt konklusion + rapportnummer)
+BESTÅET · MOBIL PDF: logo, konklusion, godkendelse, kontrolliste (18), skade, fotobilag og tilbage-henvisning — 209 kB
+BESTÅET · MOBIL PDF: ingen "undefined"/"NaN" og ingen "AI"-tekst
+BESTÅET · MOBIL "Send rapport til kunde" åbner dialog med modtager fra kundekortet; status ikke "sendt"
+BESTÅET · MOBIL backup/import findes stadig i System
+BESTÅET · Ingen JavaScript-fejl
+== Forside – knapper, farver, navigation (test61: 18 kontroller, alle bestået) ==
+BESTÅET · PC med eftersyn i gang vises sekundær "Fortsæt eftersyn" under hovedknappen
+BESTÅET · PC farver: hovedknap #00305F, hvid/lysegrå baggrund
+BESTÅET · PC Fortsæt → åbne eftersyn
+BESTÅET · PC Tidligere eftersyn og rapporter → rapportlisten
+BESTÅET · PC Faglig hjælp → hjælpesiden
+BESTÅET · PC System åbner PIN-dialog (diskret funktion bevaret)
+BESTÅET · TABLET med eftersyn i gang vises sekundær "Fortsæt eftersyn" under hovedknappen
+BESTÅET · TABLET farver: hovedknap #00305F, hvid/lysegrå baggrund
+BESTÅET · TABLET Fortsæt → åbne eftersyn
+BESTÅET · TABLET Tidligere eftersyn og rapporter → rapportlisten
+BESTÅET · TABLET Faglig hjælp → hjælpesiden
+BESTÅET · TABLET System åbner PIN-dialog (diskret funktion bevaret)
+BESTÅET · MOBIL med eftersyn i gang vises sekundær "Fortsæt eftersyn" under hovedknappen
+BESTÅET · MOBIL farver: hovedknap #00305F, hvid/lysegrå baggrund
+BESTÅET · MOBIL Fortsæt → åbne eftersyn
+BESTÅET · MOBIL Tidligere eftersyn og rapporter → rapportlisten
+BESTÅET · MOBIL Faglig hjælp → hjælpesiden
+BESTÅET · MOBIL System åbner PIN-dialog (diskret funktion bevaret)
+== Regression (eksisterende funktioner) ==
+ RC5.5 del 1 (18 kontrolpunkter, fire statusser, faglig hjælp/brochure, tilbage-knap, målinger, genbrug, historik): 99/99 bestået
+ Fotos og send rapport (kamera/vælg fra enhed, flere fotos, lightbox, PDF-fotos, mail/del, ingen falsk "sendt"): 102/102 bestået
+ Konklusion (udkast → inspektørgodkendelse, ingen AI-tekst/auto-godkendelse): 26/26 bestået
+ Kompakt PDF: 10/25/50 fotos = 1,06 / 2,49 / 3,77 MB (uændret), 11/22/39 sider (uændret); alle 20/50/100 interne links gyldige og peger rigtigt; ingen eksterne links.
+
+== Ældre testfiler der afviger (forventet, ikke fejl) ==
+ - Tests der leder efter den gamle forsides tre store felter ("tiles"), "Faglig hjælp" som lille knap, eller et indlejret logo (data-URI) fejler, fordi forsiden er ændret med vilje / logo ligger som fil siden RC5.4.
+ - Ældre test der afslutter eftersyn uden at godkende konklusionen afvises nu med vilje (krav indført i forrige version).
+
+== Ikke testet i sandkassen ==
+ Rigtig berøring/kamera på fysiske enheder, det rigtige hjemmesidesvar fra reoler-as.dk, Acrobat/Chrome/Safari-PDF-læsere og mobil-PDF-visere.
