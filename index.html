@@ -882,6 +882,555 @@ body.fh-open{overflow:visible}
 </div>
 <div id="toast"><span class="dot"></span><span id="toastText"></span></div>
 <div id="saveFlash">✓ Gemt</div>
+<script id="rc56core">
+/* =========================================================
+   RC5.6 — SIKKER OPBEVARING (IndexedDB, låsning, arkiv, backup, gendannelse)
+   Alt ligger lokalt på enheden. Der er INGEN automatisk ekstern backup i denne version.
+========================================================= */
+const RC56 = (function(){
+'use strict';
+const VER='RC5.6', DBN='reolscan_rc56', SEEN_KEY='reolscan_rc56_seen';
+const S={mode:'init',idb:null,rev:0,readOnly:false,dirty:false,flushing:false,again:false,flushP:null,
+  last:{main:null,insp:{}},sealed:{},tampered:{},arch:[],persist:null,
+  save:{state:'ok',at:null,err:null},bk:{lastAttempt:null,lastVerified:null,lastInternal:null},
+  sizeMB:0,stale:false,missing:false,corrupt:false,metaCounters:{},bc:null,migration:null,lastBackupRev:-1,timer:null,sealedWrites:0};
+
+/* ---------- små hjælpere ---------- */
+const reqP=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
+const txDone=tx=>new Promise((res,rej)=>{tx.oncomplete=()=>res();tx.onerror=ev=>rej((ev&&ev.target&&ev.target.error)||tx.error||new Error('Lagerfejl'));tx.onabort=()=>rej(tx.error||new Error('afbrudt'));});
+const hex=b=>Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');
+function jsSha256(bytes){
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const l=bytes.length, nb=((l+9+63)>>6)<<6, m=new Uint8Array(nb); m.set(bytes); m[l]=0x80;
+  const dv=new DataView(m.buffer); dv.setUint32(nb-8,Math.floor(l/0x20000000)); dv.setUint32(nb-4,(l<<3)>>>0);
+  const w=new Uint32Array(64), rr=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let o=0;o<nb;o+=64){
+    for(let i=0;i<16;i++) w[i]=dv.getUint32(o+i*4);
+    for(let i=16;i<64;i++){const s0=rr(w[i-15],7)^rr(w[i-15],18)^(w[i-15]>>>3), s1=rr(w[i-2],17)^rr(w[i-2],19)^(w[i-2]>>>10); w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;}
+    let [a,b,c,d,e,f,g,h]=H;
+    for(let i=0;i<64;i++){const S1=rr(e,6)^rr(e,11)^rr(e,25), ch=(e&f)^(~e&g), t1=(h+S1+ch+K[i]+w[i])>>>0, S0=rr(a,2)^rr(a,13)^rr(a,22), mj=(a&b)^(a&c)^(b&c), t2=(S0+mj)>>>0; h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;}
+    H[0]=(H[0]+a)>>>0;H[1]=(H[1]+b)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0;
+  }
+  return H.map(x=>x.toString(16).padStart(8,'0')).join('');
+}
+async function sha256(x){
+  const bytes=typeof x==='string'?new TextEncoder().encode(x):(x instanceof Uint8Array?x:new Uint8Array(x));
+  try{ if(window.crypto&&crypto.subtle) return hex(await crypto.subtle.digest('SHA-256',bytes)); }catch(e){}
+  return jsSha256(bytes);
+}
+function cyrb(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(16);}
+/* Fingeraftryk af et eftersyn: lange tekster (fotos, underskrifter) tælles med længde + start/slut */
+function fp(o){ return cyrb(JSON.stringify(o,(k,v)=>(typeof v==='string'&&v.length>400)?('§'+v.length+':'+v.slice(0,60)+v.slice(-60)):v)); }
+function walkCount(o,c){ if(o==null) return; if(typeof o==='string'){ if(o.startsWith('data:image/')) c.n++; return; } if(typeof o!=='object') return; if(Array.isArray(o)){ o.forEach(x=>walkCount(x,c)); return;} for(const k in o) walkCount(o[k],c); }
+function countsOf(db,pdfN,sealN){
+  const insp=db.inspections||[], c={n:0}; walkCount(db,c);
+  return {kunder:(db.customers||[]).length, eftersyn:insp.length, afsluttede:insp.filter(i=>i.status==='closed').length, reoler:insp.reduce((n,i)=>n+(i.reoler||[]).length,0), skader:insp.reduce((n,i)=>n+(i.skader||[]).length,0), billeder:c.n, pdf:pdfN||0, laaste:sealN||0};
+}
+const b64enc=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000) s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s);};
+const b64dec=s=>{const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer;};
+const nowISO=()=>new Date().toISOString();
+function dkTime(iso){ try{ const d=new Date(iso); return d.toLocaleDateString('da-DK')+' '+d.toLocaleTimeString('da-DK',{hour:'2-digit',minute:'2-digit'}); }catch(e){ return String(iso||'—'); } }
+function say(m){ try{ toast(m); }catch(e){} }
+
+/* ---------- banner ---------- */
+function banner(msg,buttons,color){
+  try{
+    let b=document.getElementById('dataBanner');
+    if(!b){ b=document.createElement('div'); b.id='dataBanner'; document.body.appendChild(b); }
+    b.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;background:'+(color||'#C62828')+';color:#fff;padding:14px 16px;font-size:15px;font-weight:600;line-height:1.4;box-shadow:0 2px 12px rgba(0,0,0,.4)';
+    b.innerHTML='<div style="max-width:900px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px">'+msg+'</div>'
+      +(buttons||[]).map((x,i)=>'<button data-rcb="'+i+'" style="background:#fff;color:#C62828;border:0;border-radius:8px;padding:10px 14px;font-weight:700;font-size:14px">'+x[0]+'</button>').join('')
+      +'<button data-rcb="x" style="background:transparent;color:#fff;border:1.5px solid #fff;border-radius:8px;padding:10px 14px;font-size:14px">Luk</button></div>';
+    b.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{const k=btn.getAttribute('data-rcb'); if(k==='x'){b.remove();return;} buttons[+k][1]();});
+  }catch(e){}
+}
+function unban(){ try{ const b=document.getElementById('dataBanner'); if(b) b.remove(); }catch(e){} }
+
+/* ---------- IndexedDB ---------- */
+function openDB(){
+  return new Promise((res,rej)=>{
+    if(!window.indexedDB){ rej(new Error('IndexedDB ikke tilgængelig')); return; }
+    let r; try{ r=indexedDB.open(DBN,1); }catch(e){ rej(e); return; }
+    r.onupgradeneeded=()=>{ const d=r.result;
+      d.createObjectStore('kv',{keyPath:'k'}); d.createObjectStore('sealed',{keyPath:'k'});
+      d.createObjectStore('reports',{keyPath:'key'}); d.createObjectStore('pdfs',{keyPath:'key'});
+      d.createObjectStore('backups',{keyPath:'id'}); d.createObjectStore('bkmeta',{keyPath:'id'}); d.createObjectStore('trash',{keyPath:'k'}); };
+    r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); r.onblocked=()=>rej(new Error('IndexedDB blokeret'));
+  });
+}
+const store=(n,mode)=>S.idb.transaction(n,mode||'readonly').objectStore(n);
+async function kvGet(k){ return reqP(store('kv').get(k)); }
+async function kvPut(o){ const tx=S.idb.transaction('kv','readwrite'); tx.objectStore('kv').put(o); await txDone(tx); }
+
+/* ---------- serialisering ---------- */
+function serialize(db){
+  const main=Object.assign({},db); delete main.inspections; main._order=(db.inspections||[]).map(i=>i.id);
+  const parts={main:JSON.stringify(main),insp:{}};
+  (db.inspections||[]).forEach(i=>{ parts.insp[i.id]=S.tampered[i.id]&&S.last.insp[i.id]!=null?S.last.insp[i.id]:JSON.stringify(i); });
+  return parts;
+}
+function assemble(mainJson,inspJsons){
+  const main=JSON.parse(mainJson), order=main._order||Object.keys(inspJsons); delete main._order;
+  const map={}; for(const id in inspJsons) map[id]=JSON.parse(inspJsons[id]);
+  main.inspections=order.filter(id=>map[id]).map(id=>map[id]); Object.keys(map).forEach(id=>{ if(!order.includes(id)) main.inspections.push(map[id]); });
+  return main;
+}
+
+/* ---------- skrivning ---------- */
+function setSave(state,err){
+  S.save.state=state; if(state==='ok'){S.save.at=nowISO();S.save.err=null;} if(err) S.save.err=String(err&&err.message||err);
+}
+function save(db){
+  if(S.readOnly){ banner(S.stale?'⚠️ Data er ændret i et andet vindue/en anden fane. Genindlæs, før du fortsætter — ellers kan nyere data blive overskrevet.':'⚠️ Appen er i beskyttet tilstand — ændringer gemmes ikke.',S.stale?[['🔄 Genindlæs',()=>location.reload()],['📦 Gem min version som fil',()=>exportBackup({noStatus:true})]]:[]); return false; }
+  try{ sealCheck(db); }catch(e){ console.error(e); }
+  S.dirty=true; setSave('pending');
+  if(S.mode==='legacy') return saveLegacy(db);
+  clearTimeout(S.timer); S.timer=setTimeout(()=>{flush();},250);
+  return true;
+}
+function saveLegacy(db){
+  try{ const s=JSON.stringify(db); localStorage.setItem(STORAGE_KEY,s); S.sizeMB=s.length/1048576; S.dirty=false; setSave('ok'); unban(); return true; }
+  catch(e){ setSave('fail',e); banner('⚠️ DATA ER IKKE GEMT. Lageret er fuldt eller blokeret. Dine seneste ændringer findes kun i denne åbne visning og går tabt. Tryk "Gem backup nu".',[['📦 Gem backup nu',()=>exportBackup()]]); return false; }
+}
+function flush(){
+  clearTimeout(S.timer);
+  if(S.mode!=='idb') return Promise.resolve();
+  if(S.flushing){ S.again=true; return S.flushP; }
+  S.flushing=true;
+  S.flushP=(async()=>{ try{ do{ S.again=false; await flushOnce(); }while(S.again&&!S.readOnly); }catch(e){ if(!S.readOnly){ setSave('fail',e); banner('⚠️ DATA ER IKKE GEMT ('+(e&&e.name==='QuotaExceededError'?'lageret er fuldt':(e&&e.message||'ukendt fejl'))+'). Dine seneste ændringer findes kun i denne åbne visning og går tabt ved genindlæsning. Tryk "Gem backup nu" for at redde dem.',[['📦 Gem backup nu',()=>exportBackup({noStatus:true})]]); } } finally{ S.flushing=false; } })();
+  return S.flushP;
+}
+async function flushOnce(){
+  const parts=serialize(DB), puts=[];
+  if(parts.main!==S.last.main) puts.push(['main',parts.main]);
+  for(const id in parts.insp) if(parts.insp[id]!==S.last.insp[id]) puts.push(['insp:'+id,parts.insp[id]]);
+  const removed=Object.keys(S.last.insp).filter(id=>!(id in parts.insp));
+  const cnt=DB.reportCounters||{}; let cntChanged=false; for(const y in cnt) if((S.metaCounters[y]||0)<cnt[y]) cntChanged=true;
+  if(!puts.length&&!removed.length&&!cntChanged){ S.dirty=false; setSave('ok'); unbanSaveErr(); return; }
+  S.dirty=false;
+  const tx=S.idb.transaction(['kv','trash'],'readwrite'), kv=tx.objectStore('kv'), tr=tx.objectStore('trash');
+  const m=await reqP(kv.get('meta'));
+  if(!m||m.rev!==S.rev){ try{tx.abort();}catch(e){} conflict(); throw new Error('conflict'); }
+  puts.forEach(([k,j])=>kv.put({k,json:j}));
+  removed.forEach(id=>{ tr.put({k:id+'@'+Date.now(),json:S.last.insp[id]}); kv.delete('insp:'+id); });
+  m.counters=m.counters||{}; for(const y in cnt) m.counters[y]=Math.max(m.counters[y]||0,cnt[y]);
+  m.rev=S.rev+1; m.lastWriteAt=nowISO(); kv.put(m);
+  try{ await txDone(tx); }catch(e){ S.dirty=true; throw e; }
+  /* Verificér ved at læse tilbage, før "gemt" markeres */
+  const tx2=S.idb.transaction('kv'), kv2=tx2.objectStore('kv');
+  const back=await Promise.all(puts.map(([k])=>reqP(kv2.get(k)))); const mm=await reqP(kv2.get('meta'));
+  for(let i=0;i<puts.length;i++) if(!back[i]||back[i].json!==puts[i][1]){ S.dirty=true; throw new Error('Verificering efter skrivning fejlede ('+puts[i][0]+')'); }
+  if(!mm||mm.rev!==m.rev){ S.dirty=true; throw new Error('Verificering af version fejlede'); }
+  S.rev=m.rev; S.metaCounters=m.counters; S.lastWriteAt=m.lastWriteAt;
+  puts.forEach(([k,j])=>{ if(k==='main') S.last.main=j; else S.last.insp[k.slice(5)]=j; }); removed.forEach(id=>delete S.last.insp[id]);
+  S.sizeMB=(parts.main.length+Object.values(parts.insp).reduce((n,x)=>n+x.length,0))/1048576;
+  setSave('ok'); unbanSaveErr();
+  try{ S.bc&&S.bc.postMessage({rev:S.rev}); }catch(e){}
+}
+function unbanSaveErr(){ const b=document.getElementById('dataBanner'); if(b&&/DATA ER IKKE GEMT/.test(b.textContent)) unban(); }
+function conflict(){ S.readOnly=true; S.stale=true; banner('⚠️ Data er ændret i et andet vindue/en anden fane. Denne visning er låst for at undgå, at nyere data bliver overskrevet.',[['🔄 Genindlæs',()=>location.reload()],['📦 Gem min version som fil',()=>exportBackup({noStatus:true})]]); }
+
+/* ---------- låsning af afsluttede eftersyn ---------- */
+function isLocked(insp){ return !!(insp&&insp.status==='closed'); }
+function sealCheck(db){
+  (db.inspections||[]).forEach(i=>{
+    if(i.status!=='closed'||!S.sealed[i.id]) return;
+    if(fp(i)!==S.sealed[i.id].hash && !S.tampered[i.id]){
+      S.tampered[i.id]=true; restoreSealed(i.id);
+      say('🔒 Afsluttet eftersyn er låst — ændringen blev afvist og originalen gendannet. Opret en revision for at rette.');
+    }
+  });
+}
+async function restoreSealed(id){
+  try{
+    const rec=await reqP(store('sealed').get(id)); if(!rec) return;
+    const o=JSON.parse(rec.json), ix=DB.inspections.findIndex(x=>x.id===id);
+    if(ix>=0){ DB.inspections[ix]=o; } S.last.insp[id]=S.last.insp[id]; delete S.tampered[id];
+    DB.auditLog=DB.auditLog||[]; DB.auditLog.push({at:nowISO(),type:'afvist-ændring',inspectionId:id}); save(DB); try{ render(); }catch(e){}
+  }catch(e){ console.error(e); }
+}
+async function sealInspection(insp){
+  const json=JSON.stringify(insp), h=fp(insp); S.sealed[insp.id]={hash:h};
+  if(S.mode!=='idb') return true;
+  const tx=S.idb.transaction('sealed','readwrite'); const st=tx.objectStore('sealed');
+  const ex=await reqP(st.get(insp.id)); if(!ex) st.put({k:insp.id,json,hash:h,at:nowISO(),reportNumber:insp.reportNumber||null});
+  await txDone(tx); return true;
+}
+
+/* ---------- rapportnumre (aldrig genbrugt) ---------- */
+function nextReportNumber(insp){
+  const used=new Set(); DB.inspections.forEach(i=>{ if(i.reportNumber) used.add(i.reportNumber); }); S.arch.forEach(a=>used.add(a.reportNumber));
+  if(insp.revisionOf){
+    const root=insp.baseReportNumber; let r=Math.max(2,insp.revision||2); let n=root+'-R'+r; while(used.has(n)){ r++; n=root+'-R'+r; } insp.revision=r; return n;
+  }
+  const y=new Date(insp.date||Date.now()).getFullYear(); let mx=0;
+  used.forEach(n=>{ const m=/^RS-(\d{4})-(\d+)/.exec(n||''); if(m&&+m[1]===y) mx=Math.max(mx,+m[2]); });
+  DB.reportCounters=DB.reportCounters||{};
+  mx=Math.max(mx,DB.reportCounters[y]||0,S.metaCounters[y]||0);
+  const next=mx+1; DB.reportCounters[y]=next; return 'RS-'+y+'-'+String(next).padStart(4,'0');
+}
+
+/* ---------- PDF-arkiv ---------- */
+async function archivePdf(insp,blob,source){
+  const buf=await blob.arrayBuffer(), h=await sha256(buf), key=insp.reportNumber;
+  if(!key) throw new Error('Rapportnummer mangler');
+  const meta={key,reportNumber:key,inspectionId:insp.id,revision:insp.revision||1,revisionOf:insp.revisionOf||null,customer:insp.customerName,customerId:insp.customerId,address:insp.address||'',date:insp.date,
+    reols:(insp.reoler||[]).map(r=>[r.reolId,r.name,r.hal,r.reolraekke].filter(Boolean).join(' ')),size:buf.byteLength,sha256:h,createdAt:nowISO(),source:source||'ved afslutning',appVersion:VER,pages:null};
+  if(S.mode!=='idb') throw new Error('Arkiv kræver IndexedDB');
+  const tx=S.idb.transaction(['reports','pdfs'],'readwrite');
+  try{ tx.objectStore('reports').add(meta); tx.objectStore('pdfs').add({key,buf,type:'application/pdf'}); await txDone(tx); }
+  catch(e){ if(e&&e.name==='ConstraintError') return {exists:true,meta:S.arch.find(a=>a.key===key)}; throw e; }
+  const back=await reqP(store('pdfs').get(key)); if(!back||back.buf.byteLength!==buf.byteLength||(await sha256(back.buf))!==h) throw new Error('PDF-arkiv kunne ikke verificeres');
+  S.arch.push(meta); return {exists:false,meta};
+}
+async function getPdf(key){ const r=await reqP(store('pdfs').get(key)); return r?new Blob([r.buf],{type:'application/pdf'}):null; }
+function archFor(insp){ return insp&&insp.reportNumber?S.arch.find(a=>a.key===insp.reportNumber&&a.inspectionId===insp.id):null; }
+async function archiveMissing(){
+  if(S.mode!=='idb'||!window.jspdf) return;
+  for(const i of DB.inspections.filter(x=>x.status==='closed'&&x.reportNumber)){
+    if(S.arch.find(a=>a.key===i.reportNumber)) continue;
+    try{ const r=await generatePDFBuild(i.id,{asBlob:true}); if(r&&r.blob){ await archivePdf(i,r.blob,'genereret ved opgradering til RC5.6 (original-PDF var ikke gemt)'); } }catch(e){ console.error('arkivering',e); }
+  }
+}
+
+/* ---------- interne sikkerhedskopier ---------- */
+async function internalBackup(kind){
+  if(S.mode!=='idb') return null;
+  try{
+    await flush();
+    const json=JSON.stringify(DB), sha=await sha256(json), id='bk-'+Date.now()+'-'+Math.random().toString(36).slice(2,6);
+    const meta={id,kind,at:nowISO(),counts:countsOf(DB,S.arch.length,Object.keys(S.sealed).length),sha,size:json.length,rev:S.rev};
+    const tx=S.idb.transaction(['backups','bkmeta'],'readwrite'); tx.objectStore('backups').put({id,json}); tx.objectStore('bkmeta').put(meta); await txDone(tx);
+    const back=await reqP(store('backups').get(id)); if(!back||(await sha256(back.json))!==sha) throw new Error('Intern kopi kunne ikke verificeres');
+    S.bk.lastInternal={at:meta.at,kind}; S.lastBackupRev=S.rev; await saveBkStatus(); await rotate();
+    return meta;
+  }catch(e){ S.bk.lastInternal={at:nowISO(),kind,error:String(e&&e.message||e)}; await saveBkStatus().catch(()=>{}); throw e; }
+}
+async function listInternal(){ const all=await reqP(store('bkmeta').getAll()); return all.sort((a,b)=>b.at.localeCompare(a.at)); }
+async function rotate(){
+  const keep={'igangvaerende':3,'afslutning':6,'foer-migration':99,'foer-gendannelse':5,'foer-sletning':5};
+  const all=await listInternal(), seen={}, del=[];
+  all.forEach(m=>{ seen[m.kind]=(seen[m.kind]||0)+1; if(seen[m.kind]>(keep[m.kind]||5)) del.push(m.id); });
+  if(del.length){ const tx=S.idb.transaction(['backups','bkmeta'],'readwrite'); del.forEach(id=>{tx.objectStore('backups').delete(id);tx.objectStore('bkmeta').delete(id);}); await txDone(tx); }
+}
+async function saveBkStatus(){ if(S.mode==='idb') await kvPut({k:'bkstatus',v:S.bk}); try{ localStorage.setItem('reolscan_bkstatus',JSON.stringify(S.bk)); }catch(e){} }
+
+/* ---------- samlet backupfil ---------- */
+async function buildPayload(){
+  await flush();
+  const sealed=await reqP(store('sealed').getAll()), reports=await reqP(store('reports').getAll()), pdfs=await reqP(store('pdfs').getAll()), pm={}; pdfs.forEach(p=>pm[p.key]=p);
+  return {db:DB,sealed:sealed.map(s=>({k:s.k,json:s.json,hash:s.hash,at:s.at,reportNumber:s.reportNumber})),reports:reports.filter(r=>pm[r.key]).map(r=>({meta:r,b64:b64enc(pm[r.key].buf)})),counters:S.metaCounters};
+}
+async function verifyBackupText(text,opts){
+  const out={ok:false,errors:[],info:{}};
+  let o; try{ o=JSON.parse(text); }catch(e){ out.errors.push('Filen er ikke gyldig JSON'); return out; }
+  let payload;
+  if(o&&Array.isArray(o.customers)&&Array.isArray(o.inspections)){ /* ældre RC5.5-backup */
+    const db=Object.assign({},o); delete db._backup; payload={db,sealed:[],reports:[],counters:{}}; out.info={legacy:true,createdAt:(o._backup&&o._backup.exportedAt)||null,appVersion:(o._backup&&o._backup.version)||'RC5.5 eller ældre',hashOk:null};
+  }else if(o&&o.format==='ReolScanBackup'&&o.payload){
+    payload=o.payload; out.info={legacy:false,createdAt:o.createdAt,appVersion:o.appVersion,formatVersion:o.formatVersion};
+    const h=await sha256(JSON.stringify(payload)); out.info.hashOk=(h===o.payloadSha256); out.info.sha=o.payloadSha256;
+    if(!out.info.hashOk) out.errors.push('Kontrolsum stemmer ikke — filen er ændret eller beskadiget');
+  }else{ out.errors.push('Filen er ikke en ReolScan-backup'); return out; }
+  if(!payload.db||!Array.isArray(payload.db.customers)||!Array.isArray(payload.db.inspections)) out.errors.push('Backup mangler kunder/eftersyn');
+  let pdfBad=0; for(const r of (payload.reports||[])){ try{ const buf=b64dec(r.b64); if(buf.byteLength!==r.meta.size||(await sha256(buf))!==r.meta.sha256) pdfBad++; }catch(e){ pdfBad++; } }
+  if(pdfBad) out.errors.push(pdfBad+' PDF-rapport(er) i filen er beskadiget');
+  (payload.sealed||[]).forEach(s=>{ try{ JSON.parse(s.json); }catch(e){ out.errors.push('Låst eftersyn kunne ikke læses'); } });
+  if(!out.errors.length){ out.info.counts=countsOf(payload.db,(payload.reports||[]).length,(payload.sealed||[]).length); }
+  if(!out.errors.length&&opts&&opts.live){ const L=countsOf(DB,S.arch.length,Object.keys(S.sealed).length), B=out.info.counts; ['kunder','eftersyn','afsluttede','reoler','skader','billeder','pdf'].forEach(k=>{ if(L[k]!==B[k]) out.errors.push('Indhold afviger fra den kørende database ('+k+': '+L[k]+' ≠ '+B[k]+')'); }); }
+  out.payload=payload; out.ok=!out.errors.length; return out;
+}
+async function exportBackup(opts){
+  opts=opts||{}; const att={at:nowISO(),ok:false};
+  try{
+    if(S.mode!=='idb'){ const j=JSON.stringify(Object.assign({},DB,{_backup:{app:'ReolScan',version:VER,exportedAt:nowISO()}})); download(new Blob([j],{type:'application/json'}),'ReolScan_backup_legacy_'+stamp()+'.json'); return false; }
+    say('Opretter og verificerer backup…');
+    const payload=await buildPayload(), payloadStr=JSON.stringify(payload), sha=await sha256(payloadStr);
+    const header={format:'ReolScanBackup',formatVersion:1,app:'ReolScan',appVersion:VER,createdAt:nowISO(),payloadSha256:sha,counts:countsOf(DB,payload.reports.length,payload.sealed.length)};
+    const text=JSON.stringify(header).slice(0,-1)+',"payload":'+payloadStr+'}';
+    const blob=new Blob([text],{type:'application/json'}), back=await blob.text();
+    const v=await verifyBackupText(back,{live:true});
+    if(!v.ok) throw new Error('Verificering fejlede: '+v.errors.join('; '));
+    const fname='ReolScan_backup_'+stamp()+'.json';
+    S.exportBlob={blob,fname};
+    if(!opts.noDownload){ if(opts.share&&navigator.canShare&&navigator.share){ const f=new File([blob],fname,{type:'application/json'}); if(navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:'ReolScan backup'}); } else download(blob,fname); } else download(blob,fname); }
+    if(!opts.noStatus){ att.ok=true; S.bk.lastAttempt=att; S.bk.lastVerified={at:nowISO(),filename:fname,sha:sha,size:text.length,counts:header.counts}; await saveBkStatus(); }
+    say('✅ Backupfil verificeret ('+(text.length/1048576).toFixed(1)+' MB) — gem den nu i virksomhedens OneDrive eller anden godkendt placering');
+    refreshUI(); return true;
+  }catch(e){
+    if(e&&e.name==='AbortError'){ say('Deling annulleret — ingen backup markeret som gennemført'); return false; }
+    att.error=String(e&&e.message||e); if(!opts.noStatus){ S.bk.lastAttempt=att; await saveBkStatus().catch(()=>{}); }
+    banner('⚠️ Backup mislykkedes: '+esc(att.error)+'. Der er IKKE oprettet en verificeret backup.',[['Prøv igen',()=>exportBackup()]]); refreshUI(); return false;
+  }
+}
+const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes());};
+function download(blob,name){ const url=URL.createObjectURL(blob),a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(()=>URL.revokeObjectURL(url),8000); }
+function refreshUI(){ try{ if(state.view==='admin') render(); else if(state.view==='home') render(); }catch(e){} }
+
+/* ---------- backupstatus ---------- */
+function bkState(){
+  if(S.missing||S.corrupt) return {lvl:'crit',txt:'Data kunne ikke læses/findes — gendan fra backup'};
+  if(S.mode!=='idb') return {lvl:'crit',txt:'Begrænset lagring (IndexedDB utilgængelig) — hent backup'};
+  const v=S.bk.lastVerified,a=S.bk.lastAttempt;
+  if(a&&!a.ok&&(!v||a.at>v.at)) return {lvl:'bad',txt:'Backup mislykkedes'+(a.error?': '+a.error:'')};
+  if(!v) return {lvl:'bad',txt:'Backup mangler — der findes ingen verificeret backupfil'};
+  const days=Math.floor((Date.now()-new Date(v.at))/86400000);
+  if(days>=7) return {lvl:'warn',txt:'Seneste verificerede backup er '+days+' dage gammel ('+dkTime(v.at)+')'};
+  return {lvl:'ok',txt:'Seneste verificerede backup: '+dkTime(v.at)};
+}
+
+/* ---------- gendannelse ---------- */
+function summarize(info){
+  const db=info.payload.db, closed=db.inspections.filter(i=>i.status==='closed'), dates=db.inspections.map(i=>i.date).filter(Boolean).sort();
+  return {counts:info.info.counts,from:dates[0],to:dates[dates.length-1],reports:closed.map(i=>i.reportNumber).filter(Boolean)};
+}
+async function restoreFlow(info,sourceLabel){
+  const cur=countsOf(DB,S.arch.length,Object.keys(S.sealed).length), sm=summarize(info), b=sm.counts, curIds=new Set(DB.inspections.map(i=>i.id)), bIds=new Set(info.payload.db.inspections.map(i=>i.id));
+  const onlyCur=[...curIds].filter(x=>!bIds.has(x)).length, onlyBk=[...bIds].filter(x=>!curIds.has(x)).length;
+  const newer=info.info.createdAt&&S.lastWriteAt&&new Date(S.lastWriteAt)>new Date(info.info.createdAt);
+  const ov=document.createElement('div'); ov.id='rcRestore'; ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100000;display:flex;align-items:center;justify-content:center;padding:12px';
+  ov.innerHTML=`<div style="background:#fff;border-radius:12px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:20px;font-size:15px;line-height:1.45">
+  <h2 style="margin:0 0 6px">Gendan backup</h2><div style="color:#555;margin-bottom:10px">${esc(sourceLabel)} · oprettet ${esc(info.info.createdAt?dkTime(info.info.createdAt):'ukendt')} · ReolScan ${esc(info.info.appVersion||'?')}${info.info.hashOk===true?' · kontrolsum OK':info.info.legacy?' · ældre format uden kontrolsum':''}</div>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:10px"><tr style="text-align:left;border-bottom:1px solid #ccc"><th></th><th>I backup</th><th>Nu på enheden</th></tr>
+  ${[['Kunder','kunder'],['Eftersyn','eftersyn'],['– heraf afsluttede','afsluttede'],['Reoler','reoler'],['Skader','skader'],['Fotos/underskrifter','billeder'],['Gemte PDF-rapporter','pdf']].map(r=>`<tr style="border-bottom:1px solid #eee"><td>${r[0]}</td><td>${b[r[1]]}</td><td>${cur[r[1]]}</td></tr>`).join('')}</table>
+  <div>Eftersyn fra ${esc(sm.from?fmtDate(sm.from):'—')} til ${esc(sm.to?fmtDate(sm.to):'—')}.${sm.reports.length?' Rapporter: '+esc(sm.reports.slice(0,8).join(', '))+(sm.reports.length>8?' … (+'+(sm.reports.length-8)+')':''):''}</div>
+  <div style="margin:8px 0"><b>${onlyBk}</b> eftersyn findes kun i backup · <b>${onlyCur}</b> findes kun på enheden.</div>
+  ${newer?`<div style="background:#FFF3CD;border:1px solid #E0A800;padding:10px;border-radius:8px;margin:8px 0">⚠️ Der er gemt ændringer på denne enhed (${esc(dkTime(S.lastWriteAt))}) EFTER at backuppen blev oprettet. Vælg "Flet" for at beholde dem.</div>`:''}
+  <label style="display:block;margin:10px 0;padding:10px;border:1.5px solid #00305F;border-radius:8px"><input type="radio" name="rcmode" value="merge" checked> <b>Flet (anbefalet)</b><br><span style="color:#555">Tilføjer eftersyn, kunder og rapporter, der mangler. Eksisterende eftersyn, nyere registreringer og gemte rapporter overskrives ikke.</span></label>
+  <label style="display:block;margin:10px 0;padding:10px;border:1.5px solid #C62828;border-radius:8px"><input type="radio" name="rcmode" value="replace"> <b>Erstat al data</b><br><span style="color:#555">Databasen erstattes med backuppen. Eftersyn der kun findes nu (${onlyCur}) flyttes til papirkurv og findes i sikkerhedskopien. Gemte PDF-rapporter slettes aldrig.</span></label>
+  <div style="color:#555;margin:6px 0">En verificeret sikkerhedskopi af nuværende data oprettes automatisk, før noget ændres.</div>
+  <div id="rcMsg" style="min-height:20px;font-weight:600"></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px"><button class="btn btn-ghost" id="rcCancel">Annullér</button><button class="btn btn-primary" id="rcGo">Gendan</button></div></div>`;
+  document.body.appendChild(ov);
+  document.getElementById('rcCancel').onclick=()=>ov.remove();
+  document.getElementById('rcGo').onclick=async()=>{
+    const mode=ov.querySelector('input[name=rcmode]:checked').value, msg=document.getElementById('rcMsg');
+    if(mode==='replace'&&(prompt('Du er ved at ERSTATTE al data. Skriv GENDAN for at bekræfte.')||'').trim().toUpperCase()!=='GENDAN'){ msg.textContent='Annulleret — ingen data ændret.'; return; }
+    document.getElementById('rcGo').disabled=true; msg.textContent='Opretter sikkerhedskopi…';
+    try{ const r=await applyRestore(info.payload,mode); msg.style.color='#1B5E20'; msg.textContent='✅ Gendannet og verificeret: '+r.eftersyn+' eftersyn, '+r.kunder+' kunder, '+r.pdf+' rapporter. '+(r.skipped?r.skipped+' eftersyn fandtes allerede og blev bevaret uændret.':''); setTimeout(()=>{ov.remove(); state.view='admin'; render();},2500); }
+    catch(e){ msg.style.color='#C62828'; msg.textContent='Gendannelse mislykkedes — eksisterende data er bevaret ('+(e&&e.message||e)+')'; document.getElementById('rcGo').disabled=false; }
+  };
+}
+async function applyRestore(payload,mode){
+  if(S.mode!=='idb') throw new Error('Kræver IndexedDB');
+  if(S.stale||(S.readOnly&&!S.missing&&!S.corrupt)) throw new Error('Appen er låst — genindlæs først');
+  const wasRO=S.readOnly; S.readOnly=false;
+  try{
+    if(!(S.missing||S.corrupt)) await internalBackup('foer-gendannelse');
+    let skipped=0, db2;
+    const bdb=normalizeDB(JSON.parse(JSON.stringify(payload.db)));
+    if(mode==='replace'||S.missing||S.corrupt){ db2=bdb; }
+    else{
+      db2=DB; const cIds=new Set(db2.customers.map(c=>c.id)), iIds=new Set(db2.inspections.map(i=>i.id));
+      bdb.customers.forEach(c=>{ if(!cIds.has(c.id)) db2.customers.push(c); });
+      bdb.inspections.forEach(i=>{ if(iIds.has(i.id)) skipped++; else db2.inspections.push(i); });
+      const mids=new Set((db2.mailLog||[]).map(m=>m.id)); (bdb.mailLog||[]).forEach(m=>{ if(!mids.has(m.id)) (db2.mailLog=db2.mailLog||[]).push(m); });
+      db2.reportCounters=db2.reportCounters||{}; const bc=Object.assign({},bdb.reportCounters||{},payload.counters||{}); for(const y in bc) db2.reportCounters[y]=Math.max(db2.reportCounters[y]||0,bc[y]);
+    }
+    db2.reportCounters=db2.reportCounters||{};
+    /* låste kopier + PDF'er: tilføjes kun, overskrives aldrig */
+    const tx=S.idb.transaction(['sealed','reports','pdfs'],'readwrite');
+    for(const s of (payload.sealed||[])){ tx.objectStore('sealed').add({k:s.k,json:s.json,hash:s.hash,at:s.at,reportNumber:s.reportNumber}).onerror=ev=>{ev.preventDefault();ev.stopPropagation();}; if(!S.sealed[s.k]) S.sealed[s.k]={hash:s.hash}; }
+    for(const r of (payload.reports||[])){ tx.objectStore('reports').add(r.meta).onerror=ev=>{ev.preventDefault();ev.stopPropagation();}; tx.objectStore('pdfs').add({key:r.meta.key,buf:b64dec(r.b64),type:'application/pdf'}).onerror=ev=>{ev.preventDefault();ev.stopPropagation();}; }
+    await txDone(tx);
+    S.arch=await reqP(store('reports').getAll());
+    for(const i of db2.inspections){ if(i.status==='closed'&&!S.sealed[i.id]) await sealInspection(i); }
+    for(const i of db2.inspections){ if(i.status==='closed'&&S.sealed[i.id]){ /* behold nuværende tilstand som den er */ } }
+    if(S.missing||S.corrupt){ /* ny database oven på tomt lager */
+      const tx2=S.idb.transaction('kv','readwrite'); const kv=tx2.objectStore('kv'); let m=await reqP(kv.get('meta')); if(!m){ m={k:'meta',rev:0,createdAt:nowISO(),appVersion:VER,counters:{}}; kv.put(m); } await txDone(tx2); S.rev=m.rev; S.last={main:null,insp:{}}; S.missing=false; S.corrupt=false; unban();
+    }
+    DB=db2; S.dirty=true; await flush(); if(S.save.state!=='ok') throw new Error(S.save.err||'Kunne ikke gemme');
+    /* verificér ved at læse tilbage */
+    const re=await readAll(); const c=countsOf(re,S.arch.length), e=countsOf(DB,S.arch.length);
+    if(c.eftersyn!==e.eftersyn||c.kunder!==e.kunder||c.billeder!==e.billeder) throw new Error('Verificering efter gendannelse afveg');
+    S.readOnly=false; return {eftersyn:c.eftersyn,kunder:c.kunder,pdf:S.arch.length,skipped};
+  }catch(err){ S.readOnly=wasRO; throw err; }
+}
+async function pickRestoreFile(file){
+  try{ const text=await file.text(); const v=await verifyBackupText(text); if(!v.ok){ alert('Filen kan ikke bruges til gendannelse — eksisterende data er uændret.\n\n'+v.errors.join('\n')); return; } restoreFlow(v,'Fil: '+file.name); }
+  catch(e){ alert('Filen kunne ikke læses — eksisterende data er uændret.'); }
+}
+async function restoreInternal(id){
+  const r=await reqP(store('backups').get(id)), m=await reqP(store('bkmeta').get(id)); if(!r) return say('Kopien findes ikke');
+  const db=JSON.parse(r.json); const info={ok:true,payload:{db,sealed:[],reports:[],counters:{}},info:{legacy:false,createdAt:m.at,appVersion:VER,hashOk:(await sha256(r.json))===m.sha,counts:countsOf(db,S.arch.length)}};
+  restoreFlow(info,'Intern kopi i browseren ('+m.kind+')');
+}
+
+/* ---------- indlæsning/migration ---------- */
+async function readAll(){
+  const all=await reqP(store('kv').getAll()); const main=all.find(x=>x.k==='main'); if(!main) throw new Error('main mangler');
+  const insp={}; all.filter(x=>x.k.startsWith('insp:')).forEach(x=>insp[x.k.slice(5)]=x.json);
+  return assemble(main.json,insp);
+}
+async function loadFromIDB(meta){
+  const all=await reqP(store('kv').getAll()); const main=all.find(x=>x.k==='main'); if(!main) throw new Error('Hoveddata mangler i lageret');
+  const insp={}; all.filter(x=>x.k.startsWith('insp:')).forEach(x=>insp[x.k.slice(5)]=x.json);
+  const db=normalizeDB(assemble(main.json,insp));
+  S.last={main:main.json,insp}; S.rev=meta.rev; S.metaCounters=meta.counters||{}; S.lastWriteAt=meta.lastWriteAt; S.migration=meta.migration||null;
+  const bs=all.find(x=>x.k==='bkstatus'); if(bs) S.bk=bs.v;
+  return db;
+}
+async function migrate(raw){
+  const sha=await sha256(raw), parsed=JSON.parse(raw), counts=countsOf(parsed);
+  const id='bk-mig-'+Date.now(), meta={id,kind:'foer-migration',at:nowISO(),counts,sha,size:raw.length,rev:0};
+  let tx=S.idb.transaction(['backups','bkmeta'],'readwrite'); tx.objectStore('backups').put({id,json:raw}); tx.objectStore('bkmeta').put(meta); await txDone(tx);
+  const back=await reqP(store('backups').get(id)); if(!back||(await sha256(back.json))!==sha) throw new Error('Sikkerhedskopi før migration kunne ikke verificeres');
+  const db=normalizeDB(JSON.parse(raw)), parts=serialize(db);
+  tx=S.idb.transaction('kv','readwrite'); const kv=tx.objectStore('kv');
+  kv.put({k:'main',json:parts.main}); for(const i in parts.insp) kv.put({k:'insp:'+i,json:parts.insp[i]});
+  kv.put({k:'meta',rev:1,createdAt:nowISO(),appVersion:VER,counters:{},lastWriteAt:nowISO(),migration:{at:nowISO(),from:'localStorage '+STORAGE_KEY,sha,counts,backupId:id}});
+  await txDone(tx);
+  const re=await readAll(), c1=countsOf(db), c2=countsOf(re);
+  if(JSON.stringify(c1)!==JSON.stringify(c2)||(await sha256(JSON.stringify(re.inspections)))!==(await sha256(JSON.stringify(db.inspections)))) throw new Error('Verificering efter migration fejlede');
+  S.last={main:parts.main,insp:parts.insp}; S.rev=1; S.migration={at:nowISO(),counts,sha};
+  return db;
+}
+function ensureCounters(){
+  DB.reportCounters=DB.reportCounters||{}; DB.inspections.forEach(i=>{ const m=/^RS-(\d{4})-(\d+)/.exec(i.reportNumber||''); if(m) DB.reportCounters[m[1]]=Math.max(DB.reportCounters[m[1]]||0,+m[2]); });
+}
+async function boot(){
+  try{ S.idb=await openDB(); S.mode='idb'; }
+  catch(e){ S.mode='legacy'; DB=loadDB(); S.dirty=false; banner('⚠️ Sikker lagring (IndexedDB) er ikke tilgængelig i denne browser/tilstand. Appen bruger det begrænsede browserlager. Hent jævnligt en backupfil.',[['📦 Hent backup',()=>exportBackup()]],'#E65100'); finishBoot(); return; }
+  try{ if(navigator.storage&&navigator.storage.persist){ navigator.storage.persist().then(r=>{S.persist=r;}).catch(()=>{}); } }catch(e){}
+  let meta=null;
+  try{ meta=await kvGet('meta'); }catch(e){ meta=null; }
+  try{
+    if(meta){ DB=await loadFromIDB(meta); }
+    else{
+      let raw=null; try{ raw=localStorage.getItem(STORAGE_KEY); }catch(e){}
+      if(raw){
+        try{ DB=await migrate(raw); say('Data migreret til sikkert lager — originalen er bevaret'); }
+        catch(e){ console.error('migration',e); S.mode='legacy'; DB=loadDB(); banner('⚠️ Migration til sikkert lager blev afbrudt ('+esc(e.message||e)+'). Dine data er uændrede og bruges fra det gamle lager. Hent en backup.',[['📦 Hent backup',()=>exportBackup()]],'#E65100'); finishBoot(); return; }
+      }else{
+        let seen=false; try{ seen=!!localStorage.getItem(SEEN_KEY); }catch(e){}
+        if(seen){ S.missing=true; S.readOnly=true; DB=seedEmpty(); missingBanner(); finishBoot(); return; }
+        DB=seedDB(); const parts=serialize(DB); const tx=S.idb.transaction('kv','readwrite'); const kv=tx.objectStore('kv');
+        kv.put({k:'main',json:parts.main}); for(const i in parts.insp) kv.put({k:'insp:'+i,json:parts.insp[i]}); kv.put({k:'meta',rev:1,createdAt:nowISO(),appVersion:VER,counters:{},lastWriteAt:nowISO()}); await txDone(tx);
+        S.last={main:parts.main,insp:parts.insp}; S.rev=1;
+      }
+    }
+  }catch(e){ console.error('indlæsning',e); S.corrupt=true; S.readOnly=true; DB=seedEmpty(); banner('⚠️ De gemte data kunne ikke læses ('+esc(e.message||e)+'). Intet er slettet eller overskrevet. Gendan fra en backup under System.',[['📥 Gendan fra backup',()=>{state.view='admin';render();}]]); finishBoot(); return; }
+  try{ localStorage.setItem(SEEN_KEY,'1'); }catch(e){}
+  ensureCounters(); try{ S.sizeMB=((S.last.main||'').length+Object.values(S.last.insp).reduce((n,x)=>n+x.length,0))/1048576; }catch(e){}
+  try{ const sl=await reqP(store('sealed').getAll()); sl.forEach(s=>S.sealed[s.k]={hash:s.hash}); S.arch=await reqP(store('reports').getAll()); }catch(e){}
+  for(const i of DB.inspections){ if(i.status==='closed'&&!S.sealed[i.id]){ try{ await sealInspection(i); }catch(e){} } }
+  try{ S.bc=new BroadcastChannel('reolscan_rc56'); S.bc.onmessage=ev=>{ if(ev.data&&ev.data.rev>S.rev){ S.stale=true; S.readOnly=true; conflict(); } }; }catch(e){}
+  finishBoot();
+}
+function seedEmpty(){ const d=seedDB(); d.customers=[]; d.inspections=[]; d.mailLog=[]; return d; }
+function missingBanner(){ banner('⚠️ Dine data blev ikke fundet i denne browser (lageret kan være ryddet). Der er IKKE indlæst demodata, og intet overskrives. Gendan fra din backupfil.',[['📥 Gendan fra backupfil',()=>pickFile()],['Start med tom database',()=>{ if(confirm('Start på en tom database? Gamle data kan kun gendannes fra en backupfil.')){ S.missing=false; S.readOnly=false; DB=seedEmpty(); DB.inspections=[]; startFresh(); } }]]); }
+async function startFresh(){ try{ const parts=serialize(DB); const tx=S.idb.transaction('kv','readwrite'); const kv=tx.objectStore('kv'); kv.put({k:'main',json:parts.main}); kv.put({k:'meta',rev:1,createdAt:nowISO(),appVersion:VER,counters:{},lastWriteAt:nowISO()}); await txDone(tx); S.last={main:parts.main,insp:{}}; S.rev=1; S.missing=false; unban(); render(); }catch(e){ alert('Kunne ikke starte: '+e.message); } }
+function pickFile(){ let f=document.getElementById('rcPickFile'); if(!f){ f=document.createElement('input'); f.type='file'; f.id='rcPickFile'; f.accept='.json,application/json'; f.style.display='none'; f.onchange=()=>{ if(f.files[0]) pickRestoreFile(f.files[0]); f.value=''; }; document.body.appendChild(f);} f.click(); }
+function finishBoot(){
+  window.addEventListener('beforeunload',e=>{ if(S.dirty||S.save.state==='pending'||S.save.state==='fail'){ try{flush();}catch(x){} e.preventDefault(); e.returnValue=''; } });
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') flush(); });
+  window.addEventListener('pagehide',()=>flush());
+  if(S.mode==='idb'){
+    setInterval(()=>{ if(!S.readOnly&&S.rev!==S.lastBackupRev&&DB.inspections.some(i=>i.status==='open')) internalBackup('igangvaerende').catch(()=>{}); },5*60*1000);
+    setTimeout(()=>{ archiveMissing(); },1500);
+  }
+}
+return {S,boot,save,flush,isLocked,sealInspection,nextReportNumber,archivePdf,getPdf,archFor,internalBackup,listInternal,exportBackup,verifyBackupText,pickRestoreFile,pickFile,restoreInternal,bkState,dkTime,sha256,countsOf,banner,unban,archiveMissing,startFresh,
+  info:()=>({mb:S.sizeMB,pct:Math.min(100,Math.round(S.sizeMB*20))})};
+})();
+
+/* =========================================================
+   RC5.6 — BRUGERFLADE: backupstatus, rapportarkiv, revisioner
+========================================================= */
+const RC56UI = (function(){
+const S=RC56.S;
+const col={ok:'#1B5E20',warn:'#E65100',bad:'#C62828',crit:'#C62828'};
+function homeBadge(){
+  const st=RC56.bkState(); if(st.lvl==='ok') return;
+  const v=document.getElementById('view'); if(!v||document.getElementById('rcHomeBadge')) return;
+  const d=document.createElement('div'); d.id='rcHomeBadge';
+  d.style.cssText='max-width:640px;margin:0 auto 10px;padding:10px 14px;border-radius:10px;background:'+(st.lvl==='warn'?'#FFF3E0':'#FDECEA')+';color:'+col[st.lvl]+';font-weight:600;font-size:14px;cursor:pointer;border:1.5px solid '+col[st.lvl];
+  d.textContent='⚠️ '+st.txt+' — tryk for at åbne System';
+  d.onclick=()=>{ if(typeof openAdminPinPrompt==='function') openAdminPinPrompt(); else { state.view='admin'; render(); } };
+  v.insertBefore(d,v.firstChild);
+}
+function saveLine(){
+  const s=S.save; if(S.mode!=='idb') return '<span style="color:'+col.warn+'">Begrænset lagring (localStorage)</span>';
+  if(s.state==='ok') return '<span style="color:'+col.ok+'">✔ Alle ændringer er gemt og verificeret'+(s.at?' ('+RC56.dkTime(s.at)+')':'')+'</span>';
+  if(s.state==='pending') return '<span style="color:'+col.warn+'">Gemmer…</span>';
+  return '<span style="color:'+col.bad+'">✖ Ikke gemt: '+esc(s.err||'')+'</span>';
+}
+function adminPanel(){
+  const st=RC56.bkState(), v=S.bk.lastVerified, li=S.bk.lastInternal;
+  return `<div class="panel" id="rcPanel"><h2>🛡️ Datasikkerhed og backup</h2>
+  <div style="padding:10px 14px;border-radius:10px;border:1.5px solid ${col[st.lvl]};color:${col[st.lvl]};font-weight:700;margin-bottom:10px">${st.lvl==='ok'?'✔':'⚠️'} ${esc(st.txt)}</div>
+  <div style="font-size:14px;line-height:1.6">
+   <div>Lager: ${S.mode==='idb'?'Sikkert browserlager (IndexedDB) · ca. '+S.sizeMB.toFixed(1)+' MB':'Begrænset lagring'} · beskyttet mod automatisk oprydning: ${S.persist===true?'ja':S.persist===false?'<b>nej (ikke bevilget af enheden)</b>':'ukendt'}</div>
+   <div>${saveLine()}</div>
+   <div>Seneste backupfil: ${v?esc(v.filename)+' · '+RC56.dkTime(v.at)+' · '+(v.size/1048576).toFixed(1)+' MB · '+v.counts.eftersyn+' eftersyn, '+v.counts.billeder+' fotos/underskrifter, '+v.counts.pdf+' PDF-rapporter':'ingen'}</div>
+   <div>Seneste interne kopi i browseren: ${li&&!li.error?RC56.dkTime(li.at)+' ('+esc(li.kind)+')':li?'<span style="color:'+col.bad+'">mislykkedes</span>':'ingen endnu'}</div>
+   <div>Gemte PDF-rapporter i arkivet: ${S.arch.length} · låste afsluttede eftersyn: ${Object.keys(S.sealed).length}</div>
+   ${S.migration?`<div>Migreret fra RC5.5-lager: ${RC56.dkTime(S.migration.at)} — originalen er bevaret i det gamle lager og i en intern kopi.</div>`:''}
+  </div>
+  <div class="btn-row">
+   <button class="btn btn-primary" onclick="adminBackupExport()">📦 Eksportér samlet backupfil</button>
+   ${navigator.share&&navigator.canShare?`<button class="btn btn-ghost" onclick="RC56.exportBackup({share:true})">🔗 Del backupfil (fx til OneDrive)</button>`:''}
+   <button class="btn btn-ghost" onclick="RC56.pickFile()">📥 Gendan fra backupfil</button>
+   <button class="btn btn-ghost" onclick="RC56UI.showInternal()">🕘 Interne kopier</button>
+   <button class="btn btn-ghost" onclick="state.view='archive';render()">🗄️ Rapportarkiv</button>
+  </div>
+  <div id="rcInternal"></div>
+  <div style="margin-top:10px;padding:10px 14px;background:#FFF8E1;border:1.5px solid #E0A800;border-radius:10px;font-size:13.5px;line-height:1.5">
+   <b>Vigtigt:</b> Automatisk ekstern backup er <b>ikke etableret i denne version</b>. Data og rapporter ligger kun på denne enhed (og i de interne kopier i samme browser). Gem backupfilen manuelt i virksomhedens OneDrive eller anden godkendt placering, efter hvert afsluttet eftersyn og mindst ugentligt. En lokal kopi alene giver ikke fuld datasikkerhed — mistes eller nulstilles enheden, kan data kun gendannes fra en backupfil, I selv har gemt.
+  </div></div>`;
+}
+async function showInternal(){
+  const el=document.getElementById('rcInternal'); if(!el) return; const l=await RC56.listInternal();
+  el.innerHTML=l.length?'<table style="width:100%;font-size:13px;margin-top:8px"><tr style="text-align:left"><th>Tidspunkt</th><th>Type</th><th>Indhold</th><th></th></tr>'+l.map(m=>`<tr><td>${RC56.dkTime(m.at)}</td><td>${esc(m.kind)}</td><td>${m.counts.eftersyn} eftersyn, ${m.counts.billeder} fotos</td><td><button class="btn btn-ghost" style="padding:5px 10px;font-size:12px" onclick="RC56.restoreInternal('${m.id}')">Gendan…</button></td></tr>`).join('')+'</table>':'<div style="margin-top:8px;font-size:13px">Ingen interne kopier endnu.</div>';
+}
+/* ---- rapportarkiv ---- */
+function renderArchive(){
+  setTimeout(()=>listArchive(''),0);
+  return `<div class="panel"><h2>🗄️ Rapportarkiv</h2>
+  <div style="font-size:13.5px;margin-bottom:8px">Færdige PDF-rapporter gemmes én gang som selvstændige filer, når eftersynet afsluttes. De kan ikke overskrives eller slettes i appen; en rettelse får en ny revision og et nyt rapportnummer.</div>
+  <input id="rcQ" class="input" placeholder="Søg på kunde, dato, rapportnummer eller reolnummer" style="width:100%;padding:12px;font-size:16px" oninput="RC56UI.listArchive(this.value)">
+  <div id="rcList" style="margin-top:10px"></div></div>
+  <div class="btn-row"><button class="btn btn-ghost" onclick="state.view='admin';render()">← Tilbage til System</button></div>`;
+}
+function listArchive(q){
+  const el=document.getElementById('rcList'); if(!el) return; q=(q||'').toLowerCase().trim();
+  const rows=S.arch.filter(a=>!q||[a.reportNumber,a.customer,a.date,fmtDate(a.date),a.address,(a.reols||[]).join(' ')].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+  el.innerHTML=rows.length?rows.map(a=>`<div class="report-list-item"><div class="info"><h4>${esc(a.customer)} <span class="mono" style="font-size:12px;color:var(--grey-mid)">${esc(a.reportNumber)}</span></h4>
+   <div class="meta">Eftersyn ${fmtDate(a.date)} · ${(a.size/1048576).toFixed(2)} MB · gemt ${RC56.dkTime(a.createdAt)}${a.revisionOf?' · revision':''}<br>SHA-256: <span class="mono">${a.sha256.slice(0,16)}…</span>${/genereret/.test(a.source)?'<br><i>'+esc(a.source)+'</i>':''}</div></div>
+   <div class="btn-row" style="margin-top:0"><button class="btn btn-primary" onclick="RC56UI.openPdf('${a.key}')">Åbn</button><button class="btn btn-ghost" onclick="RC56UI.dlPdf('${a.key}')">⬇️ Download</button></div></div>`).join(''):'<div style="padding:12px">Ingen rapporter fundet.</div>';
+}
+async function openPdf(key){ const b=await RC56.getPdf(key); if(!b) return toast('Rapporten kunne ikke læses fra arkivet'); window.open(URL.createObjectURL(b),'_blank'); }
+async function dlPdf(key){ const b=await RC56.getPdf(key); if(!b) return toast('Rapporten kunne ikke læses fra arkivet'); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=key+'.pdf'; document.body.appendChild(a); a.click(); a.remove(); }
+/* ---- revision ---- */
+function askRevision(inspId){
+  const o=getInspection(inspId); if(!o||o.status!=='closed') return;
+  const ov=document.createElement('div'); ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100000;display:flex;align-items:center;justify-content:center;padding:12px';
+  ov.innerHTML=`<div style="background:#fff;border-radius:12px;max-width:520px;width:100%;padding:20px"><h2 style="margin:0 0 8px">Opret revision</h2>
+  <div style="font-size:14px;margin-bottom:8px">Rapport <b>${esc(o.reportNumber)}</b> er afsluttet og låst og ændres ikke. Rettelser sker i en <b>ny revision</b> med nyt rapportnummer. Originalen og dens PDF bevares.</div>
+  <textarea id="rcReason" rows="3" style="width:100%;font-size:16px;padding:8px" placeholder="Årsag til revisionen (mindst 5 tegn)"></textarea>
+  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:10px"><button class="btn btn-ghost" id="rcRc">Annullér</button><button class="btn btn-primary" id="rcRg">Opret revision</button></div></div>`;
+  document.body.appendChild(ov); document.getElementById('rcRc').onclick=()=>ov.remove();
+  document.getElementById('rcRg').onclick=()=>{ const r=document.getElementById('rcReason').value.trim(); if(r.length<5){ toast('Skriv en årsag til revisionen'); return; } ov.remove(); createRevision(inspId,r); };
+}
+function createRevision(inspId,reason){
+  const o=getInspection(inspId); if(!o) return;
+  const n=JSON.parse(JSON.stringify(o)); const root=o.baseReportNumber||o.reportNumber;
+  const rev=1+DB.inspections.filter(i=>i.baseReportNumber===root||i.reportNumber===root).length;
+  n.id=uid('insp'); n.status='open'; n.revisionOf=o.id; n.baseReportNumber=root; n.revision=rev+0; n.revisionReason=reason; n.revisionCreatedAt=new Date().toISOString();
+  n.reportNumber=null; n.nextInspection=null; if(n.konklusion) n.konklusion.approved=false;
+  DB.inspections.push(n); saveDB(DB);
+  state.currentInspectionId=n.id; state.view='wizard'; state.wizardTab='stamdata'; render(); toast('Revision oprettet — originalen '+o.reportNumber+' er uændret');
+}
+function revLabel(i){
+  if(i.revisionOf) return '<span class="pill yellow" style="margin-left:6px">Revision af '+esc(i.baseReportNumber||'')+'</span>';
+  const r=DB.inspections.filter(x=>x.revisionOf===i.id); return r.length?'<span class="pill" style="margin-left:6px">Revideret ('+r.length+')</span>':'';
+}
+return {homeBadge,adminPanel,showInternal,renderArchive,listArchive,openPdf,dlPdf,askRevision,createRevision,revLabel};
+})();
+
+</script>
 <script>
 /* ============================================================
    SKIFT LOGO HER
@@ -1131,6 +1680,42 @@ function loadDB(){
   saveDB(fresh);
   return fresh;
 }
+function normalizeDB(db){
+      db.config = db.config || {};
+      db.config.suppliers = db.config.suppliers || ['Constructor','Dexion','Stow','AJ Produkter','Reoler A/S','Andet'];
+      db.config.roles = db.config.roles || ['Lagerchef','Produktionschef','Teknisk chef','Ekstern montør'];
+      db.config.locationTypes = db.config.locationTypes || ['Hal A','Hal B','Produktion','Pakkeri','Fryselager'];
+      db.config.reolTypes = db.config.reolTypes || ['Pallereol','Grenreol','Dækreol','Småvarelager','Gennemløbsreol','Specialreol'];
+      db.config.defectTypes = db.config.defectTypes || ['Beskadiget stolpe','Beskadiget vange','Manglende sikringstap','Manglende ankerbolt','Beskadiget fodplade','Skæv diagonal','Korrosion','Påkørselsskade','Deformation','Manglende belastningsskilt','Manglende værn','Revne','Overbelastning','Andet'];
+      ['Beskadiget stolpe','Beskadiget vange','Manglende sikringstap','Manglende ankerbolt','Beskadiget fodplade','Påkørselsskade','Deformation','Manglende værn','Revne','Overbelastning'].forEach(t=>{
+        if(!db.config.defectTypes.includes(t)) db.config.defectTypes.push(t);
+      });
+      db.pilotFeedback = db.pilotFeedback || [];
+      const codeMap = {'cust-carletti':'CA','cust-bramidan':'BA','cust-reoler':'RA'};
+      db.customers.forEach(c=>{
+        if(!c.code) c.code = codeMap[c.id] || c.name.replace(/[^A-ZÆØÅa-zæøå]/g,'').slice(0,2).toUpperCase();
+        if(!c.documents) c.documents = [];
+        if(!c.locations) c.locations = [{name:'Hal A',archived:false},{name:'Hal B',archived:false}];
+        c.documents.forEach(d=>{ if(!d.id) d.id=uid('doc'); if(!d.uploadedBy) d.uploadedBy='John Finmann'; });
+        if(!c.mailConfig) c.mailConfig = defaultMailConfig(c);
+        if(c.phone===undefined) c.phone='';
+        if(c.cvr===undefined) c.cvr='';
+        if(c.active===undefined) c.active=true;
+        if(c.favorite===undefined) c.favorite=false;
+      });
+      db.mailLog = db.mailLog || [];
+      db.inspections.forEach(i=>{
+        if(i.vurdering===undefined) i.vurdering = null;
+        if(!i.checklist) i.checklist = {};
+        // RC5.5: RC5.3 genererede en opdigtet tjekliste (13×OK + Diagonaler=afvigelse). Den er aldrig udfyldt af en inspektør → vises som "Ikke kontrolleret"; original gemmes uændret.
+        (function(){ const fab={stolper:'ok',vanger:'ok',diagonaler:'fejl',bjaelker:'ok',forankring:'ok',sikringssplit:'ok',belastningsskilte:'ok',paakorselsvaern:'ok',raekvaerk:'ok',gangarealer:'ok',belysning:'ok',gulv:'ok',skiltning:'ok',orden:'ok'};
+          const ks=Object.keys(i.checklist); if(ks.length===14 && ks.every(k=>i.checklist[k]===fab[k])){ i.checklistAutoRC53=i.checklist; i.checklist={}; } })();
+        if(i.ctrlVersion===undefined) i.ctrlVersion = (i.status==='closed') ? 14 : 18;
+        if(!i.measurements) i.measurements = [];
+        i.reoler.forEach(r=>{ if(r.hal===undefined) r.hal=''; if(r.reolraekke===undefined) r.reolraekke=''; });
+      });
+  return db;
+}
 var _saveErrShown=false, _lowSpaceWarned=false, _dbCorrupt=false, _loadWarning=null;
 function showDataBanner(msg){
   try{
@@ -1147,7 +1732,8 @@ function showDataBanner(msg){
   }catch(e){}
 }
 function hideDataBanner(){ try{ const b=document.getElementById('dataBanner'); if(b) b.remove(); }catch(e){} }
-function saveDB(db){
+function saveDB(db){ return RC56.save(db); }
+function saveDBLegacyUnused(db){
   let str;
   try{
     str = JSON.stringify(db);
@@ -1165,7 +1751,7 @@ function saveDB(db){
   return true;
 }
 function storageInfo(){
-  try{ const raw=localStorage.getItem(STORAGE_KEY)||''; return {mb:raw.length/1048576, pct:Math.min(100,Math.round(raw.length/50000))}; }catch(e){ return {mb:0,pct:0}; }
+  return RC56.info();
 }
 /* Komprimér foto/tegning før lagring (localStorage har ca. 5 MB). Returnerer dataURL. */
 function compressImage(file, maxDim, quality){
@@ -1281,7 +1867,7 @@ async function testAddrToken(){
     out.textContent = m==='OFFLINE'?'Ingen internetforbindelse.': m==='BAD_TOKEN'?'Token afvist af Adressevælger.':'Kunne ikke kontakte Adressevælger ('+m+').'; }
 }
 
-let DB = loadDB();
+let DB = seedDB();
 let state = {
   view:'home',
   currentInspectionId:null,
@@ -1340,8 +1926,10 @@ function render(){
     case 'adminSecurity': setCrumb('System · Sikkerhed'); v.innerHTML = renderAdminSecurity(); break;
     case 'adminLicense': setCrumb('System · Licens & Version'); v.innerHTML = renderAdminLicense(); break;
     case 'fagligHjaelp': setCrumb('Faglig hjælp'); v.innerHTML = renderFagligHjaelp(); break;
+    case 'archive': setCrumb('Rapportarkiv'); v.innerHTML = RC56UI.renderArchive(); break;
     case 'reportNotFound': setCrumb('Rapport'); v.innerHTML = renderReportNotFound(); break;
   }
+  if(state.view==='home'){ try{ RC56UI.homeBadge(); }catch(e){} }
   setTimeout(()=>{ try{ attachAddressSearch('f_address'); attachAddressSearch('w_address'); }catch(e){} try{ updateReuseRow(); }catch(e){} },0);
 }
 
@@ -2232,6 +2820,7 @@ function cancelEditReol(){
 }
 function removeReol(i){
   const insp = getInspection(state.currentInspectionId);
+  if(insp&&insp.status==='closed'){ toast('🔒 Afsluttet eftersyn er låst — opret en revision for at rette'); return; }
   insp.reoler.splice(i,1);
   saveDB(DB); render();
 }
@@ -2313,12 +2902,14 @@ function renderDmgCard(group, insp){
 function removeSkadeGroup(idsStr, confirmed){
   const ids = idsStr.split(',');
   const insp = getInspection(state.currentInspectionId);
+  if(insp&&insp.status==='closed'){ toast('🔒 Afsluttet eftersyn er låst — opret en revision for at rette'); return; }
   if(confirmed!==true){ const rows=insp.skader.filter(s=>ids.includes(s.id)); const n=rows[0]?(rows[0].photos||[]).filter(p=>!PH(p)).length:0; fhConfirm('Fjern skaden'+(n?' og dens '+n+' foto'+(n===1?'':'s'):'')+'? Det kan ikke fortrydes.','Ja, fjern',()=>removeSkadeGroup(idsStr,true)); return; }
   insp.skader = insp.skader.filter(s=>!ids.includes(s.id));
   saveDB(DB); render();
 }
 function removeSkade(id){
   const insp = getInspection(state.currentInspectionId);
+  if(insp&&insp.status==='closed'){ toast('🔒 Afsluttet eftersyn er låst — opret en revision for at rette'); return; }
   insp.skader = insp.skader.filter(s=>s.id!==id);
   saveDB(DB); render();
 }
@@ -3283,6 +3874,7 @@ function wizardAfslut(insp){
       <div class="completion-secondary">
         <button class="btn btn-ghost" onclick="goHome()">← Forside</button>
         <button class="btn btn-ghost" onclick="state.view='reports';render()">📄 Alle rapporter</button>
+        <button class="btn btn-ghost" onclick="RC56UI.askRevision('${insp.id}')">✏️ Opret revision</button>
       </div>
     </div>`;
   }
@@ -3331,16 +3923,28 @@ function finishInspection(){
   const insp = getInspection(state.currentInspectionId);
   if(!insp.vurdering){ toast('Vælg samlet vurdering — den foretages af inspektøren'); return; }
   if(!(insp.konklusion&&insp.konklusion.approved&&insp.konklusion.text)){ toast('Gennemgå og godkend eftersynets konklusion, før du afslutter'); return; }
-  const closedCount = DB.inspections.filter(i=>i.status==='closed').length;
-  insp.reportNumber = 'RS-'+ (new Date(insp.date)).getFullYear() + '-' + String(closedCount+1).padStart(4,'0');
+  if(RC56.S.readOnly){ toast('Appen er låst/beskyttet — kan ikke afslutte nu'); return; }
+  insp.reportNumber = RC56.nextReportNumber(insp);
   const next = new Date(insp.date);
   next.setMonth(next.getMonth()+12);
   insp.nextInspection = next.toISOString().slice(0,10);
   insp.status='closed';
   prepareReportMail(insp);
   saveDB(DB);
+  RC56.sealInspection(insp);
   render();
   toast('Eftersyn afsluttet — rapport '+insp.reportNumber+' oprettet');
+  rc56ArchiveAfterClose(insp.id);
+}
+async function rc56ArchiveAfterClose(id){
+  try{
+    await RC56.flush();
+    const insp=getInspection(id); const r=await generatePDFBuild(id,{asBlob:true});
+    if(!r||!r.blob) throw new Error('PDF kunne ikke genereres');
+    await RC56.archivePdf(insp,r.blob,'ved afslutning');
+    await RC56.internalBackup('afslutning');
+    toast('✅ Rapport '+insp.reportNumber+' er gemt i arkivet (verificeret). Husk at hente en backupfil under System.');
+  }catch(e){ console.error(e); RC56.banner('⚠️ Eftersynet er afsluttet, men rapportens PDF blev IKKE gemt i arkivet ('+esc(e.message||e)+'). Appen forsøger igen ved næste start. Brug "Download PDF" og gem filen.',[]); }
 }
 function prepareReportMail(insp){
   const c = DB.customers.find(x=>x.id===insp.customerId);
@@ -3422,7 +4026,7 @@ function renderReports(){
       return `
       <div class="report-list-item">
         <div class="info">
-          <h4>${esc(i.customerName)} <span class="mono" style="font-size:12px;color:var(--grey-mid)">${esc(i.reportNumber)}</span></h4>
+          <h4>${esc(i.customerName)} <span class="mono" style="font-size:12px;color:var(--grey-mid)">${esc(i.reportNumber)}</span>${RC56UI.revLabel(i)}</h4>
           <div class="meta">Reoleftersyn ${fmtDate(i.date)} · ${i.reoler.length} reoler · ${i.skader.length} skader
             <span class="pill green" style="margin-left:6px">${counts.green}</span>
             <span class="pill yellow">${counts.yellow}</span>
@@ -3436,6 +4040,7 @@ function renderReports(){
           <button class="btn btn-green" onclick="openSendReport('${i.id}')">📧 Send rapport til kunde</button>
           <span style="align-self:center">${fhMailBadge(i.id)}</span>
           <button class="btn btn-ghost share-btn" onclick="sharePDF('${i.id}')">🔗 Del PDF</button>
+          <button class="btn btn-ghost" onclick="RC56UI.askRevision('${i.id}')">✏️ Opret revision</button>
           <button class="btn btn-ghost" onclick="testQR('${i.id}')" title="Åbner rapporten på denne enhed">🔗 Test QR</button>
         </div>
       </div>`;
@@ -4185,6 +4790,7 @@ function submitAdminPin(){
 
 function renderAdmin(){
   return `
+  ${RC56UI.adminPanel()}
   <div class="tile-grid">
     <div class="tile" onclick="state.view='adminCustomers';render()">
       <div class="icon">🏢</div>
@@ -4204,17 +4810,17 @@ function renderAdmin(){
     <div class="tile" onclick="adminBackupExport()">
       <div class="icon">📦</div>
       <h3>Backup</h3>
-      <p>Eksportér al data som JSON-fil. Lager brugt: ${storageInfo().mb.toFixed(1)} MB (${storageInfo().pct}%).</p>
+      <p>Samlet backupfil med verificering: eftersyn, fotos, underskrifter og PDF-rapporter. Lager: ${storageInfo().mb.toFixed(1)} MB.</p>
     </div>
     <div class="tile" onclick="adminImportTrigger()">
       <div class="icon">📥</div>
       <h3>Import</h3>
-      <p>Gendan fra JSON-backup. Advarer før eksisterende data erstattes.</p>
+      <p>Gendan fra backupfil. Viser indholdet først og beskytter eksisterende data.</p>
     </div>
-    <div class="tile" onclick="adminBackupExport()">
-      <div class="icon">📤</div>
-      <h3>Eksport</h3>
-      <p>Eksportér al data som JSON-fil.</p>
+    <div class="tile" onclick="state.view='archive';render()">
+      <div class="icon">🗄️</div>
+      <h3>Rapportarkiv</h3>
+      <p>${RC56.S.arch.length} gemte PDF-rapporter — søg på kunde, dato, rapportnummer, reol.</p>
     </div>
     <div class="tile" onclick="state.view='adminDemoData';render()">
       <div class="icon">🧪</div>
@@ -4229,11 +4835,11 @@ function renderAdmin(){
     <div class="tile" onclick="state.view='adminLicense';render()">
       <div class="icon">🔑</div>
       <h3>Licens &amp; Version</h3>
-      <p>ReolScan RC5.5 — Reoler A/S.</p>
+      <p>ReolScan RC5.6 — Reoler A/S.</p>
     </div>
   </div>
 
-  <input type="file" id="adminImportFile" accept="application/json" style="display:none" onchange="adminImportFile(event)">
+  <input type="file" id="adminImportFile" accept=".json,application/json" style="display:none" onchange="adminImportFile(event)">
 
   <div class="btn-row">
     <button class="btn btn-ghost" onclick="goHome()">← Forlad System</button>
@@ -4245,7 +4851,7 @@ function renderAdminLicense(){
   <div class="panel">
     <img class="license-logo" src="${BRAND.files.light}" alt="Reoler A/S" onerror="this.onerror=null;this.src=brandFallback('logoLight')">
     <div class="formgrid">
-      <div class="field"><label>Version</label><input value="ReolScan RC5.5" readonly></div>
+      <div class="field"><label>Version</label><input value="ReolScan RC5.6" readonly></div>
       <div class="field"><label>Licens</label><input value="Reoler A/S" readonly></div>
     </div>
   </div>
@@ -4444,65 +5050,9 @@ function backupCounts(d){
   return {kunder:(d.customers||[]).length, eftersyn:insp.length, reoler:insp.reduce((n,x)=>n+((x.reoler||[]).length),0), skader:insp.reduce((n,x)=>n+((x.skader||[]).length),0)};
 }
 function adminImportFile(e){
-  const file = e.target.files[0];
-  if(!file) return;
-  const input = e.target;
-  const reader = new FileReader();
-  reader.onerror = ()=>{ toast('Filen kunne ikke læses'); input.value=''; };
-  reader.onload = ev=>{
-    let imported;
-    try{ imported = JSON.parse(ev.target.result); }
-    catch(err){ toast('Kunne ikke læse filen — ugyldig JSON. Eksisterende data er uændret.'); input.value=''; return; }
-    if(!imported || !Array.isArray(imported.customers) || !Array.isArray(imported.inspections)){
-      toast('Filen er ikke en gyldig ReolScan-backup. Eksisterende data er uændret.'); input.value=''; return;
-    }
-    const cur = backupCounts(DB), inc = backupCounts(imported);
-    const meta = imported._backup ? ('\nBackup oprettet: '+(imported._backup.exportedAt||'ukendt')+' (ReolScan '+(imported._backup.version||'?')+')') : '\n(Ældre backup uden metadata)';
-    const msg = '⚠️ GENDAN BACKUP\n\nDette ERSTATTER alle data på denne enhed.\n\n'
-      + 'Nu på enheden: '+cur.kunder+' kunder, '+cur.eftersyn+' eftersyn, '+cur.reoler+' reoler, '+cur.skader+' skader\n'
-      + 'I backup-filen: '+inc.kunder+' kunder, '+inc.eftersyn+' eftersyn, '+inc.reoler+' reoler, '+inc.skader+' skader'
-      + meta + '\n\nEn sikkerhedskopi af nuværende data hentes automatisk først.\n\nFortsæt?';
-    if(!confirm(msg)){ toast('Import annulleret — ingen data ændret'); input.value=''; return; }
-    const previous = DB;
-    adminBackupExport('foer-import');
-    try{
-      delete imported._backup;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(imported));
-    }catch(err){
-      DB = previous; saveDB(DB);
-      showDataBanner('⚠️ Import mislykkedes: backup-filen er for stor til enhedens lager. Eksisterende data er bevaret.');
-      input.value=''; return;
-    }
-    const loaded = loadDB();
-    if(_dbCorrupt){ _dbCorrupt=false; DB = previous; saveDB(DB); toast('Backup-filen kunne ikke anvendes — eksisterende data er bevaret'); input.value=''; return; }
-    DB = loaded;
-    state.currentInspectionId = null; state.view='admin';
-    toast('Backup gendannet: '+inc.eftersyn+' eftersyn, '+inc.kunder+' kunder');
-    input.value='';
-    render();
-  };
-  reader.readAsText(file);
+  const file=e.target.files[0]; if(!file) return; RC56.pickRestoreFile(file); e.target.value='';
 }
-function adminBackupExport(tag){
-  try{
-    const out = Object.assign({}, DB, {_backup:{app:'ReolScan', version:'RC5.5', exportedAt:new Date().toISOString(), counts:backupCounts(DB)}});
-    const dataStr = JSON.stringify(out, null, 2);
-    const blob = new Blob([dataStr], {type:'application/json'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'reolscan-backup-'+(typeof tag==='string'?tag+'-':'')+todayISO()+'.json';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(()=>URL.revokeObjectURL(url), 4000);
-    toast('Backup eksporteret ('+(dataStr.length/1048576).toFixed(1)+' MB)');
-    return true;
-  }catch(err){
-    showDataBanner('⚠️ Backup kunne ikke oprettes: '+(err&&err.message?err.message:err));
-    return false;
-  }
-}
+function adminBackupExport(tag){ return RC56.exportBackup(); }
 function renderAdminSecurity(){
   return `
   <div class="panel">
@@ -4558,19 +5108,26 @@ function renderAdminDemoData(){
     <button class="btn btn-ghost" onclick="state.view='admin';render()">← Tilbage til System</button>
   </div>`;
 }
-function loadDemoData(){
-  if(!confirm('Indlæs demo-data? Dette overskriver al nuværende data.')) return;
-  DB = seedDB();
-  saveDB(DB);
-  goHome();
-  toast('Demo-data indlæst');
+function rc56AddMissingDemo(){
+  const sd=seedDB(); const cI=new Set(DB.customers.map(c=>c.id)), iI=new Set(DB.inspections.map(i=>i.id)); let n=0;
+  sd.customers.forEach(c=>{ if(!cI.has(c.id)){ DB.customers.push(c); n++; } }); sd.inspections.forEach(i=>{ if(!iI.has(i.id)){ DB.inspections.push(i); n++; } });
+  return n;
 }
-function deleteDemoData(){
-  if(!confirm('Slet al data? Dette kan ikke fortrydes.')) return;
-  DB = {config: seedDB().config, pilotFeedback:[], customers:[], inspections:[]};
-  saveDB(DB);
-  goHome();
-  toast('Data slettet');
+function loadDemoData(){
+  if(!confirm('Tilføj manglende demo-eftersyn? Eksisterende data ændres eller overskrives IKKE.')) return;
+  const n=rc56AddMissingDemo(); saveDB(DB); goHome(); toast(n?'Demo-data tilføjet ('+n+')':'Demo-data findes allerede');
+}
+async function deleteDemoData(){
+  const sd=seedDB(), sc=new Set(sd.customers.map(c=>c.id)), si=new Set(sd.inspections.map(i=>i.id));
+  const dI=DB.inspections.filter(i=>si.has(i.id)), dC=DB.customers.filter(c=>sc.has(c.id)&&!DB.inspections.some(i=>i.customerId===c.id&&!si.has(i.id)));
+  if(!dI.length&&!dC.length){ toast('Ingen demo-data at slette'); return; }
+  const keep=DB.inspections.length-dI.length;
+  const t=prompt('Slet KUN demo-data ('+dI.length+' eftersyn, '+dC.length+' kunder). Dine egne eftersyn og rapporter ('+keep+') røres ikke.\n\nEn sikkerhedskopi oprettes først. Skriv SLET for at bekræfte.');
+  if((t||'').trim().toUpperCase()!=='SLET'){ toast('Annulleret — intet slettet'); return; }
+  try{ await RC56.internalBackup('foer-sletning'); }catch(e){ toast('Sletning afbrudt — sikkerhedskopi kunne ikke oprettes'); return; }
+  const dc=new Set(dC.map(c=>c.id));
+  DB.inspections=DB.inspections.filter(i=>!si.has(i.id)); DB.customers=DB.customers.filter(c=>!dc.has(c.id));
+  saveDB(DB); goHome(); toast('Demo-data slettet (sikkerhedskopi gemt under System → Interne kopier)');
 }
 function renderSettings(){
   function listSection(title, key, icon){
@@ -4591,10 +5148,10 @@ function renderSettings(){
     <h2>Indstillinger</h2>
     <div class="formgrid">
       <div class="field"><label>Standard-inspektør</label><input id="settings_inspector" value="${getInspectorName()}" onchange="setInspectorName(this.value)" placeholder="Dit navn"></div>
-      <div class="field"><label>Version</label><input value="ReolScan RC5.5" readonly></div>
+      <div class="field"><label>Version</label><input value="ReolScan RC5.6" readonly></div>
     </div>
     <div class="btn-row">
-      <button class="btn btn-danger" onclick="resetDemo()">↺ Nulstil demo-data</button>
+      <button class="btn btn-danger" onclick="resetDemo()">↺ Gendan manglende demo-data</button>
     </div>
     <p style="font-size:12px;color:var(--grey-mid);margin-top:14px">Al data gemmes lokalt på denne enhed. Synkronisering på tværs af enheder tilføjes i v1.1.</p>
   </div>
@@ -4718,11 +5275,8 @@ function removeConfigItem(key, i){
   saveDB(DB); render();
 }
 function resetDemo(){
-  if(!confirm('Nulstil al data til demo-udgangspunkt? Dette kan ikke fortrydes.')) return;
-  DB = seedDB();
-  saveDB(DB);
-  goHome();
-  toast('Demo-data nulstillet');
+  if(!confirm('Gendan manglende demo-data? Dine egne data og rapporter ændres eller slettes IKKE.')) return;
+  const n=rc56AddMissingDemo(); saveDB(DB); goHome(); toast(n?'Manglende demo-data gendannet ('+n+')':'Demo-data findes allerede');
 }
 
 /* =========================================================
@@ -5266,14 +5820,12 @@ function toast(msg){
 }
 
 /* init */
-resolveReportDeepLink();
-try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+try{ document.getElementById('view').innerHTML='<div class="panel">Indlæser data…</div>'; }catch(e){}
 // Skjul "Del PDF"-knapper på platforme der ikke understøtter Web Share API (fx Windows Chrome desktop)
 if(typeof navigator.share === 'undefined'){
   document.documentElement.classList.add('no-share');
 }
-render();
-if(_loadWarning) showDataBanner(_loadWarning);
+RC56.boot().then(()=>{ resolveReportDeepLink(); render(); if(_loadWarning) showDataBanner(_loadWarning); }).catch(e=>{ console.error('boot',e); try{ render(); }catch(x){} });
 
 function resolveReportDeepLink(){
   try{
@@ -5958,6 +6510,19 @@ async function fhPrepPdfImages(insp){
 
 /* ---------- generatePDF: forbereder billeder, bygger PDF, gemmer ---------- */
 async function generatePDF(inspId, opts){
+  const insp0=getInspection(inspId);
+  if(insp0&&insp0.status==='closed'){
+    const a=RC56.archFor(insp0);
+    if(a){ const blob=await RC56.getPdf(a.key);
+      if(blob){ const filename=a.key+'_'+(insp0.customerName||'').replace(/[^a-z0-9]+/gi,'_')+'.pdf';
+        const ph=(insp0.skader||[]).reduce((n,x)=>n+((x.photos||[]).length),0);
+        if(opts&&opts.asBlob) return {blob,filename,pages:a.pages,photos:ph,fail:0,archived:true};
+        const u=URL.createObjectURL(blob), l=document.createElement('a'); l.href=u; l.download=filename; document.body.appendChild(l); l.click(); l.remove(); setTimeout(()=>URL.revokeObjectURL(u),8000);
+        toast('Gemt original-PDF downloadet ('+fhFmtSize(blob.size)+')'); return {blob,filename}; } }
+  }
+  return generatePDFBuild(inspId,opts);
+}
+async function generatePDFBuild(inspId, opts){
   const insp=getInspection(inspId); if(!insp){ toast('Eftersyn ikke fundet'); return null; }
   const st=await fhPrepPdfImages(insp);
   const r=generatePDFSync(inspId, Object.assign({}, opts||{}, {imgStats:st}));

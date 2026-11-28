@@ -1,0 +1,90 @@
+TESTRESULTAT ReolScan RC5.6 — 28-11-2026
+Miljø: Chromium (Playwright, desktop-emulering) mod lokal http-server. IKKE testet på rigtige iOS/Android-enheder.
+
+== Migration, arkiv, låsning, revision, rapportnumre (test62+63)
+PASS · A frisk start: IndexedDB-tilstand, ingen JS-fejl
+PASS · A demo-data indlæst ved frisk installation
+PASS · A forside vises
+PASS · B migration: antal eftersyn/kunder uændret — [{"len":1555889,"insp":3,"cust":4,"num":"RS-2025-0001"},{"rawLen":1555889,"insp":3,"cust":4,"mig":true,"bk":["foer-migration"],"photos":22,"arch":2,"sealed":2}]
+PASS · B original localStorage uændret og bevaret
+PASS · B verificeret intern kopi "foer-migration" findes
+PASS · B migrationsmetadata gemt
+PASS · B billeder bevaret (22)
+PASS · B efter genindlæsning: data fra IndexedDB (ingen ny migration, æøå bevaret)
+PASS · B afsluttede eftersyn arkiveret automatisk ved opgradering — arkiv=2
+PASS · B ingen JS-fejlPASS · 1 afsluttet eftersyn får rapportnummer RS-2026-0002
+PASS · 1 PDF gemt i rapportarkiv ved afslutning (verificeret)
+PASS · 1 arkiv-PDF er gyldig PDF og SHA-256 stemmer — {"sha":"104cd4920fe03b494d61fdd8b2d21ff3ff1db12d494eed371e7526f753d179aa","calc":"104cd4920fe03b494d61fdd8b2d21ff3ff1db12d494eed371e7526f753d179aa","size":471450,"hdr":"%PDF-"}
+PASS · 1 "Download/Send" leverer den GEMTE original (ikke en ny generering)
+PASS · 1 intern kopi "afslutning" oprettet
+PASS · 2 removeSkade/removeReol afvist på afsluttet eftersyn
+PASS · 2 direkte ændring af afsluttet eftersyn afvises og originalen gendannes — {"s0":2,"r0":2,"a":[2,2],"after":[2,2],"same":true}
+PASS · 3 rapportnummer genbruges aldrig (slettet RS-2026-0003 → nyt RS-2026-0004)
+PASS · 3 arkiv-PDF for det "slettede" eftersyn findes stadig
+PASS · 3 forsøg på at overskrive arkiv-PDF afvises — {"exists":true,"sizeSame":true}
+PASS · 4 revision: original uændret + original-PDF uændret
+PASS · 4 revision får nyt unikt nummer RS-2026-0002-R2 og egen PDF i arkivet — {"origSame":true,"origSha":true,"num":"RS-2026-0002-R2","base":"RS-2026-0002","archRev":true,"rel":true}
+PASS · 4 ingen JS-fejl
+
+== Backup, verificering, gendannelse (test64)
+PASS · 5 status før backup: "Backup mangler"
+PASS · 5 forsiden viser advarsel når backup mangler
+PASS · 6 backupfil verificeret (kontrolsum + indhold) — {"ok":true,"counts":{"kunder":5,"eftersyn":5,"afsluttede":4,"reoler":19,"skader":14,"billeder":29,"pdf":4,"laaste":4},"hash":true,"err":[]}
+PASS · 6 backup indeholder alle eftersyn, fotos/underskrifter, PDF’er og låste kopier — [{"kunder":5,"eftersyn":5,"afsluttede":4,"reoler":19,"skader":14,"billeder":29,"pdf":4,"laaste":4},{"kunder":5,"eftersyn":5,"afsluttede":4,"reoler":19,"skader":14,"bi
+PASS · 6 status efter backup: "Seneste verificerede backup"
+PASS · 6 backupfilen er gyldig JSON
+PASS · 6 manipuleret/afkortet/ugyldig backupfil afvises — [false,false,false,"Kontrolsum stemmer ikke — filen er ændret eller beskadiget,Backup mangler kunder/eftersyn","Kontrolsum stemmer ikke — filen er ændret eller beskadiget,1 PDF-rapport(er) i fi
+PASS · 6 mislykket verificering → "Backup mislykkedes", ingen succes, ingen ny verificeret dato — {"lvl":"bad","txt":"Backup mislykkedes: Verificering fejlede: Filen er ikke gyldig JSON"}
+PASS · 6 rød fejlbanner vises ved mislykket backup
+PASS · 7 tomt lager + tidligere brugt: INGEN demodata, beskyttet tilstand, tydelig advarsel — {"m":true,"ro":true,"n":0,"ban":"⚠️ Dine data blev ikke fundet i denne browser (lageret kan være ryddet). Der er IKKE indlæst demodata, og intet overskrives.
+PASS · 7 skrivning blokeret i beskyttet tilstand
+PASS · 7 gendannelsesdialog viser indhold, datoer og sammenligning
+PASS · 7 gendannet: eftersyn, fotos, underskrifter, PDF’er og låste kopier identiske med backup — [{"kunder":5,"eftersyn":5,"afsluttede":4,"reoler":19,"skader":14,"billeder":29,"pdf":4,"laaste":4},{"kunder":5,"eftersyn":5,"afsluttede":4,"reoler":19,"skad
+PASS · 7 gendannede PDF-rapporter er bit-identiske (SHA-256) — [4,4]
+PASS · 7 data består genindlæsning efter gendannelse
+PASS · 7 gendannet låst eftersyn er stadig låst
+PASS · 8 flet: nyere kunde bevaret, manglende eftersyn tilføjet — {"cust":true,"n":5,"int":["foer-gendannelse"]}
+PASS · 8 automatisk sikkerhedskopi "foer-gendannelse" oprettet før gendannelse
+PASS · 9 erstat: databasen erstattes, men det der kun fandtes nu er sikret i sikkerhedskopien; PDF-arkiv bevaret — {"kn":false,"inSnap":true,"arch":4}
+PASS · 9 erstat uden bekræftelsesord annulleres
+PASS · JS-fejl i gendannelsestest
+
+== Flere faner, fyldt lager, stort lager, browserlukning (test65)
+PASS · 10 fane 2 får besked og låses, når fane 1 har gemt — {"ro":true,"stale":true,"ban":"⚠️ Data er ændret i et andet vindue/en anden fane. Denne visning er låst for at undgå, at nyere data bliver overskrevet.🔄 Genindlæs📦 Gem min version 
+PASS · 10 fane 2 kan ikke skrive (saveDB afviser)
+PASS · 10 fane 1’s data intakt i lageret, intet overskrevet af fane 2 — Carletti A/S,Bramidan A/S,Reoler A/S,Fra fane 1
+PASS · 10 versionskontrol i selve skrivningen blokerer overskrivning (uden besked-kanal) — [true,["Carletti A/S","Bramidan A/S","Reoler A/S","Fra fane 1","Fane1 igen"]]
+PASS · 11 fyldt lager: rød advarsel "DATA ER IKKE GEMT", status "ikke gemt", ændring bevaret i hukommelsen — {"st":"fail","err":"quota"}
+PASS · 11 ingen "gemt"-status ved fejl (System viser ✖ Ikke gemt)
+PASS · 11 når lageret igen virker: alle ændringer (også de mislykkede) gemmes, advarsel fjernes — {"st":"ok","n":["Carletti A/S","Bramidan A/S","Reoler A/S","Ikke gemt","Efter fejl"],"ban":false}
+PASS · 12 stort datasæt (44.0 MB, 265 fotos — langt over localStorage-grænsen på ca. 5 MB) gemmes og verificeres — {"mb":"44.0","st":"ok","ms":1357,"fotos":265}
+PASS · 12 stort datasæt indlæses igen efter genstart
+PASS · 13 browser lukket efter gemt: data findes ved genåbning
+INFO 13b ændring lukket <250 ms efter ændring: blev ikke gemt (hård lukning inden 250 ms; beforeunload-advarsel dækker normal lukning)
+
+== Eksisterende funktioner (regression)
+  PASS · PC med eftersyn i gang vises sekundær "Fortsæt eftersyn" under hovedknappen
+  PASS · PC farver: hovedknap #00305F, hvid/lysegrå baggrund
+  PASS · PC Fortsæt → åbne eftersyn
+  PASS · PC Tidligere eftersyn og rapporter → rapportlisten
+  PASS · PC Faglig hjælp → hjælpesiden
+  PASS · PC System åbner PIN-dialog (diskret funktion bevaret)
+  PASS · TABLET med eftersyn i gang vises sekundær "Fortsæt eftersyn" under hovedknappen
+  PASS · TABLET farver: hovedknap #00305F, hvid/lysegrå baggrund
+  PASS · TABLET Fortsæt → åbne eftersyn
+  PASS · TABLET Tidligere eftersyn og rapporter → rapportlisten
+  PASS · TABLET Faglig hjælp → hjælpesiden
+  PASS · TABLET System åbner PIN-dialog (diskret funktion bevaret)
+  PASS · MOBIL med eftersyn i gang vises sekundær "Fortsæt eftersyn" under hovedknappen
+  PASS · MOBIL farver: hovedknap #00305F, hvid/lysegrå baggrund
+  PASS · MOBIL Fortsæt → åbne eftersyn
+  PASS · MOBIL Tidligere eftersyn og rapporter → rapportlisten
+  PASS · MOBIL Faglig hjælp → hjælpesiden
+  PASS · MOBIL System åbner PIN-dialog (diskret funktion bevaret)
+  test57, test60: ingen fejl.
+  Forventede afvigelser (3), alle fordi gamle tests ændrer et AFSLUTTET eftersyn direkte, hvilket RC5.6 med vilje afviser/gendanner:
+   - test59: 'PDF uden godkendt konklusion' – testen nulstiller konklusionen på en afsluttet rapport; nu leveres den gemte original.
+   - test56: 'Ulæseligt foto i PDF' – testen tilføjer skade på afsluttet eftersyn; funktionen er verificeret på åbent eftersyn (test66: PASS).
+   - test55: 'Historik: tidligere skade' – testen skriver en skade ind i et afsluttet eftersyn; ændringen afvises af låsen.
+
+== Kendte begrænsninger: se DATASIKKERHED_RC5.6.md afsnit 7.
