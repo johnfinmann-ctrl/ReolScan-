@@ -755,6 +755,20 @@ body.fh-open{overflow:hidden}
 .fh-ctrl{margin:16px 0;border:1px solid #dbe4ee;border-radius:12px;padding:10px 12px;background:#fff}
 .fh-ctrl summary{cursor:pointer;font-weight:700;color:var(--navy);min-height:36px;display:flex;align-items:center;gap:8px}
 .fh-crow{display:flex;align-items:center;gap:6px;padding:6px 0;border-top:1px solid #eef2f7}
+.rc-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.rc-chip{display:flex;flex-direction:column;align-items:flex-start;min-width:84px;min-height:52px;padding:6px 10px;border:1.5px solid #c5d0dc;background:#fff;border-radius:10px;cursor:pointer;font-size:13px;text-align:left}
+.rc-chip b{color:var(--navy);font-size:15px}.rc-chip small{color:var(--grey-mid);font-size:11px}.rc-chip i{font-style:normal;font-size:11px;color:#9A6C00}
+.rc-chip.done i{color:#1F7A44}.rc-chip.sel{border-color:#00305F;background:#EAF1F8;box-shadow:0 0 0 2px #00305F inset}
+.rc-cur{margin:8px 0;padding:8px 10px;background:#F4F7FB;border-radius:8px}
+.rc-ph{display:flex;gap:4px}.rc-ph img{width:56px;height:56px;object-fit:cover;border-radius:6px;border:1px solid #dbe4ee}
+.rc-sel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:8px 0}
+.rc-selrow{display:flex;gap:6px;align-items:center;padding:8px;border:1.5px solid #c5d0dc;border-radius:8px;min-height:44px;cursor:pointer}
+.rc-selrow.on{border-color:#00305F;background:#EAF1F8}.rc-selrow input{width:20px;height:20px}
+.rc-confirm{display:flex;gap:8px;align-items:flex-start;margin:12px 0;padding:10px;background:#FFF8E1;border:1.5px solid #E0A800;border-radius:8px;font-size:14px}
+.rc-confirm input{width:22px;height:22px;flex:none}
+#fhCtrl{scroll-margin-top:190px}
+#toast{pointer-events:none}
+.rc-groups{margin-top:10px;padding-top:8px;border-top:1px solid #eef2f7}
 .fh-cl{flex:1;font-size:14px}
 .fh-mk{border:1px solid #c5d0dc;background:#fff;border-radius:8px;min-height:36px;padding:0 10px;font-size:13px;cursor:pointer}
 .fh-mk.ok.sel{background:var(--green);color:#fff;border-color:var(--green)}
@@ -889,7 +903,7 @@ body.fh-open{overflow:visible}
 ========================================================= */
 const RC56 = (function(){
 'use strict';
-const VER='RC5.6', DBN='reolscan_rc56', SEEN_KEY='reolscan_rc56_seen';
+const VER='RC5.7', DBN='reolscan_rc56', SEEN_KEY='reolscan_rc56_seen';
 const S={mode:'init',idb:null,rev:0,readOnly:false,dirty:false,flushing:false,again:false,flushP:null,
   last:{main:null,insp:{}},sealed:{},tampered:{},arch:[],persist:null,
   save:{state:'ok',at:null,err:null},bk:{lastAttempt:null,lastVerified:null,lastInternal:null},
@@ -987,7 +1001,7 @@ function save(db){
   try{ sealCheck(db); }catch(e){ console.error(e); }
   S.dirty=true; setSave('pending');
   if(S.mode==='legacy') return saveLegacy(db);
-  clearTimeout(S.timer); S.timer=setTimeout(()=>{flush();},250);
+  clearTimeout(S.timer); queueMicrotask(()=>{flush();});
   return true;
 }
 function saveLegacy(db){
@@ -1419,7 +1433,7 @@ function createRevision(inspId,reason){
   const n=JSON.parse(JSON.stringify(o)); const root=o.baseReportNumber||o.reportNumber;
   const rev=1+DB.inspections.filter(i=>i.baseReportNumber===root||i.reportNumber===root).length;
   n.id=uid('insp'); n.status='open'; n.revisionOf=o.id; n.baseReportNumber=root; n.revision=rev+0; n.revisionReason=reason; n.revisionCreatedAt=new Date().toISOString();
-  n.reportNumber=null; n.nextInspection=null; if(n.konklusion) n.konklusion.approved=false;
+  n.reportNumber=null; n.nextInspection=null; if(!n.ctrlMode) n.ctrlMode=Object.keys(n.checklist||{}).length?'generel':'reol'; n.reolChecks=n.reolChecks||{}; n.checkGroups=n.checkGroups||[]; if(n.konklusion) n.konklusion.approved=false;
   DB.inspections.push(n); saveDB(DB);
   state.currentInspectionId=n.id; state.view='wizard'; state.wizardTab='stamdata'; render(); toast('Revision oprettet — originalen '+o.reportNumber+' er uændret');
 }
@@ -1681,6 +1695,7 @@ function loadDB(){
   return fresh;
 }
 function normalizeDB(db){
+  (db.inspections||[]).forEach(i=>{ if(i.status!=='closed'){ if(!i.ctrlMode) i.ctrlMode=Object.keys(i.checklist||{}).length?'generel':'reol'; if(i.ctrlMode==='reol'){ i.reolChecks=i.reolChecks||{}; i.checkGroups=i.checkGroups||[]; } } });
       db.config = db.config || {};
       db.config.suppliers = db.config.suppliers || ['Constructor','Dexion','Stow','AJ Produkter','Reoler A/S','Andet'];
       db.config.roles = db.config.roles || ['Lagerchef','Produktionschef','Teknisk chef','Ekstern montør'];
@@ -2068,7 +2083,7 @@ function createInspection(){
     inspector:val('f_inspector')||getInspectorName(),
     status:'open', vurdering:null,
     reportNumber:null,
-    nextInspection:null, checklist:{}, ctrlVersion:18, measurements:[],
+    nextInspection:null, checklist:{}, ctrlVersion:18, ctrlMode:'reol', reolChecks:{}, checkGroups:[], measurements:[],
     drawing:null,
     reoler:[],
     skader:[],
@@ -2194,7 +2209,7 @@ const WIZARD_TABS = [
 function ctxData(insp,f){
   const reolId = f ? (f.reolId||'') : ((state.fhReol && insp.reoler.some(r=>r.id===state.fhReol)) ? state.fhReol : ((insp.reoler[0]||{}).id||''));
   const r = insp.reoler.find(x=>x.id===reolId)||null;
-  const pts = ctrlPoints(insp); const cs = ctrlSummary(insp); const cl = insp.checklist||{};
+  const pts = ctrlPoints(insp); const cs = ctrlSummary(insp); const cl = ctrlModeOf(insp)==='reol' ? rcViewMap(insp,reolId) : (insp.checklist||{});
   const ck = f ? f.ctrlKey : (state.fhCur || ((pts.find(h=>!(cl[h.key]==='ok'||cl[h.key]==='fejl'||cl[h.key]==='ikr'))||{}).key));
   const cp = pts.find(h=>h.key===ck);
   return {reolId, hal:(r&&r.hal)||'', cp:cp?cp.label:'', next:!f&&!state.fhCur, cs, nReol:insp.reoler.length};
@@ -2918,7 +2933,7 @@ function removeSkade(id){
    NY SKADE — ét kontinuerligt arbejdsskærm. Ingen popups, ingen dialoger.
    Foto → Placering → Afkryds → Prioritet → Handling → Tale/Skrift → Gem & Næste.
 ========================================================= */
-function startWorkScreen(prefillReolId, ctrlKey){
+function startWorkScreen(prefillReolId, ctrlKey, relatedTo){
   const insp = getInspection(state.currentInspectionId);
   state.workForm = {
     photos: [],
@@ -2931,8 +2946,10 @@ function startWorkScreen(prefillReolId, ctrlKey){
     actions: {}, // key -> true
     desc: '',
     voiceNote: null,
-    ctrlKey: ctrlKey||null
+    ctrlKey: ctrlKey||null,
+    relatedTo: relatedTo||null
   };
+  if(relatedTo) state.workForm.desc='Ny observation af tidligere skade'+(relatedTo.type?' ('+relatedTo.type+')':'')+' fra '+fmtDate(relatedTo.date)+(relatedTo.rep?' ('+relatedTo.rep+')':'')+': ';
   if(ctrlKey && FAGLIG.ctrlToType[ctrlKey]){ state.workForm.types[FAGLIG.ctrlToType[ctrlKey]]=true; workAISuggest(); }
   voiceState='idle';
   state.voiceTranscript=''; state.voiceAudioData=null; state.voiceSuggestion=null;
@@ -2957,7 +2974,7 @@ function renderWorkScreen(){
   html += inspCtxHtml(insp, f);
 
   html += `
-    <div class="offline-pill" id="offlinePill">${navigator.onLine===false ? '🟢 Offline klar' : '🌐 Synkroniseret'}</div>
+    <div class="offline-pill" id="offlinePill">${navigator.onLine===false ? '🟢 Offline klar' : '💾 Gemt lokalt'}</div>
   `;
 
   if(f.reolId || f.manualLocation){
@@ -3273,7 +3290,8 @@ function saveAndNext(){
       photosAfter: [],
       voiceNote: f.voiceNote || null,
       date: insp.date || todayISO(),
-      controlPoint: f.ctrlKey||null
+      controlPoint: f.ctrlKey||null,
+      relatedTo: f.relatedTo||null
     });
   });
   saveDB(DB);
@@ -3861,7 +3879,7 @@ function wizardAfslut(insp){
         <div class="red"><strong>${counts.red}</strong><span>Rød</span></div>
       </div>
       <div style="margin:8px 0">${fhMailBadge(insp.id)}</div>
-      ${(()=>{const c=ctrlSummary(insp);return `<div class="fh-afslut ${c.unc?'warn':''}" style="margin:10px 0">Kontrolliste: ${c.done} af ${c.total} kontrolleret · ${c.unc} ikke kontrolleret</div>`;})()}
+      ${(()=>{const c=ctrlSummary(insp);return `<div class="fh-afslut ${c.unc?'warn':''}" style="margin:10px 0">${ctrlLine(insp,c)}</div>`;})()}
       ${vm?`<div class="completion-vurdering pill ${vm.pill}">${vm.emoji} ${vm.label}</div>`:''}
 
       <div class="completion-actions">
@@ -3888,7 +3906,7 @@ function wizardAfslut(insp){
       <div class="stat-card ${insp.signatures.inspector&&insp.signatures.customer?'green':'yellow'}"><div class="n">${insp.signatures.inspector&&insp.signatures.customer?'✓':'!'}</div><div class="l">Underskrifter</div></div>
     </div>
 
-    ${(()=>{const c=ctrlSummary(insp);return `<div class="fh-afslut ${c.unc?'warn':''}">Kontrolliste: <b>${c.done} af ${c.total}</b> kontrolleret · ${c.unc} ikke kontrolleret${c.fejl?' · '+c.fejl+' afvigelse(r)':''}. ${c.unc?'Rapporten viser tydeligt, at disse punkter ikke er kontrolleret. <a href="#" onclick="event.preventDefault();state.fhCtrlOpen=true;setWizardTab(\'skader\')">Åbn kontrolliste</a>':''}</div>`;})()}
+    ${(()=>{const c=ctrlSummary(insp);return `<div class="fh-afslut ${c.unc?'warn':''}">${ctrlLine(insp,c)}${c.fejl?' · '+c.fejl+' afvigelse(r)':''}. ${c.unc?'Rapporten viser tydeligt, at disse punkter ikke er kontrolleret. <a href="#" onclick="event.preventDefault();state.fhCtrlOpen=true;setWizardTab(\'skader\')">Åbn kontrolliste</a>':''}</div>`;})()}
     <div class="field full" style="margin-bottom:6px"><label>Samlet vurdering af eftersynet</label></div>
     <div class="tagclass-row" id="vurderingRow" data-selected="${insp.vurdering||''}">
       ${Object.entries(VURDERING_META).map(([key,m])=>`
@@ -4835,7 +4853,7 @@ function renderAdmin(){
     <div class="tile" onclick="state.view='adminLicense';render()">
       <div class="icon">🔑</div>
       <h3>Licens &amp; Version</h3>
-      <p>ReolScan RC5.6 — Reoler A/S.</p>
+      <p>ReolScan RC5.7 — Reoler A/S.</p>
     </div>
   </div>
 
@@ -4851,7 +4869,7 @@ function renderAdminLicense(){
   <div class="panel">
     <img class="license-logo" src="${BRAND.files.light}" alt="Reoler A/S" onerror="this.onerror=null;this.src=brandFallback('logoLight')">
     <div class="formgrid">
-      <div class="field"><label>Version</label><input value="ReolScan RC5.6" readonly></div>
+      <div class="field"><label>Version</label><input value="ReolScan RC5.7" readonly></div>
       <div class="field"><label>Licens</label><input value="Reoler A/S" readonly></div>
     </div>
   </div>
@@ -5148,7 +5166,7 @@ function renderSettings(){
     <h2>Indstillinger</h2>
     <div class="formgrid">
       <div class="field"><label>Standard-inspektør</label><input id="settings_inspector" value="${getInspectorName()}" onchange="setInspectorName(this.value)" placeholder="Dit navn"></div>
-      <div class="field"><label>Version</label><input value="ReolScan RC5.6" readonly></div>
+      <div class="field"><label>Version</label><input value="ReolScan RC5.7" readonly></div>
     </div>
     <div class="btn-row">
       <button class="btn btn-danger" onclick="resetDemo()">↺ Gendan manglende demo-data</button>
@@ -5335,7 +5353,7 @@ function konklusionDraft(insp){
   const cs=ctrlSummary(insp);
   let nx=insp.nextInspection; if(!nx){ const d=new Date(insp.date); d.setMonth(d.getMonth()+12); nx=d.toISOString().slice(0,10); }
   return 'Eftersynet omfatter '+insp.reoler.length+' reoler og '+insp.skader.length+' registrerede observationer: '+c.red+' røde, '+c.yellow+' gule og '+c.green+' grønne (klassificeret af inspektøren). '
-    +cs.done+' af '+cs.total+' kontrolpunkter er kontrolleret'+(cs.unc?', '+cs.unc+' er ikke kontrolleret':'')+'. Anbefalet næste eftersyn senest '+fmtDate(nx)+'.';
+    +(cs.reol?cs.reolDone+' af '+cs.nReol+' reoler er fuldt kontrolleret ('+cs.done+' af '+cs.total+' kontrolpunkter pr. reol'+(cs.unc?', '+cs.unc+' ikke kontrolleret':'')+')':cs.done+' af '+cs.total+' kontrolpunkter er kontrolleret'+(cs.unc?', '+cs.unc+' er ikke kontrolleret':''))+'. Anbefalet næste eftersyn senest '+fmtDate(nx)+'.';
 }
 function konklusionPdf(insp){
   const k=insp.konklusion;
@@ -5537,6 +5555,7 @@ function generatePDFSync(inspId, opts){
   { // RC5.5: komplet kontrolliste med fire tydeligt adskilte statusser
     const cs = ctrlSummary(insp), pts = ctrlPoints(insp), cl = insp.checklist||{};
     const need = n=>{ if(sy+n>278){ doc.addPage(); header(); sy=32; } };
+    if(insp.ctrlMode==='reol'){ sy=rcPdfControl(doc,insp,sy,M,W,header); } else {
     need(40);
     doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.text('Kontrolliste ('+cs.total+' kontrolpunkter)', M, sy); sy+=7;
     doc.setFont('helvetica','normal'); doc.setFontSize(10);
@@ -5555,6 +5574,7 @@ function generatePDFSync(inspId, opts){
       need(14); doc.setFont('helvetica','bold'); doc.setTextColor(...COL.unc);
       const nl = doc.splitTextToSize('Bemærk: '+cs.unc+' af '+cs.total+' kontrolpunkter er ikke kontrolleret og er derfor ikke vurderet i dette eftersyn.', W-2*M);
       doc.text(nl, M, sy); sy += nl.length*5+4; doc.setTextColor(0,0,0); doc.setFont('helvetica','normal');
+    }
     }
     const ms = insp.measurements||[];
     if(ms.length){
@@ -5973,6 +5993,11 @@ function fhEntry(kind, key){
 /* ---------- Kontrolliste: punkter og status (Ikke kontrolleret = standard) ---------- */
 function ctrlPoints(insp){ return insp && (insp.ctrlVersion===14 || (insp.ctrlVersion===undefined && insp.status==='closed')) ? HOVEDOMRAADER.slice(0,14) : HOVEDOMRAADER; }
 function ctrlSummary(insp){
+  if(insp && ctrlModeOf(insp)==='reol'){
+    const pts=ctrlPoints(insp), rl=insp.reoler||[]; const s={ok:0,fejl:0,ikr:0,unc:0,total:pts.length*rl.length,nReol:rl.length,reolDone:0,reol:true};
+    rl.forEach(r=>{ const q=rcReolSummary(insp,r.id); s.ok+=q.ok; s.fejl+=q.fejl; s.ikr+=q.ikr; s.unc+=q.unc; if(q.unc===0) s.reolDone++; });
+    s.done=s.total-s.unc; return s;
+  }
   const cl=(insp&&insp.checklist)||{}; const pts=ctrlPoints(insp);
   const s={ok:0,fejl:0,ikr:0,unc:0,total:pts.length};
   pts.forEach(h=>{ const v=cl[h.key]; if(v==='ok')s.ok++; else if(v==='fejl')s.fejl++; else if(v==='ikr')s.ikr++; else s.unc++; });
@@ -6198,6 +6223,202 @@ function renderFagligHjaelp(){
   </div>`;
 }
 
+/* =========================================================
+   RC5.7 TRIN A — Kontrol pr. reol / reolgruppe
+   Model: insp.reolChecks[reolId][punkt] = {v:'ok'|'fejl'|'ikr', src:'individuel'|'gruppe', g, at}
+          insp.checkGroups = [{id, reolIds[], marks{punkt:'ok'|'ikr'}, confirmedAt, by, kept}]
+   Manglende post = Ikke kontrolleret. Gammel insp.checklist (RC5.5) bevares uændret.
+========================================================= */
+function ctrlModeOf(insp){ return (insp && insp.ctrlMode) || 'generel'; }
+function rcEntry(insp, reolId, key){ const m=(insp.reolChecks||{})[reolId]; return (m&&m[key])||null; }
+function rcGet(insp, reolId, key){ const e=rcEntry(insp,reolId,key); return e?e.v:undefined; }
+function rcViewMap(insp, reolId){ const o={}; const m=(insp.reolChecks||{})[reolId]||{}; for(const k in m) o[k]=m[k].v; return o; }
+function rcToggle(insp, reolId, key, val){
+  insp.reolChecks=insp.reolChecks||{}; const m=(insp.reolChecks[reolId]=insp.reolChecks[reolId]||{});
+  if(m[key]&&m[key].v===val&&m[key].src==='individuel') delete m[key];
+  else m[key]={v:val,src:'individuel',at:new Date().toISOString()};
+}
+function rcReolSummary(insp, reolId){
+  const pts=ctrlPoints(insp), s={ok:0,fejl:0,ikr:0,unc:0,total:pts.length,uncList:[],fejlList:[],ikrList:[]};
+  pts.forEach(h=>{ const v=rcGet(insp,reolId,h.key); if(v==='ok')s.ok++; else if(v==='fejl'){s.fejl++;s.fejlList.push(h.label);} else if(v==='ikr'){s.ikr++;s.ikrList.push(h.label);} else {s.unc++;s.uncList.push(h.label);} });
+  s.done=s.total-s.unc; return s;
+}
+function rcReolSources(insp, reolId){ const m=(insp.reolChecks||{})[reolId]||{}; const g=new Set(); let ind=false; for(const k in m){ if(m[k].src==='gruppe') g.add(m[k].g); else ind=true; } return {groups:[...g],ind}; }
+function ctrlLine(insp, c){
+  c=c||ctrlSummary(insp);
+  if(ctrlModeOf(insp)==='reol'){
+    if(!c.nReol) return 'Kontrol pr. reol: ingen reoler tilføjet endnu';
+    return 'Kontrol pr. reol: <b>'+c.reolDone+' af '+c.nReol+' reoler</b> fuldt kontrolleret · '+c.done+' af '+c.total+' kontrolpunkter (reol × punkt) kontrolleret · '+c.unc+' ikke kontrolleret';
+  }
+  return 'Kontrolliste: '+c.done+' af '+c.total+' kontrolleret · '+c.unc+' ikke kontrolleret';
+}
+function curCtrlReol(insp){ return ctxData(insp,null).reolId; }
+
+/* ---- Kontrolpanel pr. reol (under Skader) ---- */
+function fhRowReol(insp, reol, h){
+  const e=rcEntry(insp,reol.id,h.key), v=e?e.v:undefined; const ms=(insp.measurements||[]).filter(m=>m.ctrlKey===h.key&&m.reolId===reol.id).length;
+  const st=v?FH_STATUS[v]:'Ikke kontrolleret', src=(e&&e.src==='gruppe')?' · gruppe '+esc(e.g):'';
+  return `<div class="fh-crow" data-key="${h.key}">
+    <div class="fh-chead"><span class="fh-cl">${esc(h.label)}<small class="fh-st ${v||'unc'}">${st}${src}</small></span>
+      <button class="fh-i" onclick="fhHelp('ctrl','${h.key}')" aria-label="Hjælp: ${esc(h.label)}">ⓘ</button></div>
+    <div class="fh-cbtns">
+      <button class="fh-mk ok ${v==='ok'?'sel':''}" onclick="fhMark('${h.key}','ok')" aria-pressed="${v==='ok'}">OK</button>
+      <button class="fh-mk bad ${v==='fejl'?'sel':''}" onclick="fhMark('${h.key}','fejl')" aria-pressed="${v==='fejl'}">Afvigelse</button>
+      <button class="fh-mk na ${v==='ikr'?'sel':''}" onclick="fhMark('${h.key}','ikr')" aria-pressed="${v==='ikr'}">Ikke relevant</button>
+      ${FAGLIG.measure[h.key]?`<button class="fh-mk meas" onclick="fhMeasure('${h.key}')">📏 Mål${ms?' ('+ms+')':''}</button>`:''}
+      ${v==='fejl'?`<button class="fh-mk reg" onclick="fhRegisterDamage('${h.key}')">＋ Registrér skade</button>`:''}
+    </div></div>`;
+}
+function rcChips(insp){
+  return `<div class="rc-chips" role="tablist" aria-label="Vælg reol">`+insp.reoler.map(r=>{
+    const s=rcReolSummary(insp,r.id), sel=(state.fhReol===r.id), cls=s.unc===0?'done':(s.done?'part':'');
+    return `<button class="rc-chip ${cls} ${sel?'sel':''}" onclick="rcPickReol('${esc(r.id)}')" aria-pressed="${sel}"><b>${esc(r.id)}</b><small>${esc(r.hal||'')}</small><i>${s.unc===0?'✔ kontrolleret':s.done+'/'+s.total}</i></button>`;
+  }).join('')+`</div>`;
+}
+function rcPickReol(id){
+  const insp=getInspection(state.currentInspectionId); if(!insp) return; state.fhReol=id; state.fhCur=null; state.fhCtrlOpen=true;
+  fhRefreshPanel(insp); try{ ctxRefresh(); }catch(e){}
+}
+function rcNextReol(){
+  const insp=getInspection(state.currentInspectionId); if(!insp||!insp.reoler.length) return;
+  const cur=insp.reoler.findIndex(r=>r.id===state.fhReol); const order=insp.reoler.map((r,i)=>insp.reoler[(cur+1+i)%insp.reoler.length]);
+  const nxt=order.find(r=>rcReolSummary(insp,r.id).unc>0&&r.id!==state.fhReol)||order[0]; rcPickReol(nxt.id);
+  try{ document.getElementById('fhCtrl').scrollIntoView({block:'start'}); }catch(e){}
+}
+function rcReolHistory(insp, reolId){
+  const items=fhHistoryItems(insp).filter(x=>x.s.reolId===reolId); const cls={green:'Grøn',yellow:'Gul',red:'Rød'};
+  if(!items.length) return `<p class="fh-disc" style="margin:6px 0">Ingen tidligere registrerede skader på reol ${esc(reolId)}.</p>`;
+  return `<details class="fh-hist-reol" ${items.length?'open':''}><summary><b>📚 Tidligere skader på reol ${esc(reolId)}</b> <span class="optional-tag">${items.length} · kun visning</span></summary>
+   <p class="fh-disc" style="margin:6px 0">Tidligere registreringer ændres aldrig, og tidligere godkendelser overføres ikke.</p>
+   ${items.slice(0,12).map(x=>{ const s=x.s, ph=(s.photos||[]).slice(0,3);
+     return `<div class="fh-hrow" style="align-items:flex-start;flex-wrap:wrap"><span class="pill ${s.classification||'grey'}" style="font-size:10px">${cls[s.classification]||'–'}</span>
+      <span class="fh-cl">${esc(s.defectType||'')}<small>${fmtDate(x.date)}${x.rep?' · '+esc(x.rep):''} · udbedringsstatus: ${esc(s.status||'')}${s.udfortDato?' ('+fmtDate(s.udfortDato)+')':''}</small>${s.desc?`<small>${esc(s.desc)}</small>`:''}</span>
+      ${ph.length?`<span class="rc-ph">${ph.map(p=>`<img src="${p}" alt="Tidligere foto">`).join('')}</span>`:''}
+      ${insp.status==='open'?`<button class="fh-mk" onclick="rcNewObs('${esc(x.s.id)}')">＋ Ny observation af denne skade</button>`:''}</div>`; }).join('')}
+  </details>`;
+}
+function rcNewObs(skadeId){
+  const insp=getInspection(state.currentInspectionId); if(!insp) return;
+  const it=fhHistoryItems(insp).find(x=>x.s.id===skadeId); if(!it) return;
+  startWorkScreen(it.s.reolId, it.s.controlPoint||null, {skadeId:it.s.id, date:it.date, rep:it.rep, type:it.s.defectType});
+}
+function fhCtrlPanelReol(insp){
+  const pts=ctrlPoints(insp), s=ctrlSummary(insp);
+  if(!insp.reoler.length) return `<details class="fh-ctrl" id="fhCtrl" open><summary>Kontrol pr. reol <span class="optional-tag">ingen reoler endnu</span></summary><p class="fh-disc" style="margin:8px 0">Tilføj reoler under "Reoler" for at kontrollere pr. reol.</p></details>`;
+  if(!insp.reoler.some(r=>r.id===state.fhReol)) state.fhReol=insp.reoler[0].id;
+  const reol=insp.reoler.find(r=>r.id===state.fhReol), rs=rcReolSummary(insp,reol.id), src=rcReolSources(insp,reol.id);
+  const ro=insp.status==='closed';
+  return `<details class="fh-ctrl" id="fhCtrl" ${state.fhCtrlOpen?'open':''} ontoggle="state.fhCtrlOpen=this.open">
+    <summary>Kontrol pr. reol <span class="optional-tag">${s.reolDone} af ${s.nReol} reoler kontrolleret</span></summary>
+    <p class="fh-disc" style="margin:8px 0">Vælg en reol. Alle punkter står som "Ikke kontrolleret", indtil du vælger. En reol er kun kontrolleret, når du selv har markeret den. Intet markeres automatisk.</p>
+    ${rcChips(insp)}
+    <div class="rc-cur"><div><b>Reol ${esc(reol.id)}</b> · ${esc(reol.hal||'—')}${reol.reolraekke?' · '+esc(reol.reolraekke):''}${reol.location?' · '+esc(reol.location):''}${reol.type?' · '+esc(reol.type):''}</div>
+      <div class="fh-disc" style="margin:2px 0">${rs.done} af ${rs.total} punkter kontrolleret · ${rs.ok} OK · ${rs.fejl} afvigelse · ${rs.ikr} ikke relevant · ${rs.unc} ikke kontrolleret${src.groups.length?' · gruppekontrol '+src.groups.map(esc).join(', '):''}</div></div>
+    ${insp.reoler.length>1?`<div class="btn-row" style="margin:6px 0"><button class="btn btn-ghost" onclick="rcNextReol()">Næste reol ›</button>${ro?'':'<button class="btn btn-ghost" onclick="rcOpenGroup()">👥 Kontrollér flere reoler samlet</button>'}</div>`:''}
+    ${ro?'':rcReolHistory(insp,reol.id)}
+    ${pts.map(h=>fhRowReol(insp,reol,h)).join('')}
+    ${rcGroupList(insp)}
+  </details>`;
+}
+function rcGroupList(insp){
+  const g=insp.checkGroups||[]; if(!g.length) return '';
+  return `<div class="rc-groups"><b>Gruppekontroller</b>${g.map(x=>`<div class="fh-disc" style="margin:4px 0"><b>${esc(x.id)}</b> · bekræftet ${esc(RC56.dkTime(x.confirmedAt))} · omfatter <b>${x.reolIds.length} reoler: ${x.reolIds.map(esc).join(', ')}</b> · ${Object.keys(x.marks).length} punkter${x.kept?' · '+x.kept+' eksisterende individuelle markeringer bevaret':''}</div>`).join('')}</div>`;
+}
+
+/* ---- Gruppekontrol: kun udtrykkeligt valgte reoler, bekræftet af inspektøren ---- */
+function rcOpenGroup(){
+  const insp=getInspection(state.currentInspectionId); if(!insp||insp.status==='closed') return;
+  state.rcGroup={sel:{},marks:{},ok:false}; rcRenderGroup();
+}
+function rcCloseGroup(){ const o=document.getElementById('rcGroupOverlay'); if(o) o.remove(); state.rcGroup=null; }
+function rcRenderGroup(){
+  const insp=getInspection(state.currentInspectionId), g=state.rcGroup; if(!insp||!g) return;
+  let o=document.getElementById('rcGroupOverlay'); const first=!o;
+  if(!o){ o=document.createElement('div'); o.className='modal-overlay'; o.id='rcGroupOverlay'; document.body.appendChild(o); }
+  const scroll=o.querySelector('.modal')?o.querySelector('.modal').scrollTop:0;
+  const sel=insp.reoler.filter(r=>g.sel[r.id]), pts=ctrlPoints(insp), marked=Object.keys(g.marks).length;
+  const canSave=sel.length>=2&&marked>0&&g.ok;
+  o.innerHTML=`<div class="modal fh-sheet" role="dialog" aria-label="Gruppekontrol" style="max-height:92vh;overflow:auto">
+   <button class="modal-close" onclick="rcCloseGroup()" aria-label="Luk">✕</button>
+   <h2>👥 Kontrollér flere reoler samlet</h2>
+   <p class="fh-disc">Brug kun, når det er fagligt forsvarligt. <b>Vælg præcis de reoler, du har kontrolleret.</b> Ingen er forvalgt, og intet grupperes automatisk efter hal eller type. Afvigelser registreres altid pr. reol og kan ikke sættes samlet.</p>
+   <div class="rc-sel">${insp.reoler.map(r=>`<label class="rc-selrow ${g.sel[r.id]?'on':''}"><input type="checkbox" ${g.sel[r.id]?'checked':''} onchange="rcGroupSel('${esc(r.id)}',this.checked)"> <b>${esc(r.id)}</b> <small>${esc(r.hal||'')}${r.reolraekke?' · '+esc(r.reolraekke):''}${r.type?' · '+esc(r.type):''}</small></label>`).join('')}</div>
+   <div class="fh-disc" style="margin:6px 0"><b>${sel.length} reol${sel.length===1?'':'er'} valgt${sel.length?': '+sel.map(r=>esc(r.id)).join(', '):''}</b> <button class="fh-mk" onclick="rcGroupClear()">Fravælg alle</button></div>
+   <h3 style="margin:10px 0 4px;font-size:15px">Kontrolpunkter for gruppen</h3>
+   ${pts.map(h=>{const v=g.marks[h.key];return `<div class="fh-crow"><div class="fh-chead"><span class="fh-cl">${esc(h.label)}</span></div><div class="fh-cbtns">
+      <button class="fh-mk ok ${v==='ok'?'sel':''}" onclick="rcGroupMark('${h.key}','ok')">OK</button>
+      <button class="fh-mk na ${v==='ikr'?'sel':''}" onclick="rcGroupMark('${h.key}','ikr')">Ikke relevant</button></div></div>`}).join('')}
+   <label class="rc-confirm"><input type="checkbox" ${g.ok?'checked':''} onchange="state.rcGroup.ok=this.checked;rcRenderGroup()"> Jeg bekræfter som inspektør, at jeg har kontrolleret ${sel.length?'netop disse '+sel.length+' reoler ('+sel.map(r=>esc(r.id)).join(', ')+')':'de valgte reoler'} for de ${marked} markerede punkter. Reoler, der ikke er valgt, er ikke omfattet.</label>
+   <div class="btn-row"><button class="btn btn-ghost" onclick="rcCloseGroup()">Annullér</button><button class="btn btn-primary" ${canSave?'':'disabled'} onclick="rcSaveGroup()">Gem gruppekontrol</button></div>
+   ${canSave?'':'<p class="fh-disc">Vælg mindst 2 reoler, markér mindst ét punkt og bekræft.</p>'}
+  </div>`;
+  const m=o.querySelector('.modal'); if(m&&!first) m.scrollTop=scroll;
+}
+function rcGroupSel(id,on){ if(on) state.rcGroup.sel[id]=true; else delete state.rcGroup.sel[id]; state.rcGroup.ok=false; rcRenderGroup(); }
+function rcGroupClear(){ state.rcGroup.sel={}; state.rcGroup.ok=false; rcRenderGroup(); }
+function rcGroupMark(key,val){ const m=state.rcGroup.marks; if(m[key]===val) delete m[key]; else m[key]=val; state.rcGroup.ok=false; rcRenderGroup(); }
+function rcSaveGroup(){
+  const insp=getInspection(state.currentInspectionId), g=state.rcGroup; if(!insp||!g||insp.status==='closed') return;
+  const ids=insp.reoler.filter(r=>g.sel[r.id]).map(r=>r.id); if(ids.length<2||!Object.keys(g.marks).length||!g.ok) return;
+  insp.checkGroups=insp.checkGroups||[]; insp.reolChecks=insp.reolChecks||{};
+  const gid='G'+(insp.checkGroups.length+1), at=new Date().toISOString(); let kept=0;
+  ids.forEach(rid=>{ const m=(insp.reolChecks[rid]=insp.reolChecks[rid]||{});
+    for(const k in g.marks){ if(m[k]&&m[k].src==='individuel'&&m[k].v!==g.marks[k]){ kept++; continue; } m[k]={v:g.marks[k],src:'gruppe',g:gid,at}; } });
+  insp.checkGroups.push({id:gid,reolIds:ids,marks:Object.assign({},g.marks),confirmedAt:at,by:insp.inspector||'',kept});
+  saveDB(DB); rcCloseGroup(); fhRefreshPanel(insp); try{ctxRefresh();}catch(e){}
+  toast('Gruppekontrol '+gid+' gemt for '+ids.length+' reoler: '+ids.join(', ')+(kept?' ('+kept+' individuelle markeringer bevaret)':''));
+}
+
+/* ---- PDF: tabel over kontrollerede reoler, afvigelser og ikke-kontrollerede punkter ---- */
+function rcPdfControl(doc, insp, sy, M, W, header){
+  const need=n=>{ if(sy+n>278){ doc.addPage(); header(); sy=32; } };
+  const pts=ctrlPoints(insp), cs=ctrlSummary(insp), reols=insp.reoler||[];
+  const COL={ok:[31,122,68],fejl:[168,35,58],ikr:[110,120,130],unc:[154,108,0]};
+  need(40); doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.setTextColor(0,0,0);
+  doc.text('Kontrol pr. reol ('+reols.length+' reoler x '+pts.length+' kontrolpunkter)', M, sy); sy+=7;
+  doc.setFont('helvetica','normal'); doc.setFontSize(10);
+  const full=reols.filter(r=>rcReolSummary(insp,r.id).unc===0).length;
+  const sl=doc.splitTextToSize('Fuldt kontrolleret: '+full+' af '+reols.length+' reoler  ·  Kontrolleret og OK: '+cs.ok+'  ·  Registreret afvigelse: '+cs.fejl+'  ·  Ikke relevant: '+cs.ikr+'  ·  Ikke kontrolleret: '+cs.unc+' (reol x punkt)', W-2*M);
+  doc.text(sl, M, sy); sy+=sl.length*5+3;
+  if(!reols.length){ doc.text('Ingen reoler registreret.', M, sy); sy+=6; }
+  else{
+    need(14); doc.setFont('helvetica','bold'); doc.setFontSize(9);
+    const X=[M, M+20, M+60, M+105, M+121, M+137, M+157];
+    ['Reol','Hal','Kontrolform','OK','Afv.','Ikke rel.','Ikke kontr.'].forEach((t,i)=>doc.text(t,X[i],sy));
+    doc.setDrawColor(150); doc.line(M, sy+1.5, W-M, sy+1.5); sy+=6; doc.setFont('helvetica','normal');
+    reols.forEach(r=>{
+      const s=rcReolSummary(insp,r.id), so=rcReolSources(insp,r.id);
+      const form=(s.done===0)?'—':[so.ind?'individuel':'',...so.groups.map(g=>'gruppe '+g)].filter(Boolean).join(' + ');
+      need(s.fejl||s.unc?18:7);
+      doc.setFontSize(9); doc.setTextColor(0,0,0); doc.setFont('helvetica','bold'); doc.text(String(r.id),X[0],sy); doc.setFont('helvetica','normal');
+      doc.text(doc.splitTextToSize(String(r.hal||'—'),38)[0],X[1],sy); doc.text(doc.splitTextToSize(form,44)[0],X[2],sy);
+      doc.setTextColor(...COL.ok); doc.text(String(s.ok),X[3],sy);
+      doc.setTextColor(...(s.fejl?COL.fejl:[0,0,0])); doc.text(String(s.fejl),X[4],sy);
+      doc.setTextColor(...COL.ikr); doc.text(String(s.ikr),X[5],sy);
+      doc.setTextColor(...(s.unc?COL.unc:[0,0,0])); doc.setFont('helvetica',s.unc?'bold':'normal'); doc.text(s.unc===s.total?'IKKE KONTROLLERET':String(s.unc),X[6],sy); doc.setFont('helvetica','normal');
+      sy+=5.5; doc.setFontSize(8.5);
+      if(s.fejl){ doc.setTextColor(...COL.fejl); const l=doc.splitTextToSize('Afvigelse: '+s.fejlList.join('; '),W-2*M-6); need(l.length*4+1); doc.text(l,M+4,sy); sy+=l.length*4; }
+      if(s.unc&&s.unc<s.total){ doc.setTextColor(...COL.unc); const l=doc.splitTextToSize('Ikke kontrolleret: '+s.uncList.join('; '),W-2*M-6); need(l.length*4+1); doc.text(l,M+4,sy); sy+=l.length*4; }
+      doc.setTextColor(0,0,0); sy+=1;
+    });
+  }
+  const gs=insp.checkGroups||[];
+  if(gs.length){
+    need(16); sy+=2; doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.text('Gruppekontroller (bekræftet af inspektøren)', M, sy); sy+=6; doc.setFont('helvetica','normal'); doc.setFontSize(9);
+    gs.forEach(g=>{
+      const okL=Object.keys(g.marks).filter(k=>g.marks[k]==='ok').map(fhLabel), irL=Object.keys(g.marks).filter(k=>g.marks[k]==='ikr').map(fhLabel);
+      const t=g.id+' ('+RC56.dkTime(g.confirmedAt)+'): omfatter netop '+g.reolIds.length+' reoler: '+g.reolIds.join(', ')+'. OK: '+(okL.join('; ')||'—')+(irL.length?'. Ikke relevant: '+irL.join('; '):'')+(g.kept?'. '+g.kept+' eksisterende individuelle markeringer er bevaret.':'');
+      const l=doc.splitTextToSize(t,W-2*M); need(l.length*4.5+2); doc.text(l,M,sy); sy+=l.length*4.5+2; });
+  }
+  const unk=reols.filter(r=>rcReolSummary(insp,r.id).unc>0);
+  need(14); doc.setFontSize(10); doc.setFont('helvetica','bold'); doc.setTextColor(...COL.unc);
+  const nl=doc.splitTextToSize(unk.length? 'Bemærk: '+unk.length+' af '+reols.length+' reoler har kontrolpunkter, der ikke er kontrolleret og derfor ikke vurderet i dette eftersyn. En reol uden markering er ikke kontrolleret.' : 'Alle '+reols.length+' reoler er kontrolleret på alle kontrolpunkter (OK, afvigelse eller ikke relevant efter inspektørens vurdering).', W-2*M);
+  doc.text(nl, M, sy); sy+=nl.length*5+4; doc.setTextColor(0,0,0); doc.setFont('helvetica','normal');
+  const lg=Object.keys(insp.checklist||{}).length;
+  if(lg){ need(12); doc.setFontSize(9); doc.setTextColor(110,120,130); const l=doc.splitTextToSize('Tidligere generel kontrol (RC5.5-format, ikke pr. reol) findes i eftersynsdata: '+lg+' punkter registreret. Den indgår ikke i tabellen ovenfor.',W-2*M); doc.text(l,M,sy); sy+=l.length*4.5+3; doc.setTextColor(0,0,0); }
+  doc.setFontSize(10); return sy;
+}
+
 /* ---------- Kontrolliste (valgfri, under Skader): OK / Afvigelse / Ikke relevant / Ikke kontrolleret ---------- */
 function fhRow(insp, h){
   const e = FAGLIG.help[h.key]; const v = (insp.checklist||{})[h.key];
@@ -6217,7 +6438,8 @@ function fhRow(insp, h){
     </div>
   </div>`;
 }
-function fhCtrlPanel(insp){
+function fhCtrlPanel(insp){ return ctrlModeOf(insp)==='reol' ? fhCtrlPanelReol(insp) : fhCtrlPanelLegacy(insp); }
+function fhCtrlPanelLegacy(insp){
   const pts = ctrlPoints(insp), s = ctrlSummary(insp);
   return `<details class="fh-ctrl" id="fhCtrl" ${state.fhCtrlOpen?'open':''} ontoggle="state.fhCtrlOpen=this.open">
     <summary>Kontrolliste (${pts.length}) <span class="optional-tag">${s.done} af ${s.total} kontrolleret · ${s.unc} ikke kontrolleret</span></summary>
@@ -6233,6 +6455,13 @@ function fhRefreshPanel(insp){
 }
 function fhMark(key, val){
   const insp = getInspection(state.currentInspectionId); if(!insp) return;
+  if(insp.status==='closed'){ toast('🔒 Afsluttet eftersyn er låst — opret en revision for at rette'); return; }
+  if(ctrlModeOf(insp)==='reol'){
+    const rid=curCtrlReol(insp); if(!rid){ toast('Tilføj og vælg en reol først'); return; }
+    state.fhCur=key; rcToggle(insp,rid,key,val); saveDB(DB); fhRefreshPanel(insp); ctxRefresh();
+    if(rcGet(insp,rid,key)==='fejl') toast('Afvigelse markeret på reol '+rid+' — tryk "＋ Registrér skade" for at registrere den');
+    return;
+  }
   insp.checklist = insp.checklist || {};
   state.fhCur = key;
   if(insp.checklist[key]===val) delete insp.checklist[key]; else insp.checklist[key]=val;

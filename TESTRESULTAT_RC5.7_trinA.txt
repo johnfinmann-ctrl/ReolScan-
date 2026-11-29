@@ -1,0 +1,64 @@
+TESTRESULTAT RC5.7 TRIN A – 2026-11-29
+Simuleret i Playwright/Chromium (PC-, tablet- og mobil-viewport). Fysisk iPhone/iPad/Android er IKKE testet.
+
+test70: PASS=26 FAIL=0
+test71: PASS=7 FAIL=0
+test72: PASS=16 FAIL=0
+test62: PASS=11 FAIL=0
+test63: PASS=13 FAIL=0
+test64: PASS=21 FAIL=0
+test65: PASS=10 FAIL=0
+test66: PASS=2 FAIL=0
+
+70 Trin A hovedflow | 71 RC5.6->RC5.7 kompatibilitet (lukkede låst, fallback læser RC5.7-data) | 72 klik-flow + uændret generel PDF | 62-66 RC5.6 datasikkerhedssuiter
+
+Kendte, forventede afvigelser i ældre RC5.5-tests (test55/56/59): de skriver gammel kontrolliste til reol-tilstand eller ændrer lukkede eftersyn, hvilket RC5.6/5.7 med vilje forhindrer.
+Begrænsning: hård lukning inden for få hundrede ms efter en ændring kan miste netop den ændring.
+
+PASS · A1 nyt eftersyn oprettes i kontrol-pr.-reol-tilstand
+PASS · A1 kontrolpanel viser 7 reol-valg og 18 kontrolpunkter for valgt reol, alle "Ikke kontrolleret" — {"chips":7,"rows":18,"txt":"Kontrol pr. reol\n0 af 7 reoler kontrolleret\n\nVælg en reol. Alle punkter står som \"Ikke kontrolleret\", indtil du vælger. En reol er kun kontrolleret, når du selv har markeret den. Intet markeres automa","unc":18,"ctx":"Carletti A/S I gang · 0/126 kontrolleret · 0 skader LAGER/HAL Hal A REOL A1 NÆSTE KONTROLPUNKT Stolper & søjler Næste reol ›"}
+PASS · A1 eftersynsbar viser kunde, hal, aktuel reol og næste kontrolpunkt — Carletti A/S I gang · 0/126 kontrolleret · 0 skader LAGER/HAL Hal A REOL A1 NÆSTE KONTROLPUNKT Stolper & søjler Næste reol ›
+PASS · A2 OK på B1 gemmes kun på B1 (A1 uberørt) — {"B1":["stolper"],"A1":[],"ok":"ok"}
+PASS · A2 Afvigelse + "Registrér skade" vises
+PASS · A3 skaderegistrering åbnes med reolnummer og kontrolpunkt forvalgt — {"v":"workScreen","r":"B1","c":"vanger"}
+PASS · A3 skade på enkelt reol gemt individuelt med foto, reolnummer, risikoklasse og kontrolpunkt — {"n":1,"reol":"B1","cl":"red","ph":1,"cp":"vanger"}
+PASS · A4 tidligere skader på valgt reol vises (dato, beskrivelse, risikoklasse, foto, udbedringsstatus) — {"t":"📚 Tidligere skader på reol A1 3 · kun visning Tidligere registreringer ændres aldrig, og tidligere godkendelser overføres ikke. GUL Manglende sikringssplit 12-06-2026 · RS-2026-0001 · udbedringsstatus: Planlagt Sikringssplit mangler på øverste bjælke. ＋ Ny observation af denne skade GUL Manglende sikringssplit 10-06-2025 · RS-2025-0001 · udbedringsstatus: Lukket (24-06-2025) Sikringssplit mangler på øverste bjælke. ＋ Ny observation af denne skade RØD Påkørselsskade 05-05-2025 · RS-2025-9999 · udbedringsstatus: Åben Stolpe bøjet ＋ Ny observation af denne skade","img":3}
+PASS · A4 reol uden tidligere skader viser det tydeligt
+PASS · A4 "Ny observation af gammel skade" åbner registrering med reol og henvisning forvalgt — {"v":"workScreen","r":"A1","d":"Ny observation af tidligere skade (Påkørselsskade) fra 05-05-2025 (RS-2025-9999): ","rel":"sk-hist"}
+PASS · A4 ny observation er ny registrering; gammel skade uændret; ingen godkendelse overført — {"rel":"sk-hist","newCl":"yellow","oldSame":192575,"konk":null}
+PASS · A5 gruppekontrol: ingen reoler forvalgt, ingen "Afvigelse"-knap i gruppen, gem deaktiveret — {"checked":0,"afv":false,"dis":true}
+PASS · A5 gem er stadig deaktiveret uden inspektørens bekræftelse
+PASS · A5 bekræftelsestekst nævner netop de valgte reolnumre — Jeg bekræfter som inspektør, at jeg har kontrolleret netop disse 3 reoler (A1, A2, A3) for de 3 markerede punkter. Reoler, der ikke er valgt, er ikke omfattet.
+PASS · A5 gruppen omfatter kun de valgte reoler (A1–A3); A4, B1, B2 ikke dækket — {"ids":["A1","A2","A3"],"A1":3,"A2":3,"A3":3,"A4":0,"B2":0,"B1":2,"A3st":"fejl","A3src":"individuel","kept":1,"A1src":"gruppe"}
+PASS · A5 eksisterende individuel afvigelse på A3 overskrives ikke af gruppen
+PASS · A5 gruppen er tydeligt dokumenteret i panelet med reolnumre
+PASS · A6 individuel afvigelse på én reol i en gruppe kan registreres uden at påvirke de øvrige — ["individuel","fejl","ok"]
+PASS · A7 opsummering pr. reol × punkt er konsistent (total=7×18) — {"ok":5,"fejl":3,"ikr":3,"unc":115,"total":126,"nReol":7,"reolDone":0,"reol":true,"done":11}
+PASS · A8 PDF: tabel "Kontrol pr. reol (7 reoler x 18 kontrolpunkter)"
+PASS · A8 PDF: alle reolnumre, afvigelser og ikke-kontrollerede punkter fremgår
+PASS · A8 PDF: gruppekontrol G1 med netop reolerne A1, A2, A3
+PASS · A8 PDF: advarsel om reoler der ikke er kontrolleret
+PASS · A8 PDF: øvrigt design uændret (forside, Fotobilag, konklusion)
+PASS · A9 "Synkroniseret" vises ikke; "Gemt lokalt" gør
+PASS · A9 ingen JS-fejlPASS · B1 RC5.6-data indlæses i RC5.7 uden tab (5 eftersyn)
+PASS · B2 åbent RC5.6-eftersyn med generel kontrol bevares som "Kontrolliste" (RC5.5-format), uændret — {"ma":"generel","mc":"reol","n":5,"cm":["-","-"],"pa":"Kontrolliste (18)\n2 af 18 kontrolleret · 16 ikke kontrollere","pc":"Kontrol pr. reol\n0 af 2 reoler kontrolleret\n\nVælg ","ta":0,"chk":{"stolper":"ok","vanger":"fejl"}}
+PASS · B3 åbent RC5.6-eftersyn uden kontrolregistrering skifter til kontrol pr. reol
+PASS · B4 afsluttede RC5.6-eftersyn er uændrede (ingen ctrlMode tilføjet, ingen låse-afvisning) — ["-","-"]
+PASS · B5 afsluttet eftersyn: markering afvises (låst)
+PASS · B6 revision af reol-eftersyn bevarer kontrol pr. reol; originalen uændret — {"st":"closed","v":"ok","rmode":"reol","rchk":"ok","orig":"ok","num":"RS-2026-0002"}
+PASS · B7 fallback: RC5.6 kan stadig åbne og læse data skrevet af RC5.7 (ingen fejl/afvisning) — {"n":6,"err":false,"tam":0,"arch":3,"mode":"idb","ro":false}PASS · PC pr. reol: OK / Ikke relevant / Afvigelse via rigtige klik på valgt reol, A1 uberørt — ["ok","ikr","fejl",0]
+PASS · PC "Næste reol" skifter reol
+PASS · PC gruppekontrol via klik: kun A1 og B1 dækket; A2/A3 ikke — {"A1":"ok","B1":"ok","ids":["A1","B1"]}
+PASS · PC ingen vandret scroll / overflow
+PASS · PC ingen JS-fejl
+PASS · TABLET pr. reol: OK / Ikke relevant / Afvigelse via rigtige klik på valgt reol, A1 uberørt — ["ok","ikr","fejl",0]
+PASS · TABLET "Næste reol" skifter reol
+PASS · TABLET gruppekontrol via klik: kun A1 og B1 dækket; A2/A3 ikke — {"A1":"ok","B1":"ok","ids":["A1","B1"]}
+PASS · TABLET ingen vandret scroll / overflow
+PASS · TABLET ingen JS-fejl
+PASS · MOBIL pr. reol: OK / Ikke relevant / Afvigelse via rigtige klik på valgt reol, A1 uberørt — ["ok","ikr","fejl",0]
+PASS · MOBIL "Næste reol" skifter reol
+PASS · MOBIL gruppekontrol via klik: kun A1 og B1 dækket; A2/A3 ikke — {"A1":"ok","B1":"ok","ids":["A1","B1"]}
+PASS · MOBIL ingen vandret scroll / overflow
+PASS · MOBIL ingen JS-fejl
+PASS · Generel kontrol (RC5.5-format): PDF viser stadig de fire statusser som før
