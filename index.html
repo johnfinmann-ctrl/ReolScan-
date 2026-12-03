@@ -10,25 +10,25 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{
-  --navy:#00305F;      /* Reoler A/S profilblå (målt i logoet) */
-  --navy-2:#0B4478;
-  --navy-soft:#E8F0F8;
+  --navy:#102D46;      /* Reoler A/S profilblå (målt i logoet) */
+  --navy-2:#194355;
+  --navy-soft:#E6ECF2;
   --accent:#65BDDA;    /* Reoler A/S lyseblå (fra hjemmesidens logo) – kun på mørk baggrund / streger */
-  --grey:#F4F6F8;
+  --grey:#F5F7FA;
   --grey-line:#D7DEE5;
   --grey-mid:#7C8A99;
   --ink:#16222E;
   --white:#FFFFFF;
-  --green:#2E9E5B;
-  --green-bg:#E5F6EC;
-  --yellow:#F2B705;
-  --yellow-bg:#FFF6DD;
-  --red:#D6334A;
-  --red-bg:#FBE6EA;
+  --green:#25834F;
+  --green-bg:#E6F3EB;
+  --yellow:#EFA12C;
+  --yellow-bg:#FDF3E1;
+  --red:#C93636;
+  --red-bg:#F9E6E6;
   --radius:16px;
   --radius-sm:10px;
-  --shadow:0 2px 10px rgba(0,48,95,.08);
-  --shadow-lg:0 12px 30px rgba(0,48,95,.18);
+  --shadow:0 2px 10px rgba(16,45,70,.08);
+  --shadow-lg:0 12px 30px rgba(16,45,70,.18);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;height:100%;}
@@ -359,7 +359,7 @@ tr:last-child td{border-bottom:none;}
 
 /* ===== Modal ===== */
 .modal-overlay{
-  position:fixed;inset:0;background:rgba(0,48,95,.55);
+  position:fixed;inset:0;background:rgba(16,45,70,.55);
   display:flex;align-items:flex-end;justify-content:center;z-index:100;
   animation:fadein .15s ease;
 }
@@ -471,7 +471,7 @@ footer.app-foot{
   animation:pulse 1.2s ease-in-out infinite;
   z-index:5;
 }
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,48,95,.5)}50%{box-shadow:0 0 0 8px rgba(0,48,95,0)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(16,45,70,.5)}50%{box-shadow:0 0 0 8px rgba(16,45,70,0)}}
 .drawing-pin{white-space:nowrap;padding:2px 8px;border-radius:14px;width:auto;height:auto;font-size:10px;}
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;}
 .gallery-grid img{width:100%;height:110px;object-fit:cover;border-radius:8px;border:1px solid var(--grey-line);}
@@ -758,12 +758,12 @@ body.fh-open{overflow:hidden}
 .rc-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .rc-chip{display:flex;flex-direction:column;align-items:flex-start;min-width:84px;min-height:52px;padding:6px 10px;border:1.5px solid #c5d0dc;background:#fff;border-radius:10px;cursor:pointer;font-size:13px;text-align:left}
 .rc-chip b{color:var(--navy);font-size:15px}.rc-chip small{color:var(--grey-mid);font-size:11px}.rc-chip i{font-style:normal;font-size:11px;color:#9A6C00}
-.rc-chip.done i{color:#1F7A44}.rc-chip.sel{border-color:#00305F;background:#EAF1F8;box-shadow:0 0 0 2px #00305F inset}
+.rc-chip.done i{color:#1F7A44}.rc-chip.sel{border-color:#102D46;background:#EAF1F8;box-shadow:0 0 0 2px #102D46 inset}
 .rc-cur{margin:8px 0;padding:8px 10px;background:#F4F7FB;border-radius:8px}
 .rc-ph{display:flex;gap:4px}.rc-ph img{width:56px;height:56px;object-fit:cover;border-radius:6px;border:1px solid #dbe4ee}
 .rc-sel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:8px 0}
 .rc-selrow{display:flex;gap:6px;align-items:center;padding:8px;border:1.5px solid #c5d0dc;border-radius:8px;min-height:44px;cursor:pointer}
-.rc-selrow.on{border-color:#00305F;background:#EAF1F8}.rc-selrow input{width:20px;height:20px}
+.rc-selrow.on{border-color:#102D46;background:#EAF1F8}.rc-selrow input{width:20px;height:20px}
 .rc-confirm{display:flex;gap:8px;align-items:flex-start;margin:12px 0;padding:10px;background:#FFF8E1;border:1.5px solid #E0A800;border-radius:8px;font-size:14px}
 .rc-confirm input{width:22px;height:22px;flex:none}
 #fhCtrl{scroll-margin-top:190px}
@@ -848,7 +848,7 @@ body.fh-open{overflow:visible}
 .home-brand-ext{position:absolute;right:12px;top:10px;color:#7b8794;display:flex}
 .home-brand:hover{border-color:var(--accent)}
 .home-actions{display:flex;flex-direction:column;gap:12px}
-.home-primary{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:88px;border:0;border-radius:16px;background:var(--navy);color:#fff;font:700 22px 'Oswald',sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 18px rgba(0,48,95,.28)}
+.home-primary{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:88px;border:0;border-radius:16px;background:var(--navy);color:#fff;font:700 22px 'Oswald',sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 18px rgba(16,45,70,.28)}
 .home-primary:hover{background:var(--navy-2)}
 .home-primary .hi{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.14)}
 .home-secondary{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:12px 18px;border:2px solid var(--navy);border-radius:16px;background:#fff;color:var(--navy);cursor:pointer;text-align:left;font:inherit}
@@ -864,7 +864,7 @@ body.fh-open{overflow:visible}
 .home-ext-i{display:inline-flex}
 @media(min-width:900px){.home{max-width:640px}}
 /* eftersynsbar */
-.insp-ctx{position:sticky;top:0;z-index:15;margin:0 0 16px;padding:12px 16px 10px;background:var(--navy);color:#fff;border-radius:14px;border-bottom:3px solid var(--accent);box-shadow:0 4px 14px rgba(0,48,95,.25)}
+.insp-ctx{position:sticky;top:0;z-index:15;margin:0 0 16px;padding:12px 16px 10px;background:var(--navy);color:#fff;border-radius:14px;border-bottom:3px solid var(--accent);box-shadow:0 4px 14px rgba(16,45,70,.25)}
 .ctx-l1{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .ctx-cust{font-size:17px;letter-spacing:.02em}
 .ctx-st{font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.14);color:#fff}
@@ -878,6 +878,41 @@ body.fh-open{overflow:visible}
 .photo-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .photo-actions .photo-capture-primary{margin:0;min-height:130px;padding:14px 8px}
 .photo-actions .photo-lib{background:#fff;border-color:var(--navy);border-style:solid;color:var(--navy)}
+
+/* ===== v1.1 Industrial Design ===== */
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic-risk{width:1.35em;height:1.35em;vertical-align:-.3em}
+.iso{width:100%;height:auto;display:block}
+.iso-wrap{display:inline-block;width:78px;flex:none;background:#fff;border:1px solid var(--grey-line);border-radius:10px;padding:3px}
+.iso-wrap.lg{width:128px}
+.iso-strip{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--grey-line);border-radius:14px;padding:8px 12px;margin:10px 0;font-size:13px;line-height:1.35}
+.iso-strip small{display:block;color:var(--grey-mid);font-size:11px;margin-top:2px}
+.iso-ref{margin:14px 0;padding:14px;background:#fff;border:1.5px solid var(--grey-line);border-radius:14px}
+.iso-ref h3{margin:0 0 8px;font-size:16px;color:var(--navy)}
+.iso-ref-in{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.iso-big{display:block;flex:1 1 280px;max-width:460px}
+.iso-ref ol{margin:0;padding-left:22px;font-size:14px;line-height:1.7;flex:1 1 160px}
+.fh-num{font:700 13px 'JetBrains Mono',monospace;background:var(--navy);color:#fff;border-radius:6px;padding:4px 7px;flex:none}
+.fh-st .ic{width:1em;height:1em;vertical-align:-.15em;margin-right:3px}
+.fh-st.fejl{font-weight:700}
+.v11-prog{height:8px;border-radius:6px;background:#E1E7EE;overflow:hidden;margin:6px 0}
+.v11-prog i{display:block;height:100%;background:var(--green);border-radius:6px}
+.fh-crow{border-radius:12px}
+.fh-mk{min-height:46px}
+.dmg-card .body .top h4{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill.yellow{color:#6B4600}
+.pill .ic-risk{margin-right:2px}
+.dmg-reg{font:700 12px 'JetBrains Mono',monospace;color:var(--navy);background:var(--grey);border-radius:6px;padding:2px 7px}
+.dmg-reco{margin-top:10px;border:2.5px solid var(--green);border-radius:12px;overflow:hidden;background:#fff}
+.dmg-reco.yellow{border-color:var(--yellow)}.dmg-reco.red{border-color:var(--red)}
+.dmg-reco .rh{display:flex;align-items:center;gap:8px;padding:7px 12px;background:var(--green);color:#fff;font:700 13px 'Oswald',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.dmg-reco.yellow .rh{background:var(--yellow);color:var(--navy)}.dmg-reco.red .rh{background:var(--red)}
+.dmg-reco .rh span{margin-left:auto;font:700 12px 'Inter',sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap}
+.dmg-reco .rh .ic-risk{background:#fff;border-radius:7px;padding:2px;box-sizing:content-box;width:1.2em;height:1.2em}
+.dmg-reco .rh{flex-wrap:wrap}
+.dmg-reco .rb{padding:9px 12px;font-size:14px;line-height:1.4;color:var(--ink)}
+.dmg-reco .rb small{display:block;color:var(--grey-mid);font-size:12px;margin-top:4px}
+.home-primary,.home-tile,.home-secondary{box-shadow:0 4px 14px rgba(16,45,70,.18)}
 </style>
 </head>
 <body>
@@ -896,6 +931,246 @@ body.fh-open{overflow:visible}
 </div>
 <div id="toast"><span class="dot"></span><span id="toastText"></span></div>
 <div id="saveFlash">✓ Gemt</div>
+<script id="v11design">
+/* =========================================================
+   ReolScan v1.1 – Industrial Design
+   Lokale SVG-ikoner (ingen netværk), emoji→ikon, isometriske
+   reolillustrationer (vejledende), risikosymboler.
+========================================================= */
+const V11 = (function(){
+  const P = {
+    play:'<path d="M6 4l14 8-14 8z"/>',
+    folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+    camera:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/>',
+    mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3a6.5 6.5 0 0 1 3.5 5.7"/>',
+    building:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/>',
+    map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+    download:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+    upload:'<path d="M12 16V5M7 9l5-5 5 5M5 20h14"/>',
+    share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>',
+    database:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+    shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+    lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+    check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+    x:'<path d="M6 6l12 12M18 6 6 18"/>',
+    alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v5M12 18h.01"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>',
+    package:'<path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/>',
+    pencil:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+    pin:'<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    save:'<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
+    ruler:'<path d="M3 15 15 3l6 6L9 21z"/><path d="M7 11l2 2M10 8l2 2M13 5l2 2"/>',
+    refresh:'<path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/>',
+    search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+    image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/>',
+    wrench:'<path d="M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.5-6.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+    trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+    mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',
+    clip:'<path d="M20 11 12 19a5 5 0 0 1-7-7l8-8a3.5 3.5 0 0 1 5 5l-8 8a2 2 0 0 1-3-3l7-7"/>',
+    book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/>',
+    clipboard:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h6"/>',
+    printer:'<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>',
+    tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/>',
+    calendar:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+    key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 8l3 3"/>',
+    eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+    star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+    message:'<path d="M4 5h16v11H9l-5 4z"/>',
+    sparkle:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+    bug:'<rect x="8" y="8" width="8" height="11" rx="4"/><path d="M12 8V5M5 12h3M16 12h3M6 18l3-2M18 18l-3-2M7 7l2 2M17 7l-2 2"/>',
+    bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    circle:'<circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/>',
+    flag:'<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>',
+    /* risikosymboler: farve + form + tegn (aldrig farve alene) */
+    rgreen:'<circle cx="12" cy="12" r="9.5" fill="#25834F" stroke="none"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.4"/>',
+    ryellow:'<path d="M12 2.5 22.5 21h-21z" fill="#EFA12C" stroke="none"/><path d="M12 9.5v5M12 17.6h.01" stroke="#102D46" stroke-width="2.4"/>',
+    rred:'<path d="M8 2.5h8l5.5 5.5v8L16 21.5H8L2.5 16V8z" fill="#C93636" stroke="none"/><path d="M9 9l6 6M15 9l-6 6" stroke="#fff" stroke-width="2.4"/>'
+  };
+  const MAP = {
+    '✕':'x','✖':'x','❌':'x','✓':'check','✔':'check','✅':'check','⚠':'alert','📷':'camera','➕':'plus','＋':'plus','📦':'package',
+    '🗄':'database','📄':'file','📋':'clipboard','📜':'file','📝':'clipboard','🔒':'lock','🔐':'lock','🔑':'key','📚':'book','📖':'book','📘':'book',
+    '📥':'download','⬇':'download','📤':'upload','⬆':'upload','✏':'pencil','✎':'pencil','✍':'pencil','🔗':'share','📍':'pin','✨':'sparkle','💾':'save',
+    '🎤':'mic','📏':'ruler','🔄':'refresh','🗺':'map','🔍':'search','🔎':'search','🖼':'image','🔧':'wrench','🛠':'wrench','🗑':'trash','📧':'mail','✉':'mail','📨':'mail',
+    '🏢':'building','🏬':'building','🏭':'building','🧪':'flask','★':'star','☆':'star','📎':'clip','🚦':'flag','🦺':'shield','🛡':'shield','👤':'user','👥':'users',
+    '💬':'message','🕘':'clock','📁':'folder','📂':'folder','🖨':'printer','🏷':'tag','📅':'calendar','💡':'bulb','🐞':'bug','🧩':'package','👁':'eye','ⓘ':'info',
+    '🟢':'rgreen','🟡':'ryellow','🔴':'rred'
+  };
+  const RE = /[☀-➿⭐⬅-⬇ⓘ＋➕✅❌⬆]️?|[\u{1F300}-\u{1FAFF}]️?|★|☆/gu;
+  function svg(name, cls){
+    const p = P[name]; if(!p) return '';
+    return '<svg class="ic '+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+p+'</svg>';
+  }
+  function toNode(name){
+    const t=document.createElement('template'); t.innerHTML=svg(name); return t.content.firstChild;
+  }
+  const SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,OPTION:1,TITLE:1,SELECT:1,NOSCRIPT:1,svg:1,SVG:1};
+  function procText(tn){
+    const s=tn.nodeValue; if(!s || !/[^\x00-⓿]|[☀-➿]/.test(s)) return;
+    RE.lastIndex=0; if(!RE.test(s)) return; RE.lastIndex=0;
+    const par=tn.parentNode; if(!par || SKIP[par.nodeName] || par.isContentEditable) return;
+    const frag=document.createDocumentFragment(); let last=0, m, any=false;
+    while((m=RE.exec(s))){
+      const key=m[0].replace(/️/g,''); const nm=MAP[key];
+      if(!nm) continue;
+      if(m.index>last) frag.appendChild(document.createTextNode(s.slice(last,m.index)));
+      frag.appendChild(toNode(nm)); last=m.index+m[0].length; any=true;
+    }
+    if(!any) return;
+    if(last<s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+    par.replaceChild(frag, tn);
+  }
+  function walk(root){
+    if(!root) return;
+    if(root.nodeType===3){ procText(root); return; }
+    if(root.nodeType!==1 || SKIP[root.nodeName]) return;
+    const w=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode(n){ const p=n.parentNode; return (p&&!SKIP[p.nodeName])?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
+    const list=[]; let n; while((n=w.nextNode())) list.push(n);
+    list.forEach(procText);
+  }
+  function start(){
+    walk(document.body);
+    new MutationObserver(ms=>{
+      for(const m of ms){
+        if(m.type==='characterData') procText(m.target);
+        else m.addedNodes.forEach(walk);
+      }
+    }).observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+
+  /* ---------- Risikosymbol (farve + form + tekst) ---------- */
+  const RISK = {green:{n:'Grøn',t:'Lav risiko',sym:'rgreen',a:'Ingen akut handling. Hold under observation ved næste eftersyn.'},
+                yellow:{n:'Gul',t:'Middel risiko',sym:'ryellow',a:'Skal udbedres ved næste planlagte vedligehold. Følg op på deadline.'},
+                red:{n:'Rød',t:'Høj risiko',sym:'rred',a:'Kritisk skade — udbedres straks. Reolen bør aflastes/spærres til reparation er udført.'}};
+  function riskSym(cls,sz){ return svg((RISK[cls]||RISK.green).sym,'ic-risk'); }
+
+  /* ---------- Isometrisk pallereol (vejledende SVG) ---------- */
+  const COMP = {
+    stolpe:'Reolstolper', vange:'Vanger (lastbjælker)', split:'Sikringstappe/-splitter', diag:'Diagonalafstivning',
+    horiz:'Horisontalafstivning', fod:'Fodplader', anker:'Gulvforankring', vaern:'Påkørselsværn', skilt:'Belastningsskilt', net:'Rygnet / nedfaldssikring'
+  };
+  const CTRL2COMP = {
+    stolper:['stolpe'], vanger:['vange'], diagonaler:['diag','horiz'], bjaelker:['vange'], forankring:['fod','anker'], sikringssplit:['split'],
+    belastningsskilte:['skilt'], paakorselsvaern:['vaern'], nedfald:['net'], nethylde:['net'], korrosion:['stolpe','fod'], dimension:['vange','skilt'], skiltning:['skilt']
+  };
+  function defectComp(t){
+    t=(t||'').toLowerCase(); const r=[];
+    if(/stolpe/.test(t)) r.push('stolpe'); if(/vange|bjælke/.test(t)) r.push('vange');
+    if(/sikringstap|sikringssplit/.test(t)) r.push('split'); if(/anker/.test(t)) r.push('anker','fod');
+    if(/fodplade/.test(t)) r.push('fod'); if(/diagonal|bracing/.test(t)) r.push('diag');
+    if(/påkørsel|værn/.test(t) && !/rækværk/.test(t)) r.push('vaern'); if(/belastningsskilt/.test(t)) r.push('skilt');
+    if(/nedfald|nethylde|rygnet/.test(t)) r.push('net'); if(/korrosion|rust/.test(t)) r.push('fod');
+    return r;
+  }
+  const C30=Math.cos(Math.PI/6);
+  const COL={n:{t:'#DDE5EC',x:'#B7C4D0',y:'#97A8B8'}, h:{t:'#F8CD7A',x:'#EFA12C',y:'#C98410'}, pal:{t:'#EFE7D8',x:'#D9CDB6',y:'#C2B596'}};
+  const cache={};
+  function rackSVG(hl, o){
+    o=o||{}; const H=new Set(hl||[]); const key=[...H].sort().join(',')+'|'+(o.labels?1:0);
+    if(cache[key] && !o.nocache) return cache[key];
+    const k=40, items=[]; let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+    const Pt=(x,y,z)=>{ const px=(x-y)*C30*k, py=(x+y)*.5*k - z*k; if(px<minX)minX=px; if(px>maxX)maxX=px; if(py<minY)minY=py; if(py>maxY)maxY=py; return [+px.toFixed(1),+py.toFixed(1)]; };
+    const poly=(pts,fill)=>'<polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="'+fill+'" stroke="#102D46" stroke-width=".7" stroke-linejoin="round"/>';
+    function box(x,y,z,dx,dy,dz,cls){
+      const c=cls==='pal'?COL.pal:(H.has(cls)?COL.h:COL.n);
+      const a=[Pt(x,y+dy,z),Pt(x+dx,y+dy,z),Pt(x+dx,y+dy,z+dz),Pt(x,y+dy,z+dz)];
+      const b=[Pt(x+dx,y,z),Pt(x+dx,y+dy,z),Pt(x+dx,y+dy,z+dz),Pt(x+dx,y,z+dz)];
+      const t=[Pt(x,y,z+dz),Pt(x+dx,y,z+dz),Pt(x+dx,y+dy,z+dz),Pt(x,y+dy,z+dz)];
+      items.push({d:(x+dx/2)+(y+dy/2), z:z, s:poly(a,c.y)+poly(b,c.x)+poly(t,c.t), hl:H.has(cls)});
+    }
+    function line(p,q,cls,w){
+      const a=Pt(...p), b=Pt(...q), on=H.has(cls);
+      items.push({d:(p[0]+q[0]+p[1]+q[1])/2, z:(p[2]+q[2])/2, s:'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+(on?'#EFA12C':'#5E748A')+'" stroke-width="'+(on?(w||2)+1.4:(w||2))+'" stroke-linecap="round"/>', hl:on});
+    }
+    const W=2.6, D=1.0, HT=3.3, S=.12, zs=[.45,1.65,2.85];
+    // rygnet (længst væk)
+    {
+      const c=H.has('net')?'#EFA12C':'#8FA3B5', pts=[Pt(S,0,.45),Pt(W,0,.45),Pt(W,0,3.15),Pt(S,0,3.15)];
+      let g='<polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="'+(H.has('net')?'#EFA12C':'#8FA3B5')+'" fill-opacity=".16" stroke="'+c+'" stroke-width="'+(H.has('net')?2:.8)+'" stroke-dasharray="3 2"/>';
+      for(let i=1;i<10;i++){ const x=S+(W-S)*i/10, a=Pt(x,0,.45), b=Pt(x,0,3.15); g+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width=".4"/>'; }
+      for(let j=1;j<8;j++){ const z=.45+2.7*j/8, a=Pt(S,0,z), b=Pt(W,0,z); g+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width=".4"/>'; }
+      items.push({d:-5,z:0,s:g});
+    }
+    [0,W].forEach(fx=>{
+      // gulv: fodplader + ankre
+      [0,D].forEach(fy=>{
+        box(fx-.08,fy-.08,0,.28,.28,.035,'fod');
+        box(fx+.12,fy+.12,.035,.045,.045,.05,'anker'); box(fx-.05,fy-.05,.035,.045,.045,.05,'anker');
+        box(fx,fy,.035,S,S,HT,'stolpe');
+      });
+      // diagonaler og horisontale i rammen (plan x=fx)
+      const xm=fx+S/2;
+      line([xm,S,.1],[xm,D,1.55],'diag'); line([xm,D,1.55],[xm,S,2.7],'diag'); line([xm,S,2.7],[xm,D,3.2],'diag');
+      line([xm,S,1.1],[xm,D,1.1],'horiz',1.6); line([xm,S,2.3],[xm,D,2.3],'horiz',1.6);
+    });
+    // vanger + sikringstappe + pallekasser
+    zs.forEach((z,i)=>{
+      box(S,0.03,z,W-S,.06,.15,'vange'); box(S,D+.03,z,W-S,.06,.15,'vange');
+      [S+.02,W-.07].forEach(x=>{ box(x,D+.035,z+.15,.04,.05,.1,'split'); box(x,.035,z+.15,.04,.05,.1,'split'); });
+      if(i<2){ box(.2,.1,z+.15,1.0,.8,.55,'pal'); box(1.4,.1,z+.15,1.0,.8,.55,'pal'); }
+    });
+    // belastningsskilt på forreste stolpe
+    box(W-.05,D+.125,1.15,.24,.02,.32,'skilt');
+    // påkørselsværn ved venstre rammes forreste fod
+    box(-.34,D-.06,0,.07,.07,.5,'vaern'); box(-.34,D+.3,0,.07,.07,.5,'vaern'); box(-.34,D-.06,.42,.07,.43,.08,'vaern');
+    items.sort((a,b)=>a.d-b.d || a.z-b.z);
+    // labels
+    let lab='';
+    if(o.labels){
+      const L=[['stolpe',[.06,D+.06,3.5]],['vange',[1.3,D+.1,3.1]],['split',[W-.04,D+.05,3.28]],['diag',[W+.06,.55,2.2]],['horiz',[W+.06,.55,1.1]],
+               ['fod',[W+.2,.1,0]],['anker',[W+.2,D+.25,.05]],['vaern',[-.3,D+.35,.3]],['skilt',[W+.1,D+.14,1.3]],['net',[1.9,0,2.75]]];
+      const keys=Object.keys(COMP);
+      L.forEach(([c,p])=>{ const q=Pt(...p), n=keys.indexOf(c)+1; lab+='<g><circle cx="'+q[0]+'" cy="'+q[1]+'" r="8" fill="#102D46" stroke="#fff" stroke-width="1.4"/><text x="'+q[0]+'" y="'+(q[1]+3.6)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Inter,Arial,sans-serif">'+n+'</text></g>'; });
+      minX-=14;maxX+=14;minY-=14;maxY+=14;
+    }
+    const pad=8, vb=[minX-pad,minY-pad,maxX-minX+2*pad,maxY-minY+2*pad].map(v=>+v.toFixed(1)).join(' ');
+    const s='<svg class="iso" viewBox="'+vb+'" role="img" aria-label="Isometrisk pallereol (vejledende)" focusable="false">'+items.map(i=>i.s).join('')+lab+'</svg>';
+    if(!o.nocache) cache[key]=s; return s;
+  }
+  /* Kompakt illustration til et kontrolpunkt – kun hvis punktet er reolrelateret */
+  function ctrlIllu(ctrlKey){
+    const c=CTRL2COMP[ctrlKey]; if(!c) return '';
+    return '<span class="iso-wrap" title="Vejledende illustration: '+c.map(x=>COMP[x]).join(', ')+'">'+rackSVG(c)+'</span>';
+  }
+  function typeIllu(types, ctrlKey){
+    let c=[]; (types||[]).forEach(t=>defectComp(t).forEach(x=>{ if(c.indexOf(x)<0) c.push(x); }));
+    if(!c.length && ctrlKey && CTRL2COMP[ctrlKey]) c=CTRL2COMP[ctrlKey];
+    if(!c.length) return '';
+    return '<div class="iso-strip" aria-label="Vejledende illustration"><span class="iso-wrap lg">'+rackSVG(c)+'</span><div><b>Markeret komponent</b><br>'+c.map(x=>COMP[x]).join(' · ')+'<small>Vejledende illustration — erstatter ikke inspektørens faglige vurdering.</small></div></div>';
+  }
+  function refCard(){
+    const keys=Object.keys(COMP);
+    return '<div class="iso-ref"><h3>Pallereolens komponenter</h3><div class="iso-ref-in"><span class="iso-big">'+rackSVG([], {labels:true})+'</span><ol>'+keys.map(k=>'<li>'+COMP[k]+'</li>').join('')+'</ol></div><p class="fh-disc">Vejledende illustration. Den erstatter ikke inspektørens faglige vurdering og er ikke en godkendelse af nogen reol.</p></div>';
+  }
+  function pad2(n){ return String(n).padStart(2,'0'); }
+  /* PDF-risikosymbol med jsPDF-primitiver (farve + form + tegn) */
+  function pdfSym(doc, cls, cx, cy, r, bg){
+    const navy=[16,45,70], w=[255,255,255];
+    if(bg){ doc.setFillColor(255,255,255); doc.circle(cx,cy,r*1.45,'F'); }
+    doc.setLineWidth(.5);
+    if(cls==='yellow'){
+      doc.setFillColor(239,161,44); doc.triangle(cx,cy-r,cx+r*1.1,cy+r*.9,cx-r*1.1,cy+r*.9,'F');
+      doc.setDrawColor(...navy); doc.line(cx,cy-r*.3,cx,cy+r*.35); doc.circle(cx,cy+r*.62,.2,'F');
+    } else if(cls==='red'){
+      doc.setFillColor(201,54,54); const b=r, a=r*.42, q=b-a;
+      doc.lines([[2*a,0],[q,q],[0,2*a],[-q,q],[-2*a,0],[-q,-q],[0,-2*a]],cx-a,cy-b,[1,1],'F',true);
+      doc.setDrawColor(...w); doc.setLineWidth(.6); doc.line(cx-r*.4,cy-r*.4,cx+r*.4,cy+r*.4); doc.line(cx+r*.4,cy-r*.4,cx-r*.4,cy+r*.4);
+    } else {
+      doc.setFillColor(37,131,79); doc.circle(cx,cy,r,'F');
+      doc.setDrawColor(...w); doc.setLineWidth(.6); doc.line(cx-r*.5,cy+.1,cx-r*.1,cy+r*.45); doc.line(cx-r*.1,cy+r*.45,cx+r*.55,cy-r*.4);
+    }
+    doc.setDrawColor(0,0,0); doc.setLineWidth(.2);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+  return {svg, RISK, riskSym, rackSVG, ctrlIllu, typeIllu, refCard, pad2, pdfSym, COMP, CTRL2COMP, defectComp, walk};
+})();
+</script>
 <script id="rc56core">
 /* =========================================================
    RC5.6 — SIKKER OPBEVARING (IndexedDB, låsning, arkiv, backup, gendannelse)
@@ -903,7 +1178,7 @@ body.fh-open{overflow:visible}
 ========================================================= */
 const RC56 = (function(){
 'use strict';
-const VER='RC5.7', DBN='reolscan_rc56', SEEN_KEY='reolscan_rc56_seen';
+const VER='v1.1 Industrial Design', DBN='reolscan_rc56', SEEN_KEY='reolscan_rc56_seen';
 const S={mode:'init',idb:null,rev:0,readOnly:false,dirty:false,flushing:false,again:false,flushP:null,
   last:{main:null,insp:{}},sealed:{},tampered:{},arch:[],persist:null,
   save:{state:'ok',at:null,err:null},bk:{lastAttempt:null,lastVerified:null,lastInternal:null},
@@ -1212,7 +1487,7 @@ async function restoreFlow(info,sourceLabel){
   <div>Eftersyn fra ${esc(sm.from?fmtDate(sm.from):'—')} til ${esc(sm.to?fmtDate(sm.to):'—')}.${sm.reports.length?' Rapporter: '+esc(sm.reports.slice(0,8).join(', '))+(sm.reports.length>8?' … (+'+(sm.reports.length-8)+')':''):''}</div>
   <div style="margin:8px 0"><b>${onlyBk}</b> eftersyn findes kun i backup · <b>${onlyCur}</b> findes kun på enheden.</div>
   ${newer?`<div style="background:#FFF3CD;border:1px solid #E0A800;padding:10px;border-radius:8px;margin:8px 0">⚠️ Der er gemt ændringer på denne enhed (${esc(dkTime(S.lastWriteAt))}) EFTER at backuppen blev oprettet. Vælg "Flet" for at beholde dem.</div>`:''}
-  <label style="display:block;margin:10px 0;padding:10px;border:1.5px solid #00305F;border-radius:8px"><input type="radio" name="rcmode" value="merge" checked> <b>Flet (anbefalet)</b><br><span style="color:#555">Tilføjer eftersyn, kunder og rapporter, der mangler. Eksisterende eftersyn, nyere registreringer og gemte rapporter overskrives ikke.</span></label>
+  <label style="display:block;margin:10px 0;padding:10px;border:1.5px solid #102D46;border-radius:8px"><input type="radio" name="rcmode" value="merge" checked> <b>Flet (anbefalet)</b><br><span style="color:#555">Tilføjer eftersyn, kunder og rapporter, der mangler. Eksisterende eftersyn, nyere registreringer og gemte rapporter overskrives ikke.</span></label>
   <label style="display:block;margin:10px 0;padding:10px;border:1.5px solid #C62828;border-radius:8px"><input type="radio" name="rcmode" value="replace"> <b>Erstat al data</b><br><span style="color:#555">Databasen erstattes med backuppen. Eftersyn der kun findes nu (${onlyCur}) flyttes til papirkurv og findes i sikkerhedskopien. Gemte PDF-rapporter slettes aldrig.</span></label>
   <div style="color:#555;margin:6px 0">En verificeret sikkerhedskopi af nuværende data oprettes automatisk, før noget ændres.</div>
   <div id="rcMsg" style="min-height:20px;font-weight:600"></div>
@@ -1456,7 +1731,7 @@ return {homeBadge,adminPanel,showInternal,renderArchive,listArchive,openPdf,dlPd
    Findes filerne ikke, bruges en indlejret reserve (nederst i filen).
    ============================================================ */
 const BRAND = {
-  navy:[0,48,95], accent:[101,189,218],
+  navy:[16,45,70], accent:[101,189,218],
   files:{ dark:'logo/reoler-as-logo-moerk-baggrund.png', light:'logo/reoler-as-logo-lys-baggrund.png' },
   pdfLogo:null, pdfLogoRatio:null   /* sættes automatisk af loadBrandForPdf() */
 };
@@ -1971,10 +2246,10 @@ function renderHome(){
       <span class="home-brand-ext">${ICO.ext}</span>
     </a>
     <div class="home-actions">
-      <button class="home-primary" id="homeNew" onclick="state.view='newInspection';render()"><span class="hi">${ICO.play}</span><span>Nyt eftersyn</span></button>
+      <button class="home-primary" id="homeNew" onclick="state.view='newInspection';render()"><span class="hi">${ICO.play}</span><span>Start reoleftersyn</span></button>
       ${open.length?`<button class="home-secondary" id="homeContinue" onclick="state.view='openList';render()"><span class="hi">${ICO.folder}</span><span class="ht"><b>Fortsæt eftersyn</b><small>${open.length} i gang — ${esc(open[0].customerName)}</small></span></button>`:''}
       <div class="home-row">
-        <button class="home-tile" id="homeReports" onclick="state.view='reports';render()"><span class="hi">${ICO.doc}</span><span>Tidligere eftersyn og rapporter</span></button>
+        <button class="home-tile" id="homeReports" onclick="state.view='reports';render()"><span class="hi">${ICO.doc}</span><span>Eftersynsrapporter</span></button>
         <button class="home-tile" id="homeHelp" onclick="state.view='fagligHjaelp';render()"><span class="hi">${ICO.book}</span><span>Faglig hjælp</span></button>
       </div>
     </div>
@@ -1999,7 +2274,7 @@ function renderNewInspectionForm(){
       <label>Vælg eksisterende kunde</label>
       <select id="f_existingCustomer" onchange="prefillCustomerFields(this.value);updateReuseRow()" class="big-select">
         <option value="">— Ny kunde —</option>
-        ${favorites.length?`<optgroup label="Favoritter">${favorites.map(c=>`<option value="${esc(c.id)}">★ ${esc(c.name)}</option>`).join('')}</optgroup>`:''}
+        ${favorites.length?`<optgroup label="Favoritter">${favorites.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</optgroup>`:''}
         <optgroup label="Alle kunder">${others.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</optgroup>
       </select>
     </div>`:''}
@@ -2872,9 +3147,9 @@ function renderGroupedSkadeCards(insp){
     seen.add(gid);
     groups.push(insp.skader.filter(x=>(x.groupId||x.id)===gid));
   });
-  return groups.map(group=>renderDmgCard(group, insp)).join('');
+  return groups.map((group,gi)=>renderDmgCard(group, insp, gi)).join('');
 }
-function renderDmgCard(group, insp){
+function renderDmgCard(group, insp, gIdx){
   // group: array of internal skade-rækker der deler samme groupId (én registrering, flere afkrydsede typer)
   const arr = Array.isArray(group) ? group : [group];
   const first = arr[0];
@@ -2889,17 +3164,17 @@ function renderDmgCard(group, insp){
     <div class="body">
       <div class="top">
         <div>
-          <h4>${esc(typeNames)} <span class="tag-id" style="background:var(--grey);color:var(--ink);font-weight:700">${esc(first.reolId)}</span></h4>
+          <h4><span class="dmg-reg">S${V11.pad2((gIdx||0)+1)}</span>${esc(typeNames)} <span class="tag-id" style="background:var(--grey);color:var(--ink);font-weight:700">Reol ${esc(first.reolId)}</span></h4>
           <div class="meta">${esc(first.location||'')} · ${fmtDate(first.date)}</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-          <span class="pill ${cls}">${labels[cls]}</span>
+          <span class="pill ${cls}">${V11.riskSym(cls)} ${labels[cls]} · ${V11.RISK[cls].t}</span>
           <span class="pill grey">${esc(first.status)}</span>
           ${overdue?'<span class="pill red">Deadline overskredet</span>':''}
         </div>
       </div>
       ${first.desc?`<div class="desc">${esc(first.desc)}</div>`:''}
-      ${first.kommentar?`<div class="meta" style="margin-top:4px">Handling: <strong>${esc(first.kommentar)}</strong></div>`:''}
+      <div class="dmg-reco ${cls}" role="group" aria-label="Anbefalet handling"><div class="rh">${V11.riskSym(cls)} Anbefalet handling <span>${V11.RISK[cls].t}</span></div><div class="rb">${esc(V11.RISK[cls].a)}${first.kommentar?`<small><b>Aftalt handling:</b> ${esc(first.kommentar)}</small>`:''}</div></div>
       <div class="meta" style="margin-top:6px">
         ${first.ansvarlig?`Ansvarlig: <strong>${esc(first.ansvarlig)}</strong>`:''}
         ${first.deadline?` · Deadline: <strong>${fmtDate(first.deadline)}</strong>`:''}
@@ -2988,6 +3263,7 @@ function renderWorkScreen(){
     </div>`;
   }
 
+  html += V11.typeIllu(Object.keys(f.types||{}).filter(k=>f.types[k]), f.ctrlKey);
   // ---- STEP 1: Foto ----
   if(hasPhoto){
     html += `
@@ -3804,7 +4080,7 @@ function setupSigPad(canvasId, existingDataUrl){
   canvas.height = canvas.offsetHeight*ratio;
   const ctx = canvas.getContext('2d');
   ctx.scale(ratio,ratio);
-  ctx.strokeStyle = '#00305F';
+  ctx.strokeStyle = '#102D46';
   ctx.lineWidth = 2.5;
   ctx.lineCap='round';
   let drawing=false, last=null;
@@ -4007,26 +4283,28 @@ function printReport(inspId){
 /* sharePDF — Web Share API hvis tilgængeligt, ellers Download PDF.
    Ingen mailto i v1.0. SMTP/Microsoft 365-integration planlagt til v1.1.
    v1.0: Del via Web Share API (tekst + URL). Fildeling tilføjes i v1.1 når PDF-builder er refaktoreret til at returnere blob. */
-function sharePDF(inspId){
+async function sharePDF(inspId){
   const insp = getInspection(inspId);
   if(!insp){ toast('Eftersyn ikke fundet'); return; }
-
-  if(typeof navigator.share === 'undefined'){
-    // Web Share API ikke understøttet (fx Windows Chrome desktop) — download i stedet
-    generatePDF(inspId);
-    toast('Del-funktion ikke understøttet i denne browser — PDF downloadet');
+  let r=null;
+  try{ r=await generatePDF(inspId,{asBlob:true}); }catch(e){ r=null; }
+  if(!r || !r.blob){ toast('PDF kunne ikke fremstilles — intet er delt'); return; }
+  const fname=r.filename||('Reoleftersyn_'+(insp.reportNumber||'')+'.pdf');
+  const file=new File([r.blob], fname, {type:'application/pdf'});
+  let canFiles=false;
+  try{ canFiles=!!(navigator.canShare && navigator.share && navigator.canShare({files:[file]})); }catch(e){ canFiles=false; }
+  if(canFiles){
+    try{
+      await navigator.share({files:[file], title:'Reoleftersyn '+(insp.reportNumber||''), text:'Reoleftersyn for '+(insp.customerName||'')+' · '+fmtDate(insp.date)+' · Inspektør: '+(insp.inspector||getInspectorName())});
+      toast('Delingsmenuen blev gennemført — det er IKKE bekræftet, at rapporten er modtaget');
+    }catch(e){
+      if(e && e.name==='AbortError'){ toast('Deling annulleret — intet er delt'); return; }
+      fhSaveBlob(r.blob,fname); toast('Deling mislykkedes — PDF downloadet i stedet. Intet er sendt.');
+    }
     return;
   }
-
-  // Web Share API tilgængeligt — del rapport-info + instruer bruger om at vedhæfte PDF
-  generatePDF(inspId); // download PDF lokalt så brugeren kan vedhæfte den manuelt
-  const shareData = {
-    title: 'Reoleftersyn ' + insp.reportNumber,
-    text: 'Reoleftersyn for ' + insp.customerName + '\nDato: ' + fmtDate(insp.date) + '\nInspektør: ' + (insp.inspector||getInspectorName()) + '\n\nPDF er downloadet og kan vedhæftes manuelt.'
-  };
-  navigator.share(shareData)
-    .then(()=>toast('Delt'))
-    .catch(err=>{ if(err.name!=='AbortError') toast('Deling annulleret'); });
+  fhSaveBlob(r.blob,fname);
+  toast('Denne enhed kan ikke dele filer direkte — PDF downloadet. Intet er sendt.');
 }
 
 /* sendReportMail — DORMANT i v1.0.
@@ -4305,7 +4583,7 @@ function renderCustomerArchive(){
         ${DOC_TYPES.map(dt=>{ const n=(c.documents||[]).filter(d=>d.type===dt.label).length; return n?`<span class="pill grey" style="font-size:10px;margin-left:4px">${dt.icon} ${n}</span>`:''; }).join('')}
         <span class="pill grey" style="font-size:10px;margin-left:4px">I alt ${(c.documents||[]).length}</span>
       </div>
-      <input id="docsearch_${c.id}" placeholder="🔎 Søg i dokumenter (filnavn, type, uploadet af)..." oninput="filterCustomerDocs('${c.id}',this.value)" style="border:1.5px solid var(--grey-line);border-radius:10px;padding:9px 12px;font-size:13px;width:100%;margin-bottom:8px">
+      <input id="docsearch_${c.id}" placeholder="Søg i dokumenter (filnavn, type, uploadet af)..." oninput="filterCustomerDocs('${c.id}',this.value)" style="border:1.5px solid var(--grey-line);border-radius:10px;padding:9px 12px;font-size:13px;width:100%;margin-bottom:8px">
       <div id="docsList_${c.id}">${renderCustomerDocArchive(c)}</div>
       <div class="btn-row" style="margin-top:8px">
         ${DOC_TYPES.map(t=>`
@@ -4520,7 +4798,7 @@ function showCustomerDocArchiveModal(custId){
     <div class="modal">
       <button class="modal-close" onclick="closeGenericModal()">✕</button>
       <h2>📁 Dokumentarkiv — ${esc(c.name)}</h2>
-      <input placeholder="🔎 Søg..." oninput="document.getElementById('atDocList').innerHTML=renderCustomerDocArchive(DB.customers.find(x=>x.id==='${custId}'),this.value)" style="border:1.5px solid var(--grey-line);border-radius:10px;padding:9px 12px;font-size:13px;width:100%;margin-bottom:12px">
+      <input placeholder="Søg..." oninput="document.getElementById('atDocList').innerHTML=renderCustomerDocArchive(DB.customers.find(x=>x.id==='${custId}'),this.value)" style="border:1.5px solid var(--grey-line);border-radius:10px;padding:9px 12px;font-size:13px;width:100%;margin-bottom:12px">
       <div id="atDocList">${renderCustomerDocArchive(c)}</div>
     </div>`;
   document.body.appendChild(overlay);
@@ -4677,11 +4955,11 @@ function buildMailLog(){
 function renderReminders(){
   const log = buildMailLog();
   const statusPill = {planlagt:'grey', sendt:'green', fejl:'red'};
-  const statusLabel = {planlagt:'Planlagt', sendt:'Sendt', fejl:'Fejl'};
+  const statusLabel = {planlagt:'Beregnet – ikke aktiv', sendt:'Beregnet – IKKE sendt', fejl:'Eksempel (demo)'};
   return `
   <div class="panel">
-    <h2>Automatiske påmindelser — mail-log</h2>
-    <p style="font-size:13px;color:var(--grey-mid)">Ved afslutning af et eftersyn beregnes næste eftersyn automatisk (seneste eftersyn + 12 måneder). Der sendes herefter automatisk en mail til virksomhedens <strong>faste eftersynsmail</strong> (fx drift@, lager@, sikkerhed@, facility@) 60 og 30 dage før næste eftersyn — aldrig til en enkelt persons private mail.</p>
+    <h2>Påmindelser — beregnet oversigt (ikke sendt)</h2>
+    <p style="font-size:13px;color:var(--grey-mid)"><strong>Automatisk mailafsendelse er ikke aktiv i denne version.</strong> Ved afslutning af et eftersyn beregnes næste eftersyn (seneste eftersyn + 12 måneder), og listen viser, hvornår en påmindelse til virksomhedens faste eftersynsmail <em>ville</em> blive aktuel (60/30/7 dage før). Intet sendes — påmindelser skal sendes manuelt af inspektøren.</p>
   </div>
   <div class="panel">
     ${log.map(m=>`
@@ -4818,7 +5096,7 @@ function renderAdmin(){
     <div class="tile" onclick="state.view='adminMail';render()">
       <div class="icon">✉️</div>
       <h3>Mailopsætning</h3>
-      <p>Kundemail, CC, skabelon, autosend, påmindelser 60/30/7 dage.</p>
+      <p>Kundemail, CC og skabelon til mailudkast. Automatisk afsendelse er ikke aktiv.</p>
     </div>
     <div class="tile" onclick="state.view='adminDefaults';render()">
       <div class="icon">📋</div>
@@ -4853,7 +5131,7 @@ function renderAdmin(){
     <div class="tile" onclick="state.view='adminLicense';render()">
       <div class="icon">🔑</div>
       <h3>Licens &amp; Version</h3>
-      <p>ReolScan RC5.7 — Reoler A/S.</p>
+      <p>ReolScan v1.1 – Industrial Design — Reoler A/S.</p>
     </div>
   </div>
 
@@ -4869,7 +5147,7 @@ function renderAdminLicense(){
   <div class="panel">
     <img class="license-logo" src="${BRAND.files.light}" alt="Reoler A/S" onerror="this.onerror=null;this.src=brandFallback('logoLight')">
     <div class="formgrid">
-      <div class="field"><label>Version</label><input value="ReolScan RC5.7" readonly></div>
+      <div class="field"><label>Version</label><input value="ReolScan v1.1 – Industrial Design" readonly></div>
       <div class="field"><label>Licens</label><input value="Reoler A/S" readonly></div>
     </div>
   </div>
@@ -4966,7 +5244,7 @@ function renderAdminMail(){
   return `
   <div class="panel">
     <h2>✉️ Mailopsætning</h2>
-    <p style="font-size:13px;color:var(--grey-mid)">Fast kundemail, CC, standardskabelon, autosend og påmindelser pr. kunde. I denne prototype sendes mail som mailto-link eller simuleret mail-log — rigtig automatisk afsendelse kræver backend/SMTP senere.</p>
+    <p style="font-size:13px;color:var(--grey-mid)"><strong>Automatisk mailafsendelse er ikke aktiv.</strong> Indstillingerne bruges kun til forberedte mailudkast, som inspektøren selv sender fra egen mail eller enhed. Valget "Autosend" har ingen virkning endnu.</p>
   </div>
   ${DB.customers.map(c=>{
     const mc = c.mailConfig || defaultMailConfig(c);
@@ -4979,7 +5257,7 @@ function renderAdminMail(){
         <div class="field full"><label>Standardskabelon</label><textarea onchange="adminUpdateMailConfig('${c.id}','template',this.value)" style="min-height:100px">${esc(mc.template)}</textarea></div>
       </div>
       <div class="btn-row" style="margin-top:10px">
-        <button class="btn ${mc.autosend?'btn-green':'btn-ghost'}" onclick="adminUpdateMailConfig('${c.id}','autosend',${!mc.autosend})">${mc.autosend?'✓ Autosend: Ja':'Autosend: Nej'}</button>
+        <button class="btn ${mc.autosend?'btn-green':'btn-ghost'}" onclick="adminUpdateMailConfig('${c.id}','autosend',${!mc.autosend})">${mc.autosend?'✓ Autosend (ingen virkning endnu): Ja':'Autosend (ingen virkning endnu): Nej'}</button>
       </div>
       <div style="font-size:12px;font-weight:700;color:var(--grey-mid);text-transform:uppercase;letter-spacing:.08em;margin-top:14px;margin-bottom:6px">Påmindelser</div>
       <div class="btn-row" style="margin-top:0">
@@ -5166,7 +5444,7 @@ function renderSettings(){
     <h2>Indstillinger</h2>
     <div class="formgrid">
       <div class="field"><label>Standard-inspektør</label><input id="settings_inspector" value="${getInspectorName()}" onchange="setInspectorName(this.value)" placeholder="Dit navn"></div>
-      <div class="field"><label>Version</label><input value="ReolScan RC5.7" readonly></div>
+      <div class="field"><label>Version</label><input value="ReolScan v1.1 – Industrial Design" readonly></div>
     </div>
     <div class="btn-row">
       <button class="btn btn-danger" onclick="resetDemo()">↺ Gendan manglende demo-data</button>
@@ -5423,7 +5701,7 @@ function generatePDFSync(inspId, opts){
   const doc = new jsPDF({unit:'mm',format:'a4'});
   const W = 210, M = 15;
   const navy = BRAND.navy;
-  const colors = {green:[46,158,91], yellow:[242,183,5], red:[214,51,74]};
+  const colors = {green:[37,131,79], yellow:[239,161,44], red:[201,54,54]};
 
   function header(title){
     doc.setFillColor(...navy);
@@ -5651,28 +5929,25 @@ function generatePDFSync(inspId, opts){
   skadeGroups.forEach((group,idx)=>{
     const s = group[0]; // fælles felter: reol, lokation, prioritet, foto, kommentar, tale
     doc.addPage(); header(); const dmgPage=doc.internal.getNumberOfPages();
+    const col = colors[s.classification], cl=s.classification;
+    const regNo = 'S'+V11.pad2(idx+1);
     doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.setTextColor(...navy);
-    doc.text('Skade '+(idx+1)+' af '+skadeGroups.length, M, 32);
-    doc.setTextColor(0,0,0);
-    const col = colors[s.classification];
-    doc.setFillColor(...col);
-    doc.roundedRect(M, 38, 30, 9, 2, 2, 'F');
-    doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(10);
-    const labels={green:'GRØN',yellow:'GUL',red:'RØD'};
-    doc.text(labels[s.classification], M+15, 44.5, {align:'center'});
+    doc.text('SKADE '+V11.pad2(idx+1)+' AF '+V11.pad2(skadeGroups.length), M, 32);
+    doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(90,100,110);
+    doc.text('Reg.nr. '+regNo+(insp.reportNumber?' · Rapport '+insp.reportNumber:''), W-M, 32, {align:'right'});
+    doc.setFillColor(...col); doc.roundedRect(M, 36, 70, 10, 2, 2, 'F');
+    V11.pdfSym(doc, cl, M+7, 41, 3.0, true);
+    doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(...(cl==='yellow'?navy:[255,255,255]));
+    doc.text('RISIKO: '+({green:'GRØN – LAV',yellow:'GUL – MIDDEL',red:'RØD – HØJ'}[cl]), M+13, 42.4);
     doc.setTextColor(0,0,0);
 
     doc.setFont('helvetica','normal'); doc.setFontSize(11);
     y=55;
-    const anbefaling = {
-      red:'Kritisk skade — udbedres straks. Reolen bør aflastes/spærres til reparation er udført.',
-      yellow:'Skal udbedres ved næste planlagte vedligehold. Følg op på deadline.',
-      green:'Ingen akut handling. Hold under observation ved næste eftersyn.'
-    }[s.classification];
-    const prioritet = {red:'Høj',yellow:'Middel',green:'Lav'}[s.classification];
+    const anbefaling = V11.RISK[cl].a;
+    const prioritet = {red:'Høj',yellow:'Middel',green:'Lav'}[cl];
     const fejltyper = group.map(g=>g.defectType).join(', ');
-    const handling = `${s.status}${s.kommentar?' · '+s.kommentar:''}${s.ansvarlig?' · Ansvarlig: '+s.ansvarlig:''}${s.deadline?' · Deadline: '+fmtDate(s.deadline):''}${s.udfortDato?' · Udført: '+fmtDate(s.udfortDato):''}`;
-    [['Reol-ID',s.reolId],['Lokation',s.location||'—'],['Fejltyper',fejltyper],['Prioritet',prioritet]].forEach(([k,v])=>{
+    const handlingParts = [`Status: ${s.status}`, s.kommentar?('Aftalt handling: '+s.kommentar):'', s.ansvarlig?('Ansvarlig: '+s.ansvarlig):'', s.deadline?('Deadline: '+fmtDate(s.deadline)):'', s.udfortDato?('Udført: '+fmtDate(s.udfortDato)):''].filter(Boolean);
+    [['Reol',s.reolId],['Placering',s.location||'—'],['Skadetype',fejltyper],['Prioritet',prioritet]].forEach(([k,v])=>{
       doc.setFont('helvetica','bold'); doc.text(k+':', M, y);
       doc.setFont('helvetica','normal');
       const vl = doc.splitTextToSize(String(v), W-2*M-32);
@@ -5686,14 +5961,23 @@ function generatePDFSync(inspId, opts){
       const dl = doc.splitTextToSize(s.desc, W-2*M);
       doc.text(dl, M, y); y += dl.length*6 + 4;
     }
-    doc.setFont('helvetica','bold'); doc.text('Anbefaling:', M, y); y+=6;
-    doc.setFont('helvetica','normal');
-    const al = doc.splitTextToSize(anbefaling, W-2*M);
-    doc.text(al, M, y); y += al.length*6 + 4;
-    doc.setFont('helvetica','bold'); doc.text('Handling:', M, y); y+=6;
-    doc.setFont('helvetica','normal');
-    const hl = doc.splitTextToSize(handling, W-2*M);
-    doc.text(hl, M, y); y += hl.length*6 + 4;
+    { // TRICKS: ramme i rammen – Anbefalet handling (farve + symbol + tekst)
+      doc.setFont('helvetica','normal'); doc.setFontSize(10.5);
+      const lines=[]; doc.splitTextToSize(anbefaling, W-2*M-10).forEach(l=>lines.push({t:l,b:true}));
+      handlingParts.forEach(p=>doc.splitTextToSize(p, W-2*M-10).forEach(l=>lines.push({t:l,b:false})));
+      const bh=10+lines.length*5.3+4;
+      if(y+bh>262){ footer(); doc.addPage(); header(); y=32; }
+      doc.setDrawColor(...col); doc.setLineWidth(.9); doc.roundedRect(M,y,W-2*M,bh,2,2,'S');
+      doc.setFillColor(...col); doc.roundedRect(M,y,W-2*M,9,2,2,'F'); doc.rect(M,y+5,W-2*M,4,'F');
+      V11.pdfSym(doc, cl, M+6, y+4.5, 2.4, true);
+      doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(...(cl==='yellow'?navy:[255,255,255]));
+      doc.text('ANBEFALET HANDLING', M+12, y+6.2);
+      doc.text({green:'GRØN',yellow:'GUL',red:'RØD'}[cl]+' · '+({green:'Lav',yellow:'Middel',red:'Høj'}[cl])+' risiko', W-M-4, y+6.2, {align:'right'});
+      doc.setTextColor(0,0,0); doc.setFontSize(10.5);
+      let ly=y+14.5; lines.forEach(l=>{ doc.setFont('helvetica',l.b?'bold':'normal'); doc.text(l.t, M+5, ly); ly+=5.3; });
+      doc.setDrawColor(0,0,0); doc.setLineWidth(.2); doc.setFont('helvetica','normal'); doc.setFontSize(11);
+      y+=bh+8;
+    }
 
     if(s.voiceNote && s.voiceNote.text){
       doc.setFont('helvetica','bold'); doc.text('Kommentar (inspektør):', M, y); y+=6;
@@ -6209,6 +6493,7 @@ function renderFagligHjaelp(){
   return `
   <div class="panel">
     <h2>📘 Faglig hjælp</h2>
+    ${V11.refCard()}
     <div class="fh-card">
       <div><h3>${esc(FAGLIG.title)}</h3>
       <p>Reoler A/S' brochure om sikkerhed på lageret — fagligt opslagsværk til reoleftersyn. Vises uændret.</p></div>
@@ -6255,11 +6540,23 @@ function ctrlLine(insp, c){
 function curCtrlReol(insp){ return ctxData(insp,null).reolId; }
 
 /* ---- Kontrolpanel pr. reol (under Skader) ---- */
+
+function v11StatusIc(v){ return V11.svg(v==='ok'?'check':v==='fejl'?'alert':v==='ikr'?'x':'circle'); }
+function v11StatusTxt(insp,reolId,key,v){
+  if(v==='ok') return 'Kontrolleret – OK';
+  if(v==='ikr') return 'Ikke relevant';
+  if(v==='fejl'){
+    const reg=(insp.skader||[]).some(s=>(s.controlPoint===key||s.ctrlKey===key)&&(!reolId||s.reolId===reolId));
+    return reg?'Afvigelse – skade registreret':'Afvigelse – skade ikke registreret endnu';
+  }
+  return 'Ikke kontrolleret';
+}
+function v11Prog(done,total){ const p=total?Math.round(done*100/total):0; return `<div class="v11-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="Fremdrift"><i style="width:${p}%"></i></div>`; }
 function fhRowReol(insp, reol, h){
   const e=rcEntry(insp,reol.id,h.key), v=e?e.v:undefined; const ms=(insp.measurements||[]).filter(m=>m.ctrlKey===h.key&&m.reolId===reol.id).length;
   const st=v?FH_STATUS[v]:'Ikke kontrolleret', src=(e&&e.src==='gruppe')?' · gruppe '+esc(e.g):'';
   return `<div class="fh-crow" data-key="${h.key}">
-    <div class="fh-chead"><span class="fh-cl">${esc(h.label)}<small class="fh-st ${v||'unc'}">${st}${src}</small></span>
+    <div class="fh-chead"><span class="fh-num">${V11.pad2(ctrlPoints(insp).findIndex(x=>x.key===h.key)+1)}</span><span class="fh-cl">${esc(h.label)}<small class="fh-st ${v||'unc'}">${v11StatusIc(v)}${v11StatusTxt(insp,reol.id,h.key,v)}${src}</small></span>${V11.ctrlIllu(h.key)}
       <button class="fh-i" onclick="fhHelp('ctrl','${h.key}')" aria-label="Hjælp: ${esc(h.label)}">ⓘ</button></div>
     <div class="fh-cbtns">
       <button class="fh-mk ok ${v==='ok'?'sel':''}" onclick="fhMark('${h.key}','ok')" aria-pressed="${v==='ok'}">OK</button>
@@ -6314,6 +6611,7 @@ function fhCtrlPanelReol(insp){
     ${rcChips(insp)}
     <div class="rc-cur"><div><b>Reol ${esc(reol.id)}</b> · ${esc(reol.hal||'—')}${reol.reolraekke?' · '+esc(reol.reolraekke):''}${reol.location?' · '+esc(reol.location):''}${reol.type?' · '+esc(reol.type):''}</div>
       <div class="fh-disc" style="margin:2px 0">${rs.done} af ${rs.total} punkter kontrolleret · ${rs.ok} OK · ${rs.fejl} afvigelse · ${rs.ikr} ikke relevant · ${rs.unc} ikke kontrolleret${src.groups.length?' · gruppekontrol '+src.groups.map(esc).join(', '):''}</div></div>
+    ${v11Prog(rs.done,rs.total)}
     ${insp.reoler.length>1?`<div class="btn-row" style="margin:6px 0"><button class="btn btn-ghost" onclick="rcNextReol()">Næste reol ›</button>${ro?'':'<button class="btn btn-ghost" onclick="rcOpenGroup()">👥 Kontrollér flere reoler samlet</button>'}</div>`:''}
     ${ro?'':rcReolHistory(insp,reol.id)}
     ${pts.map(h=>fhRowReol(insp,reol,h)).join('')}
@@ -6426,7 +6724,7 @@ function fhRow(insp, h){
   const st = v ? FH_STATUS[v] : 'Ikke kontrolleret';
   return `<div class="fh-crow" data-key="${h.key}">
     <div class="fh-chead">
-      <span class="fh-cl">${esc(h.label)}<small class="fh-st ${v||'unc'}">${st}</small></span>
+      <span class="fh-num">${V11.pad2(ctrlPoints(insp).findIndex(x=>x.key===h.key)+1)}</span><span class="fh-cl">${esc(h.label)}<small class="fh-st ${v||'unc'}">${v11StatusIc(v)}${v11StatusTxt(insp,null,h.key,v)}</small></span>${V11.ctrlIllu(h.key)}
       <button class="fh-i" onclick="fhHelp('ctrl','${h.key}')" aria-label="Hjælp: ${esc(h.label)}">ⓘ</button>
     </div>
     <div class="fh-cbtns">

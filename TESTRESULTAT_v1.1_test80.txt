@@ -1,0 +1,22 @@
+PASS · palette — #102D46 #194355 #F5F7FA #25834F #EFA12C #C93636
+PASS · forside: Start reoleftersyn / Eftersynsrapporter / System
+PASS · forside uden scroll mobil — [354,554,620] vh=844
+PASS · forside uden scroll tablet — [327.640625,527.640625,593.640625] vh=1100
+PASS · forside uden scroll pc — [327.640625,527.640625,593.640625] vh=800
+PASS · 18 kontrolpunkter nummereret 01–18 — 18
+PASS · alle står som Ikke kontrolleret (ingen auto-godkendelse)
+PASS · illustration kun ved reolrelaterede punkter — 13 af 18
+PASS · statuser: Kontrolleret / Afvigelse / Ikke relevant / Ikke kontrolleret — Kontrolleret – OK | Afvigelse – skade ikke registreret endnu | Ikke relevant | Ikke kontrolleret
+PASS · visuel fremdrift
+PASS · skadekort: Anbefalet handling + risikosymbol + tekst + reg.nr — ["Anbefalet handling Høj risiko","Anbefalet handling Middel risiko","Anbefalet handling Lav risiko"]
+PASS · skadekort: farve+tekst (Rød/Gul/Grøn + risiko)
+PASS · arbejdsskærm: illustration vises uden klik, kamera stadig primær — Markeret komponent Vanger (lastbjælker) Vejledende illustration — erstatter ikke inspektørens faglige vurdering.
+PASS · faglig hjælp: komplet reolillustration med 10 komponenter
+PASS · ingen emoji tilbage på hovedvisninger
+PASS · ingen ikon-/billedafhængighed af internet
+PASS · Del PDF deler faktisk PDF-fil via share({files}) — {"t":"application/pdf","n":"RS-2026-0002_Test_A_S.pdf","s":435026,"h":"%PDF-"}
+PASS · ingen "sendt"-bekræftelse ved deling — Delingsmenuen blev gennemført — det er IKKE bekræftet, at rapporten er modtaget
+PASS · fallback: download når fildeling ikke understøttes — RS-2026-0002_Test_A_S.pdf
+PASS · sharePDF bruger ikke mailto og dele ikke kun tekst
+PASS · PDF genereres (arkiveret original) — 433697
+PASS · ingen JS-fejl
