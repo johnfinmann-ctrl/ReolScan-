@@ -1,0 +1,105 @@
+PASS · E1 kundedata bevaret (5 kunder)
+PASS · E2 afsluttet rapport bevaret: status, rapportnr., fotos, målinger, konklusion — {"custs":["Carletti A/S","Bramidan A/S","Reoler A/S","Lukket Kunde","Igangværende Kunde"],"n":5,"cst":"closed","num":"RS-2026-0002","cph":2,"cms":1,"ckon":"Inspektørens konklusion Lukket Kunde","ost":"open","oph":2,"omode":"generel","ochk":{"stolper":"ok","vanger":"fejl"},"oms":1,"tam":0,"arch":3,"mode":"idb","ro":false,"ver":false}
+PASS · E3 igangværende eftersyn bevaret: åben, fotos, målinger, kontrolliste uændret — {"custs":["Carletti A/S","Bramidan A/S","Reoler A/S","Lukket Kunde","Igangværende Kunde"],"n":5,"cst":"closed","num":"RS-2026-0002","cph":2,"cms":1,"ckon":"Inspektørens konklusion Lukket Kunde","ost":"open","oph":2,"omode":"generel","ochk":{"stolper":"ok","vanger":"fejl"},"oms":1,"tam":0,"arch":3,"mode":"idb","ro":false,"ver":false}
+PASS · E4 ingen tab/afvisning, IndexedDB-tilstand, PDF-arkiv bevaret — {"custs":["Carletti A/S","Bramidan A/S","Reoler A/S","Lukket Kunde","Igangværende Kunde"],"n":5,"cst":"closed","num":"RS-2026-0002","cph":2,"cms":1,"ckon":"Inspektørens konklusion Lukket Kunde","ost":"open","oph":2,"omode":"generel","ochk":{"stolper":"ok","vanger":"fejl"},"oms":1,"tam":0,"arch":3,"mode":"idb","ro":false,"ver":false}
+PASS · E5 afsluttet rapports arkiverede PDF kan hentes — {"head":"%PDF-","size":415498}
+PASS · E6 igangværende eftersyn kan fortsættes efter opdatering
+PASS · D1 nyt eftersyn: ingen markeringer, alt "Ikke kontrolleret"
+PASS · D2 markering af ét punkt på A-01 påvirker hverken A-02 eller andre punkter — {"n":1}
+PASS · D3 skaderegistrering på reol godkender ikke kontrolpunkter automatisk
+PASS · D4 tilføjet reol starter uden markeringer
+PASS · D5 ingen automatisk gruppering (0 grupper uden inspektørens handling)
+PASS · D6 afslutning/lukning tilføjer ingen markeringer
+PASS · B1 åbent eftersyn: ulæseligt foto giver tydelig advarsel i PDF
+PASS · B2 åbent eftersyn uden godkendt konklusion: UDKAST + "ikke gennemgået og godkendt af inspektøren"
+PASS · B3 PDF viser kontrol pr. reol med ikke-kontrollerede punkter (ingen implicit OK)
+PASS · C1 PDF: kunde, adresse, rapportnr., inspektør, dato — RS-2026-0003
+PASS · C2 PDF: begge skader med reol, placering, type, beskrivelse, risiko, handling
+PASS · C3 PDF: alle 4 fotos indgår som billeder (17 billedobjekter) + billedtekster
+PASS · C4 PDF: målinger (12 mm, reol A-01)
+PASS · C5 PDF: kontrol pr. reol med OK / afvigelse / ikke relevant / ikke kontrolleret
+PASS · C6 PDF: inspektørens konklusion og samlede vurdering
+PASS · C7 PDF: sidenummer og ≥3 sider (8) — 8
+PASS · A1 ingen mailto-knap/-link i dialog eller på visninger —  | Vis rapporten | Del PDF til e-mail-app (PDF vedhæftes af enheden) | Hent mailudkast (.eml) med PDF vedhæftet | Kun download PDF | Jeg har sendt rapporten
+PASS · A2 dialog tilbyder Download (og .eml-fil), aldrig automatisk afsendelse
+PASS · A3 ingen JS-fejl
+PASS · palette — #102D46 #194355 #F5F7FA #25834F #EFA12C #C93636
+PASS · forside: Start reoleftersyn / Eftersynsrapporter / System
+PASS · forside uden scroll mobil — [354,554,620] vh=844
+PASS · forside uden scroll tablet — [327.640625,527.640625,593.640625] vh=1100
+PASS · forside uden scroll pc — [327.640625,527.640625,593.640625] vh=800
+PASS · 18 kontrolpunkter nummereret 01–18 — 18
+PASS · alle står som Ikke kontrolleret (ingen auto-godkendelse)
+PASS · illustration kun ved reolrelaterede punkter — 13 af 18
+PASS · statuser: Kontrolleret / Afvigelse / Ikke relevant / Ikke kontrolleret — Kontrolleret – OK | Afvigelse – skade ikke registreret endnu | Ikke relevant | Ikke kontrolleret
+PASS · visuel fremdrift
+PASS · skadekort: Anbefalet handling + risikosymbol + tekst + reg.nr — ["Anbefalet handling Høj risiko","Anbefalet handling Middel risiko","Anbefalet handling Lav risiko"]
+PASS · skadekort: farve+tekst (Rød/Gul/Grøn + risiko)
+PASS · arbejdsskærm: illustration vises uden klik, kamera stadig primær — Markeret komponent Vanger (lastbjælker) Vejledende illustration — erstatter ikke inspektørens faglige vurdering.
+PASS · faglig hjælp: komplet reolillustration med 10 komponenter
+PASS · ingen emoji tilbage på hovedvisninger
+PASS · ingen ikon-/billedafhængighed af internet
+PASS · Del PDF deler faktisk PDF-fil via share({files}) — {"t":"application/pdf","n":"RS-2026-0002_Test_A_S.pdf","s":435026,"h":"%PDF-"}
+PASS · ingen "sendt"-bekræftelse ved deling — Delingsmenuen blev gennemført — det er IKKE bekræftet, at rapporten er modtaget
+PASS · fallback: download når fildeling ikke understøttes — RS-2026-0002_Test_A_S.pdf
+PASS · sharePDF bruger ikke mailto og dele ikke kun tekst
+PASS · PDF genereres (arkiveret original) — 433697
+PASS · ingen JS-fejl
+PASS · A frisk start: IndexedDB-tilstand, ingen JS-fejl
+PASS · A demo-data indlæst ved frisk installation
+PASS · A forside vises
+PASS · B migration: antal eftersyn/kunder uændret — [{"len":1555889,"insp":3,"cust":4,"num":"RS-2025-0001"},{"rawLen":1555889,"insp":3,"cust":4,"mig":true,"bk":["foer-migration"],"photos":22,"arch":2,"sealed":2}]
+PASS · B original localStorage uændret og bevaret
+PASS · B verificeret intern kopi "foer-migration" findes
+PASS · B migrationsmetadata gemt
+PASS · B billeder bevaret (22)
+PASS · B efter genindlæsning: data fra IndexedDB (ingen ny migration, æøå bevaret)
+PASS · B afsluttede eftersyn arkiveret automatisk ved opgradering — arkiv=2
+PASS · B ingen JS-fejl
+PASS · 1 afsluttet eftersyn får rapportnummer RS-2026-0002
+PASS · 1 PDF gemt i rapportarkiv ved afslutning (verificeret)
+PASS · 1 arkiv-PDF er gyldig PDF og SHA-256 stemmer — {"sha":"18762baf4ea315586b01acfbb2794820604da31713e2f410446ac50f85a0493a","calc":"18762baf4ea315586b01acfbb2794820604da31713e2f410446ac50f85a0493a","size":480246,"hdr":"%PDF-"}
+PASS · 1 "Download/Send" leverer den GEMTE original (ikke en ny generering)
+PASS · 1 intern kopi "afslutning" oprettet
+PASS · 2 removeSkade/removeReol afvist på afsluttet eftersyn
+PASS · 2 direkte ændring af afsluttet eftersyn afvises og originalen gendannes — {"s0":2,"r0":2,"a":[2,2],"after":[2,2],"same":true}
+PASS · 3 rapportnummer genbruges aldrig (slettet RS-2026-0003 → nyt RS-2026-0004)
+PASS · 3 arkiv-PDF for det "slettede" eftersyn findes stadig
+PASS · 3 forsøg på at overskrive arkiv-PDF afvises — {"exists":true,"sizeSame":true}
+PASS · 4 revision: original uændret + original-PDF uændret
+PASS · 4 revision får nyt unikt nummer RS-2026-0002-R2 og egen PDF i arkivet — {"origSame":true,"origSha":true,"num":"RS-2026-0002-R2","base":"RS-2026-0002","archRev":true,"rel":true}
+PASS · 4 ingen JS-fejl
+PASS · 5 status før backup: "Backup mangler"
+PASS · 5 forsiden viser advarsel når backup mangler
+PASS · 6 backupfil verificeret (kontrolsum + indhold) — {"ok":true,"counts":{"kunder":5,"eftersyn":5,"afsluttede":4,"reoler":19,"skader":14,"billeder":29,"pdf":4,"laaste":4},"hash":true,"err":[]}
+PASS · 6 backup indeholder alle eftersyn, fotos/underskrifter, PDF’er og låste kopier — [{"kunder":5,"eftersyn":5,"afsluttede":4,"reoler":19,"skader":14,"billeder":29,"pdf":4,"laaste":4},{"kunder":5,"eftersyn":5,"afsluttede":4,"reoler":19,"skader":14,"billeder":29,"pdf":4,"laaste":4}]
+PASS · 6 status efter backup: "Seneste verificerede backup"
+PASS · 6 backupfilen er gyldig JSON
+PASS · 6 manipuleret/afkortet/ugyldig backupfil afvises — [false,false,false,"Kontrolsum stemmer ikke — filen er ændret eller beskadiget,Backup mangler kunder/eftersyn","Kontrolsum stemmer ikke — filen er ændret eller beskadiget,1 PDF-rapport(er) i filen er beskadiget"]
+PASS · 6 mislykket verificering → "Backup mislykkedes", ingen succes, ingen ny verificeret dato — {"lvl":"bad","txt":"Backup mislykkedes: Verificering fejlede: Filen er ikke gyldig JSON"}
+PASS · 6 rød fejlbanner vises ved mislykket backup
+PASS · 7 tomt lager + tidligere brugt: INGEN demodata, beskyttet tilstand, tydelig advarsel — {"m":true,"ro":true,"n":0,"ban":" Dine data blev ikke fundet i denne browser (lageret kan være ryddet). Der er IKKE indlæst demodata, og intet overskrives. Gendan fra din backupfil. Gendan fra backupfilStart med tom databaseLuk"}
+PASS · 7 skrivning blokeret i beskyttet tilstand
+PASS · 7 gendannelsesdialog viser indhold, datoer og sammenligning
+PASS · 7 gendannet: eftersyn, fotos, underskrifter, PDF’er og låste kopier identiske med backup — [{"kunder":5,"eftersyn":5,"afsluttede":4,"reoler":19,"skader":14,"billeder":29,"pdf":4,"laaste":4},{"kunder":5,"eftersyn":5,"afsluttede":4,"reoler":19,"skader":14,"billeder":29,"pdf":4,"laaste":4}]
+PASS · 7 gendannede PDF-rapporter er bit-identiske (SHA-256) — [4,4]
+PASS · 7 data består genindlæsning efter gendannelse
+PASS · 7 gendannet låst eftersyn er stadig låst
+PASS · 8 flet: nyere kunde bevaret, manglende eftersyn tilføjet — {"cust":true,"n":5,"int":["foer-gendannelse"]}
+PASS · 8 automatisk sikkerhedskopi "foer-gendannelse" oprettet før gendannelse
+PASS · 9 erstat: databasen erstattes, men det der kun fandtes nu er sikret i sikkerhedskopien; PDF-arkiv bevaret — {"kn":false,"inSnap":true,"arch":4}
+PASS · 9 erstat uden bekræftelsesord annulleres
+PASS · JS-fejl i gendannelsestest
+PASS · 10 fane 2 får besked og låses, når fane 1 har gemt — {"ro":true,"stale":true,"ban":" Data er ændret i et andet vindue/en anden fane. Denne visning er låst for at undgå, at nyere data bliver overskrevet. Genindlæs Gem min version som filLuk"}
+PASS · 10 fane 2 kan ikke skrive (saveDB afviser)
+PASS · 10 fane 1’s data intakt i lageret, intet overskrevet af fane 2 — Carletti A/S,Bramidan A/S,Reoler A/S,Fra fane 1
+PASS · 10 versionskontrol i selve skrivningen blokerer overskrivning (uden besked-kanal) — [true,["Carletti A/S","Bramidan A/S","Reoler A/S","Fra fane 1","Fane1 igen"]]
+PASS · 11 fyldt lager: rød advarsel "DATA ER IKKE GEMT", status "ikke gemt", ændring bevaret i hukommelsen — {"st":"fail","err":"quota"}
+PASS · 11 ingen "gemt"-status ved fejl (System viser ✖ Ikke gemt)
+PASS · 11 når lageret igen virker: alle ændringer (også de mislykkede) gemmes, advarsel fjernes — {"st":"ok","n":["Carletti A/S","Bramidan A/S","Reoler A/S","Ikke gemt","Efter fejl"],"ban":false}
+PASS · 12 stort datasæt (44.0 MB, 265 fotos — langt over localStorage-grænsen på ca. 5 MB) gemmes og verificeres — {"mb":"44.0","st":"ok","ms":1105,"fotos":265}
+PASS · 12 stort datasæt indlæses igen efter genstart
+PASS · 13 browser lukket efter gemt: data findes ved genåbning
+INFO 13b ændring lukket <250 ms efter gemmekald: blev gemt (pagehide-flush)
+PASS · Ulæseligt foto på ÅBENT eftersyn: PDF-generatoren melder fejl-foto (uændret funktion) — {"fail":1,"b":430117}
+PASS · ingen JS-fejl

@@ -37,3 +37,40 @@ Dato: 2026-12-03. Grundlag: RC5.7 Trin A.
 - Ingen ændring af risikoklassificering/grænseværdier/anbefalingstekster ✔ (tekster genbrugt uændret)
 
 Eksempel-PDF: RAPPORT_v1.1_eksempel.pdf. Skærmbilleder: mobil/tablet/PC.
+
+
+# SLUT-QA (2026-12-04)
+Alle tests er automatiske (Playwright/Chromium). Fysiske enheder: se TESTGUIDE_v1.1.md.
+
+## 1. mailto
+Eneste brugertilgængelige mailto-knap fjernet. Test 81/A1: ingen `mailto:`-link eller -knap i Send-dialogen eller på forside, rapporter, åbne eftersyn, nyt eftersyn, System, Mailopsætning og Påmindelser. Funktionen `fhSendMailto` findes kun som hvilende kode uden indgang. Tilbage i Send-dialogen: Vis rapport, Del PDF (fil, når enheden kan), Kun download PDF, mailudkast som .eml-**fil** og "Jeg har sendt rapporten" (kun ved inspektørens egen bekræftelse). .eml er ikke mailto; fjernes på ønske.
+
+## 2. Datasikkerhed fra RC5.6 (uændret kode, alle tests grønne)
+| Funktion | Dækket af | Resultat |
+|---|---|---|
+| IndexedDB (inkl. migration, original localStorage urørt) | test 62 | 11/11 |
+| Automatisk lagring, verificeret, stort datasæt (44 MB/265 fotos), fyldt lager, to faner | test 65 | 10/10 |
+| Rapportlåsning, revisioner, aldrig genbrugte rapportnumre, PDF-arkiv (SHA-256) | test 63 | 13/13 |
+| Beskyttelse mod utilsigtet sletning (slettet eftersyn → arkiv-PDF bevaret; overskrivning af arkiv afvist; låst eftersyn gendannes ved manipulation) | test 63, 64 | grøn |
+| Backup (verificeret fil, kontrolsum, afvisning af manipuleret fil), import/gendannelse (flet/erstat, sikkerhedskopi før gendannelse, bit-identiske PDF'er) | test 64 | 21/21 |
+| Bevarelse af billeder og fotobilag | test 62 (22 fotos), 64, 81/C3, x56/x60 | grøn |
+**Bemærk:** "ZIP-arkiv" findes ikke i RC5.6/v1.1 — det er Trin B. RC5.6 har PDF-arkiv i IndexedDB og en samlet backupfil (JSON).
+
+## 3. De tre testafvigelser
+| Test | Årsag | Produktfejl? |
+|---|---|---|
+| x61 "farver #00305F" | Testen forventede den gamle knapfarve. Ny palette er #102D46. Testen opdateret → 18/18 grønne. | Nej |
+| x56 "Ulæseligt foto" | Testen tilføjer en skade med ødelagt foto til et **afsluttet** (låst) eftersyn; låsen kasserer ændringen, og PDF'en er den arkiverede original. Funktionen virker på åbne eftersyn: test 66 og test 81/B1 grønne. Fejlede også i RC5.6. | Nej |
+| x59 "UDKAST uden godkendt konklusion" | Testen nulstiller konklusionen på et **afsluttet** eftersyn; PDF'en er den arkiverede original (med godkendt konklusion) — derfor ingen UDKAST. Resultatet var ustabilt, fordi låsens gendannelse er asynkron. UDKAST-funktionen virker på åbne eftersyn: test 81/B2 grønt. | Nej |
+
+## 4. PDF-fuldstændighed (test 81/C, 8 sider, 4 fotos)
+Kunde, adresse, rapportnummer, inspektør; begge skader med reol, placering, type, beskrivelse, risiko (RØD/GUL), ramme "ANBEFALET HANDLING"; alle fotos med billedtekster; målinger; kontrol pr. reol (OK/afvigelse/ikke relevant/ikke kontrolleret); inspektørens konklusion og samlede vurdering; sidetal. Åbent eftersyn uden godkendt konklusion giver UDKAST; ulæseligt foto giver advarsel.
+
+## 5. Ingen automatisk godkendelse (test 81/D)
+Nyt eftersyn: ingen markeringer. Markering af ét punkt rører ikke andre reoler/punkter. Skade, ny reol, afslutning og (manglende) gruppering tilføjer aldrig markeringer. Gruppekontrol kræver inspektørens eget valg og bekræftelse (test 70).
+
+## 6. Opdatering bevarer data (test 81/E, 71)
+RC5.6-data → v1.1: kunder, afsluttet rapport (nr., fotos, målinger, konklusion, arkiv-PDF), igangværende eftersyn (fotos, målinger, kontrolliste) uændret og kan fortsættes; ingen tab; RC5.6 kan stadig læse data skrevet af v1.1.
+
+## 7. GitHub
+Ingen ændring af GitHub, URL eller filnavne. Pakken erstatter filerne i samme mappe (index.html, sw.js, dokumentation).

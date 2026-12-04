@@ -19,3 +19,9 @@ Rollback: ReolScan_RC5.6.zip (godkendt) og ReolScan_RC5.7_trinA.zip. Samme Index
 - Mailopsætning/påmindelser: tekster og etiketter ændret, så der ikke gives indtryk af aktiv automatisk afsendelse ("Beregnet – IKKE sendt", "Autosend (ingen virkning endnu)"). Kun tekst — ingen funktion fjernet.
 - Version vist som "ReolScan v1.1 – Industrial Design". Service-worker-cache `reolscan-v11-v1` (opdateres automatisk).
 - Emoji i placeholders og <option> fjernet (kan ikke rumme SVG).
+
+## Slutkvalitetssikring (2026-12-04) — ingen nye funktioner, ingen faglige ændringer
+- Fjernet den eneste brugertilgængelige mailto-knap ("Download PDF og åbn e-mailprogram") i "Send rapport". Funktionen `fhSendMailto` findes som hvilende kode uden indgang i brugerfladen. Tilbage: Del PDF (fil), Download PDF, mailudkast som .eml-fil (en fil, ikke et mailto-link; kan fjernes, hvis det ønskes) og "Jeg har sendt rapporten" (kun ved inspektørens egen bekræftelse).
+- Datasikkerhed (RC5.6) verificeret uændret, se QA_RAPPORT_v1.1.md. "ZIP-arkiv" er ikke en RC5.6-funktion, men Trin B.
+- De tre testafvigelser er gennemgået: ingen reelle produktfejl, se QA_RAPPORT_v1.1.md.
+- Testguide tilføjet (TESTGUIDE_v1.1.md).

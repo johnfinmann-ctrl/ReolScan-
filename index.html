@@ -7104,7 +7104,6 @@ function openSendReport(inspId){
     <div class="fh-sec"><b>2. Send — vælg metode</b>
       <div class="send-opts">
         <button class="btn btn-green btn-lg" id="sd_share" onclick="fhSendShare()" disabled style="display:none">📤 Del PDF til e-mail-app (PDF vedhæftes af enheden)</button>
-        <button class="btn btn-ghost btn-lg" id="sd_mailto" onclick="fhSendMailto()" disabled>✉️ Download PDF og åbn e-mailprogram (du vedhæfter selv)</button>
         <button class="btn btn-ghost btn-lg" id="sd_eml" onclick="fhSendEml()" disabled>📎 Hent mailudkast (.eml) med PDF vedhæftet</button>
         <button class="btn btn-ghost" id="sd_dl" onclick="fhSendDownload()" disabled>⬇ Kun download PDF</button>
       </div>
@@ -7124,11 +7123,11 @@ async function fhPrepareReport(inspId){
     SEND.report=r;
     if(!document.getElementById('sendOv')) return;
     rdy.innerHTML=`✔ Rapport klar: <b>${esc(r.filename)}</b> · ${fhFmtSize(r.blob.size)}${r.pages?' · '+r.pages+' sider':''} · ${r.photos} foto${r.photos===1?'':'s'} i rapporten${r.fail?` · <b style="color:var(--red)">${r.fail} kunne ikke indlæses</b>`:''}${r.blob.size>20*1048576?'<br><b style="color:var(--red)">Filen er over 20 MB — mange mailsystemer afviser den.</b>':''}`;
-    ['sd_view','sd_mailto','sd_eml','sd_dl'].forEach(id=>{ const b=document.getElementById(id); if(b) b.disabled=false; });
+    ['sd_view','sd_eml','sd_dl'].forEach(id=>{ const b=document.getElementById(id); if(b) b.disabled=false; });
     const file=new File([r.blob], r.filename, {type:'application/pdf'});
     const canShare=!!(navigator.canShare && navigator.share && navigator.canShare({files:[file]}));
     const sb=document.getElementById('sd_share'); if(canShare){ sb.style.display=''; sb.disabled=false; }
-    document.getElementById('sd_note').textContent = canShare ? 'Anbefalet her: "Del PDF…" — vælg din e-mail-app, så er PDF\'en vedhæftet.' : 'Denne browser kan ikke dele filer direkte. Brug "Download PDF og åbn e-mailprogram" (vedhæft filen selv) eller mailudkastet (.eml, åbnes i fx Outlook).';
+    document.getElementById('sd_note').textContent = canShare ? 'Anbefalet her: "Del PDF…" — vælg din e-mail-app, så er PDF\'en vedhæftet.' : 'Denne browser kan ikke dele filer direkte. Brug "Kun download PDF" og vedhæft filen selv i din e-mail, eller hent mailudkastet (.eml, åbnes i fx Outlook).';
   }catch(e){ if(rdy) rdy.innerHTML='<b style="color:var(--red)">Rapporten kunne ikke forberedes ('+esc(e.message||e)+').</b> Intet er sendt.'; }
 }
 function fhSendFields(){

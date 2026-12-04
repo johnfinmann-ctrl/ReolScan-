@@ -2,3 +2,6 @@ ReolScan v1.1 – Industrial Design (bygget på RC5.7 Trin A)
 Åbn index.html. Mapper der skal følge med: faglig-hjaelp/, pdfjs/, logo/, sw.js.
 Offline-brug kræver hosting via http/https (fx GitHub Pages). Åbnes index.html direkte som fil, virker alt undtagen offline-cachen.
 Opdater IKKE GitHub før godkendelse.
+
+Rollback: ReolScan_RC5.6.zip (godkendt) og ReolScan_RC5.7_trinA.zip ligger uændret som fallback. Samme IndexedDB-database; RC5.6 kan læse data skrevet af v1.1.
+Opdatering: erstat index.html og sw.js i det eksisterende GitHub Pages-repo (samme filnavne/URL). Cache opdateres automatisk.
