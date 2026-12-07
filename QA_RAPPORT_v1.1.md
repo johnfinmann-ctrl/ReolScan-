@@ -74,3 +74,28 @@ RC5.6-data → v1.1: kunder, afsluttet rapport (nr., fotos, målinger, konklusio
 
 ## 7. GitHub
 Ingen ændring af GitHub, URL eller filnavne. Pakken erstatter filerne i samme mappe (index.html, sw.js, dokumentation).
+
+
+# FASTFRYSNING v1.1 (2026-12-07)
+Ændringer i denne omgang (kun de bestilte): (a) .eml ligger under "Avancerede delingsfunktioner"; (b) manuel bekræftelse registrerer dato, tidspunkt og inspektør med status "Manuelt bekræftet afsendt" (ikke automatisk verificeret levering). Ingen designændringer, ingen nye funktioner, ingen faglige ændringer.
+
+## Rettelse af tidligere QA-udsagn (ærlig note)
+De ældre RC5.5-suiter x55, x56, x59 og x60 pegede ved en fejl på RC5.6-mappen og ikke på v1.1, da jeg tidligere skrev, at de var grønne. De er nu kørt mod v1.1 og sammenlignet med RC5.7 Trin A som reference:
+| Suite | v1.1 | RC5.7 Trin A (reference) | Vurdering |
+|---|---|---|---|
+| x55 (RC5.5 kontrolliste) | 16 ✔ / 2 ✘ | 16 / 2 | Identisk. Testen forventer den gamle generelle kontrolliste på et eftersyn i "kontrol pr. reol". Dokumenteret Trin A-ændring |
+| x56 (foto/mail) | 98 ✔ / 1 ✘ | 72 ✔ / 1 ✘ (stoppede ved mailto-test) | 1 kendt fixture (ulæseligt foto på låst eftersyn). Mailto-tests erstattet af "ingen mailto" |
+| x59 (konklusion) | 26 ✔ / 0 ✘ | — | Grøn |
+| x60 (layout/forside) | 58 ✔ / 9 ✘ | 58 ✔ / 9 ✘ | Identisk. De 9 forventer "0/18"-bar og "kontrolliste (18)" i PDF; v1.1 viser per-reol (0/36) og tabel. Dokumenteret Trin A-ændring, ikke ny afvigelse |
+| x61 (layout) | 18 ✔ / 0 ✘ | — | Grøn (ny palette) |
+Test-selectors med emoji (`text=📧 …`) er opdateret, da emoji nu er SVG-ikoner.
+
+## Nye/øvrige tests (alle grønne)
+test 70 (26), 71 (7), 72 (16), 62 (11), 63 (13), 64 (21), 65 (10), 66 (2), 80 (22), 81 (25), **82 (12, ny)**.
+Test 82: service worker (RC5.6-SW/-cache → v1.1; gamle caches fjernes; kun `reolscan-v11-v1` tilbage; data i IndexedDB bevaret; offline-start fra cache), .eml under Avancerede delingsfunktioner, manuel bekræftelse (status, dato+tid, ISO-tid, inspektør; består genindlæsning; ikke registreret før bekræftelse).
+
+## Service worker / cache
+Netværk-først for appen (altid nyeste version online, cache offline), `skipWaiting` + `clients.claim`, gamle caches slettes ved aktivering. Ingen manuel opdatering nødvendig.
+
+## Ikke testet
+Fysiske iPhone/iPad/Android/Windows, rigtig delingsdialog, kamera, mikrofon, ægte flytilstand på enhed (se TESTGUIDE_v1.1.md).

@@ -25,3 +25,8 @@ Rollback: ReolScan_RC5.6.zip (godkendt) og ReolScan_RC5.7_trinA.zip. Samme Index
 - Datasikkerhed (RC5.6) verificeret uændret, se QA_RAPPORT_v1.1.md. "ZIP-arkiv" er ikke en RC5.6-funktion, men Trin B.
 - De tre testafvigelser er gennemgået: ingen reelle produktfejl, se QA_RAPPORT_v1.1.md.
 - Testguide tilføjet (TESTGUIDE_v1.1.md).
+
+## Fastfrysning (2026-12-07)
+- .eml-mailudkast flyttet under "Avancerede delingsfunktioner" (sekundær mulighed).
+- "Jeg har sendt rapporten" registrerer nu dato, tidspunkt (også ISO-tid) og inspektør; status "Manuelt bekræftet afsendt" med tekst om, at det ikke er automatisk verificeret levering. Ældre poster med status "sendt (bekræftet af inspektør)" vises stadig korrekt.
+- Dokumenter tilføjet: OPDATERING_OG_BACKUP_v1.1.md, BASELINE_v1.1_FASTFROSSET.md.

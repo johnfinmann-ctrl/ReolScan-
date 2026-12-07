@@ -20,9 +20,21 @@ PASS · C4 PDF: målinger (12 mm, reol A-01)
 PASS · C5 PDF: kontrol pr. reol med OK / afvigelse / ikke relevant / ikke kontrolleret
 PASS · C6 PDF: inspektørens konklusion og samlede vurdering
 PASS · C7 PDF: sidenummer og ≥3 sider (8) — 8
-PASS · A1 ingen mailto-knap/-link i dialog eller på visninger —  | Vis rapporten | Del PDF til e-mail-app (PDF vedhæftes af enheden) | Hent mailudkast (.eml) med PDF vedhæftet | Kun download PDF | Jeg har sendt rapporten
+PASS · A1 ingen mailto-knap/-link i dialog eller på visninger —  | Vis rapporten | Del PDF til e-mail-app (PDF vedhæftes af enheden) | Kun download PDF | Hent mailudkast (.eml) med PDF vedhæftet | Jeg har sendt rapporten
 PASS · A2 dialog tilbyder Download (og .eml-fil), aldrig automatisk afsendelse
 PASS · A3 ingen JS-fejl
+PASS · S1 gammel SW/cache findes først (reolscan-rc56-v1)
+PASS · S2 ny cache reolscan-v11-v1 aktiv, gamle caches fjernet (reolscan-v11-v1)
+PASS · S3 eksisterende data bevaret efter SW-/cache-opdatering — {"mode":"idb","has":true,"ver":true}
+PASS · S4 aktiv service worker er den nye
+PASS · S5 offline: appen starter fra cache og data findes — {"home":true,"has":true}
+PASS · E1 .eml ligger skjult under "Avancerede delingsfunktioner" — {"eml":false,"det":true,"open":false,"sum":"Avancerede delingsfunktioner"}
+PASS · E2 .eml tilgængelig, når sektionen åbnes
+PASS · E3 før bekræftelse: ikke "Manuelt bekræftet afsendt" — {"st":"klargjort","badge":"IKKE SENDT"}
+PASS · E4 manuel bekræftelse registrerer status, dato+tid og inspektør — {"st":"Manuelt bekræftet afsendt","at":"07-12-2026 09:10","iso":"2026-12-07T08:10:36.471Z","by":"Test Inspektør","badge":"MANUELT BEKRÆFTET AFSENDT · 07-12-2026 09:10 · TEST INSPEKTØR Bekræftet af inspektøren — ikke automatisk verificeret levering."}
+PASS · E5 badge viser "Manuelt bekræftet afsendt" og at levering ikke er verificeret — MANUELT BEKRÆFTET AFSENDT · 07-12-2026 09:10 · TEST INSPEKTØR Bekræftet af inspektøren — ikke automatisk verificeret levering.
+PASS · E6 bekræftelsen består genindlæsning
+PASS · E7 ingen JS-fejl
 PASS · palette — #102D46 #194355 #F5F7FA #25834F #EFA12C #C93636
 PASS · forside: Start reoleftersyn / Eftersynsrapporter / System
 PASS · forside uden scroll mobil — [354,554,620] vh=844
@@ -58,7 +70,7 @@ PASS · B afsluttede eftersyn arkiveret automatisk ved opgradering — arkiv=2
 PASS · B ingen JS-fejl
 PASS · 1 afsluttet eftersyn får rapportnummer RS-2026-0002
 PASS · 1 PDF gemt i rapportarkiv ved afslutning (verificeret)
-PASS · 1 arkiv-PDF er gyldig PDF og SHA-256 stemmer — {"sha":"18762baf4ea315586b01acfbb2794820604da31713e2f410446ac50f85a0493a","calc":"18762baf4ea315586b01acfbb2794820604da31713e2f410446ac50f85a0493a","size":480246,"hdr":"%PDF-"}
+PASS · 1 arkiv-PDF er gyldig PDF og SHA-256 stemmer — {"sha":"7ef84cb1c82efa1a28b2335f3f009f8d7dd39372db0eefc43564e67ff821de45","calc":"7ef84cb1c82efa1a28b2335f3f009f8d7dd39372db0eefc43564e67ff821de45","size":480246,"hdr":"%PDF-"}
 PASS · 1 "Download/Send" leverer den GEMTE original (ikke en ny generering)
 PASS · 1 intern kopi "afslutning" oprettet
 PASS · 2 removeSkade/removeReol afvist på afsluttet eftersyn
@@ -97,9 +109,234 @@ PASS · 10 versionskontrol i selve skrivningen blokerer overskrivning (uden besk
 PASS · 11 fyldt lager: rød advarsel "DATA ER IKKE GEMT", status "ikke gemt", ændring bevaret i hukommelsen — {"st":"fail","err":"quota"}
 PASS · 11 ingen "gemt"-status ved fejl (System viser ✖ Ikke gemt)
 PASS · 11 når lageret igen virker: alle ændringer (også de mislykkede) gemmes, advarsel fjernes — {"st":"ok","n":["Carletti A/S","Bramidan A/S","Reoler A/S","Ikke gemt","Efter fejl"],"ban":false}
-PASS · 12 stort datasæt (44.0 MB, 265 fotos — langt over localStorage-grænsen på ca. 5 MB) gemmes og verificeres — {"mb":"44.0","st":"ok","ms":1105,"fotos":265}
+PASS · 12 stort datasæt (44.0 MB, 265 fotos — langt over localStorage-grænsen på ca. 5 MB) gemmes og verificeres — {"mb":"44.0","st":"ok","ms":934,"fotos":265}
 PASS · 12 stort datasæt indlæses igen efter genstart
 PASS · 13 browser lukket efter gemt: data findes ved genåbning
 INFO 13b ændring lukket <250 ms efter gemmekald: blev gemt (pagehide-flush)
 PASS · Ulæseligt foto på ÅBENT eftersyn: PDF-generatoren melder fejl-foto (uændret funktion) — {"fail":1,"b":430117}
 PASS · ingen JS-fejl
+--- x55/x56/x59/x60 (mod v1.1) ---
+PASS · PC 18 kontrolpunkter; de 14 første uændret og i samme rækkefølge — 18
+PASS · PC nyt eftersyn: alle 18 står som "Ikke kontrolleret" (ingen auto-OK)
+PASS · PC panel viser 18 rækker, alle "Ikke kontrolleret"
+PASS · PC hver række viser teksten "Ikke kontrolleret"
+FAIL · PC alle 18 kan sættes til OK/Afvigelse/Ikke relevant og tilbage til Ikke kontrolleret — 18 punkter
+PASS · PC ⓘ ved alle 18; 14 har fuld hjælp, 4 siger tydeligt "Ikke beskrevet i brochuren" — 14 fuld, ikke beskrevet: belysning/gangarealer/gulv/orden
+PASS · PC alle sidehenvisninger 1–12
+PASS · PC knapper ≥ 32 px (ⓘ) / ≥44 px (statusknapper)
+PASS · PC ingen vandret overflow på kontrolliste
+PASS · PC ⓘ → brochuren åbner som overlay direkte på relevant side (s. 3) — 3 / 12 · åbnet på 1207 ms
+PASS · PC øverst: "← Tilbage til eftersyn", tydelig og ≥44 px høj — ← Tilbage til eftersyn 787×48
+PASS · PC tilbageknappen er stadig synlig efter scroll til s. 9
+PASS · PC Tilbage lukker viseren; hjælpearket ligger stadig under (samme sted)
+PASS · PC tilbage på præcis samme sted: fane, åbent panel, scroll, kunde/eftersyn — {"b":0,"a":0}
+FAIL · PC ingen genindlæsning/render (samme DOM-element), ingen ny fane, URL uændret, gemt markering bevaret
+PASS · PC lukker med X — bliver i eftersynet, ikke forsiden — {"gone":true,"view":"wizard","tab":"skader","y":0,"reload":1,"home":false}
+PASS · PC lukker med Esc — bliver i eftersynet, ikke forsiden — {"gone":true,"view":"wizard","tab":"skader","y":0,"reload":1,"home":false}
+PASS · PC lukker med browserens tilbage-knap (Android) — bliver i eftersynet, ikke forsiden — {"gone":true,"view":"wizard","tab":"skader","y":0,"reload":1,"home":false}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.click: Target crashed 
+Call log:
+[2m  - waiting for locator('#fhBack')[22m
+
+    at /tmp/t/v11_x55.js:87:13 {
+  log: [ "  - waiting for locator('#fhBack')" ],
+  name: 'Error'
+}
+
+Node.js v22.23.4
+PASS · PC foto-trin: kamera-knap (capture) OG separat "vælg fra enhed" (uden capture) — [{"cap":"environment","mult":true},{"cap":null,"mult":true}]
+PASS · PC vælg 2 eksisterende fotos fra enheden → 2 fotos
+PASS · PC tilføj flere fotos til samme skade (3 i alt); store originaler (~1,3 MB) komprimeres ved optagelse — [116,114,116] kB
+PASS · PC foto kan ses forstørret (lightbox), "Foto 2 af 3"
+PASS · PC "Forstør" gør billedet større — 891 → 2816
+PASS · PC billedtekst skrives og gemmes på det rigtige foto
+PASS · PC foto udskiftes (billedtekst bevares)
+PASS · PC Slet kræver bekræftelse (advarsel vises, intet slettet endnu)
+PASS · PC Annullér bevarer fotoet
+PASS · PC bekræftet sletning fjerner kun det ene foto (billedtekst følger fotoet)
+PASS · PC fotos og billedtekster uændrede efter åbning/lukning af faglig hjælp (ingen genindlæsning)
+PASS · PC fotos knyttes automatisk til kunde, eftersyn, reol og skade — {"reol":"A-01","loc":"Hal A, gang 1","n":2,"caps":["",""],"cust":"Foto Test A/S","gid":"grp-tojkiz"}
+PASS · PC skadekort viser fotos med "＋ foto"-knapper (kamera + enhed)
+PASS · PC tilføj foto til gemt skade (3 fotos)
+PASS · PC billedtekst og fotos overlever genindlæsning (gemt i enheden)
+PASS · PC "Fjern skade" advarer om at fotos slettes
+PASS · PC Annullér beholder skaden
+PASS · PC annullér arbejdsskærm med ikke-gemt foto advarer og kasserer først ved bekræftelse
+PASS · PC afsluttet eftersyn: fotos kan ses men ikke slettes/udskiftes
+PASS · TABLET foto-trin: kamera-knap (capture) OG separat "vælg fra enhed" (uden capture) — [{"cap":"environment","mult":true},{"cap":null,"mult":true}]
+PASS · TABLET vælg 2 eksisterende fotos fra enheden → 2 fotos
+PASS · TABLET tilføj flere fotos til samme skade (3 i alt); store originaler (~1,3 MB) komprimeres ved optagelse — [114,116,116] kB
+PASS · TABLET foto kan ses forstørret (lightbox), "Foto 2 af 3"
+PASS · TABLET "Forstør" gør billedet større — 820 → 1804
+PASS · TABLET billedtekst skrives og gemmes på det rigtige foto
+PASS · TABLET foto udskiftes (billedtekst bevares)
+PASS · TABLET Slet kræver bekræftelse (advarsel vises, intet slettet endnu)
+PASS · TABLET Annullér bevarer fotoet
+PASS · TABLET bekræftet sletning fjerner kun det ene foto (billedtekst følger fotoet)
+PASS · TABLET fotos og billedtekster uændrede efter åbning/lukning af faglig hjælp (ingen genindlæsning)
+PASS · TABLET fotos knyttes automatisk til kunde, eftersyn, reol og skade — {"reol":"A-01","loc":"Hal A, gang 1","n":2,"caps":["",""],"cust":"Foto Test A/S","gid":"grp-bboha1"}
+PASS · TABLET skadekort viser fotos med "＋ foto"-knapper (kamera + enhed)
+PASS · TABLET tilføj foto til gemt skade (3 fotos)
+PASS · TABLET billedtekst og fotos overlever genindlæsning (gemt i enheden)
+PASS · TABLET "Fjern skade" advarer om at fotos slettes
+PASS · TABLET Annullér beholder skaden
+PASS · TABLET annullér arbejdsskærm med ikke-gemt foto advarer og kasserer først ved bekræftelse
+PASS · TABLET afsluttet eftersyn: fotos kan ses men ikke slettes/udskiftes
+PASS · MOBIL foto-trin: kamera-knap (capture) OG separat "vælg fra enhed" (uden capture) — [{"cap":"environment","mult":true},{"cap":null,"mult":true}]
+PASS · MOBIL vælg 2 eksisterende fotos fra enheden → 2 fotos
+PASS · MOBIL tilføj flere fotos til samme skade (3 i alt); store originaler (~1,3 MB) komprimeres ved optagelse — [114,116,116] kB
+PASS · MOBIL foto kan ses forstørret (lightbox), "Foto 2 af 3"
+PASS · MOBIL "Forstør" gør billedet større — 390 → 858
+PASS · MOBIL billedtekst skrives og gemmes på det rigtige foto
+PASS · MOBIL foto udskiftes (billedtekst bevares)
+PASS · MOBIL Slet kræver bekræftelse (advarsel vises, intet slettet endnu)
+PASS · MOBIL Annullér bevarer fotoet
+PASS · MOBIL bekræftet sletning fjerner kun det ene foto (billedtekst følger fotoet)
+PASS · MOBIL fotos og billedtekster uændrede efter åbning/lukning af faglig hjælp (ingen genindlæsning)
+PASS · MOBIL fotos knyttes automatisk til kunde, eftersyn, reol og skade — {"reol":"A-01","loc":"Hal A, gang 1","n":2,"caps":["",""],"cust":"Foto Test A/S","gid":"grp-icx2gr"}
+PASS · MOBIL skadekort viser fotos med "＋ foto"-knapper (kamera + enhed)
+PASS · MOBIL tilføj foto til gemt skade (3 fotos)
+PASS · MOBIL billedtekst og fotos overlever genindlæsning (gemt i enheden)
+PASS · MOBIL "Fjern skade" advarer om at fotos slettes
+PASS · MOBIL Annullér beholder skaden
+PASS · MOBIL annullér arbejdsskærm med ikke-gemt foto advarer og kasserer først ved bekræftelse
+PASS · MOBIL afsluttet eftersyn: fotos kan ses men ikke slettes/udskiftes
+PASS · PDF: ALLE 10 fotos indgår (9 + 1; ingen grænse på 6; placeholder tæller ikke) — 34 billedobjekter
+PASS · PDF-størrelse rimelig: 10 fotos (á ~1,3 MB originalt) → 0.29 MB — 0.29 MB, 167 ms
+PASS · PDF-billeder bevarer dokumentationskvalitet (≥ ~1000 px på langsiden) — 624x132, 120x120, 120x120
+PASS · PDF: reolnummer + placering ved fotos
+PASS · PDF: skadebeskrivelse, risiko, handling og dato ved fotos
+PASS · PDF: billedtekster med
+PASS · PDF: "Foto 9 af 9" findes; skade uden foto har ingen fotoblok
+FAIL · Ulæseligt foto: tydelig advarsel i PDF ("FOTO KUNNE IKKE INDLÆSES") og i appen
+PASS · PC Send-dialog nægtes før eftersynet er afsluttet og vurderet af inspektøren
+PASS · PC efter afslutning er mailstatus "klargjort" — IKKE "sendt" (selv med autosend slået til) — klargjort
+PASS · PC afslutningsskærm har tydelig knap "Send rapport til kunde" og status "Ikke sendt"
+PASS · PC modtager hentes fra kundekortet og kan redigeres
+PASS · PC rapporten forberedes med fotos; størrelse og antal vises —  Rapport klar: RS-2026-0002_Send_Test_A_S.pdf · 129 kB · 2 fotos i rapporten
+PASS · PC standardtekst: professionelt emne + kort tekst uden falsk "vedhæftet"-påstand
+PASS · PC "Vis rapporten" viser den færdige PDF til gennemsyn (sider tegnet)
+PASS · PC tilbage fra gennemsyn → afsendelsesdialogen står uændret
+PASS · PC ugyldig modtager blokerer afsendelse (intet åbnet)
+PASS · PC: "Del PDF"-knap skjules (browser kan ikke dele filer) — og siden forklarer alternativerne
+PASS · PC: ingen mailto-knap i afsendelsesdialogen (fjernet i slut-QA)
+PASS · PC: .eml-udkast er gyldigt: modtager, emne, X-Unsent, ÉN PDF-vedhæftning — ny.modtager@firma.dk | Reoleftersyn RS-2026-0002 — Send Test A/S | 1 | 1 | RS-2026-0002_Send_Test_A_S.pdf
+PASS · PC: PDF i .eml er byte-identisk med den downloadede rapport — f058a0ff19d13aa036d0e0959db4feac
+PASS · PC ingen mailstatus er "sendt" før inspektøren bekræfter
+PASS · PC først når inspektøren bekræfter, registreres "sendt (bekræftet af inspektør)" med tidspunkt — eml → download → bekræftet af inspektør John Finmann
+PASS · PC rapportlisten viser "Send rapport til kunde" og bekræftet status
+PASS · MOBIL Send-dialog nægtes før eftersynet er afsluttet og vurderet af inspektøren
+PASS · MOBIL efter afslutning er mailstatus "klargjort" — IKKE "sendt" (selv med autosend slået til) — klargjort
+PASS · MOBIL afslutningsskærm har tydelig knap "Send rapport til kunde" og status "Ikke sendt"
+PASS · MOBIL modtager hentes fra kundekortet og kan redigeres
+PASS · MOBIL rapporten forberedes med fotos; størrelse og antal vises —  Rapport klar: RS-2026-0002_Send_Test_A_S.pdf · 129 kB · 2 fotos i rapporten
+PASS · MOBIL standardtekst: professionelt emne + kort tekst uden falsk "vedhæftet"-påstand
+PASS · MOBIL "Vis rapporten" viser den færdige PDF til gennemsyn (sider tegnet)
+PASS · MOBIL tilbage fra gennemsyn → afsendelsesdialogen står uændret
+PASS · MOBIL ugyldig modtager blokerer afsendelse (intet åbnet)
+PASS · MOBIL: "Del PDF til e-mail-app" vises når enheden kan dele filer
+PASS · MOBIL: afbrudt deling (Annullér i delingsmenuen) ændrer INGEN status
+PASS · MOBIL: delingsmenuen modtager selve PDF-filen (%PDF, application/pdf, navn, størrelse) + emne og tekst — RS-2026-0002_Send_Test_A_S.pdf 131827 B
+PASS · MOBIL: efter deling er status "delt via enhedens delingsmenu" — IKKE "sendt" — delt via enhedens delingsmenu
+PASS · MOBIL ingen mailstatus er "sendt" før inspektøren bekræfter
+PASS · MOBIL først når inspektøren bekræfter, registreres "sendt (bekræftet af inspektør)" med tidspunkt — share → bekræftet af inspektør John Finmann
+PASS · MOBIL rapportlisten viser "Send rapport til kunde" og bekræftet status
+PASS · Appen henter intet fra eksterne mailtjenester (ingen ny betalt tjeneste/database)
+PASS · Ingen JavaScript-fejl
+PASS · PC ingen vurdering er forvalgt, og konklusionen vises som UDKAST
+PASS · PC udkastet bygger på registreringer og indeholder ikke "godkendt"/"sikker"/"AI" — Eftersynet omfatter 1 reoler og 1 registrerede observationer: 1 røde, 0 gule og 0 grønne (klassificeret af inspektøren).
+PASS · PC "Afslut" er låst uden vurdering og godkendt konklusion
+PASS · PC hjælpetekst opdateres: beder om godkendelse af konklusion
+PASS · PC stadig låst: vurdering valgt men konklusion ikke godkendt
+PASS · PC finishInspection afviser uden godkendt konklusion (status uændret)
+PASS · PC redigering gemmes uden genindlæsning (felt bevarer fokus/indhold)
+PASS · PC inspektøren godkender → status "godkendt af inspektøren", Afslut låses op
+PASS · PC ændring efter godkendelse fjerner godkendelsen igen
+PASS · Eftersyn afsluttes først efter godkendelse
+PASS · PDF: overskrift "Eftersynets konklusion" — "AI Ledelsesresumé" findes ikke
+PASS · PDF: ingen "AI"-mærkning tilbage i rapporten
+PASS · PDF: inspektørens egen tekst og "gennemgået og godkendt af inspektøren"
+PASS · PDF: "Inspektørens samlede vurdering: GODKENDT MED BEMÆRKNINGER" bevaret; ingen automatisk "vurderes godkendt"
+PASS · PDF: ingen ældre auto-formuleringer ("er sikker", "Godkendt — ingen udestående")
+PASS · PDF uden godkendt konklusion: tydelig "UDKAST … ikke gennemgået og godkendt af inspektøren" + "ikke en faglig vurdering"
+PASS · MOBIL ingen vurdering er forvalgt, og konklusionen vises som UDKAST
+PASS · MOBIL udkastet bygger på registreringer og indeholder ikke "godkendt"/"sikker"/"AI" — Eftersynet omfatter 1 reoler og 1 registrerede observationer: 1 røde, 0 gule og 0 grønne (klassificeret af inspektøren).
+PASS · MOBIL "Afslut" er låst uden vurdering og godkendt konklusion
+PASS · MOBIL hjælpetekst opdateres: beder om godkendelse af konklusion
+PASS · MOBIL stadig låst: vurdering valgt men konklusion ikke godkendt
+PASS · MOBIL finishInspection afviser uden godkendt konklusion (status uændret)
+PASS · MOBIL redigering gemmes uden genindlæsning (felt bevarer fokus/indhold)
+PASS · MOBIL inspektøren godkender → status "godkendt af inspektøren", Afslut låses op
+PASS · MOBIL ændring efter godkendelse fjerner godkendelsen igen
+PASS · Ingen JavaScript-fejl
+PASS · PC forside uden igangværende: kun "Nyt eftersyn" som hovedknap — ingen "Fortsæt"-knap
+PASS · PC forside: ingen "← Forside"-knap på forsiden selv
+PASS · PC forsidens rækkefølge: logo-link, Nyt eftersyn, Tidligere/rapporter, Faglig hjælp, System, Besøg Reoler A/S — homeLogoLink,homeNew,homeReports,homeHelp,homeSystem,homeSiteLink
+PASS · PC forside: ingen duplikerede funktioner (hver handling findes én gang)
+PASS · PC logo og "Besøg Reoler A/S" → https://reoler-as.dk/ i NY fane med noopener (og ekstern-markering)
+PASS · PC forsiden vandret uden overløb og trykflader ≥ 44 px
+PASS · PC klik på logo åbner hjemmesiden i ny fane; ReolScan-fanen er uændret
+FAIL · PC eftersynsbar viser kunde, lager/hal, reol, kontrolpunkt og status — Helt Nyt Lager A/S I gang · 0/36 kontrolleret · 0 skader LAGER/HAL Hal A REOL A-01 NÆSTE KONTROLPUNKT Stolper & søjler Næste reol ›
+PASS · PC "Næste reol ›" skifter reol og hal i baren
+FAIL · PC ved markering OK opdateres baren live (1/18, kontrolpunkt) uden genindlæsning — Helt Nyt Lager A/S I gang · 1/36 kontrolleret · 0 skader LAGER/HAL Hal B REOL A-02 KONTROLPUNKT Stolper & søjler Næste reol ›
+PASS · PC eftersynsbaren er "sticky" — står synlig ved scroll
+PASS · PC OK / Afvigelse / Ikke relevant: store trykflader (≥ 44 px) — 46,46,46,46
+PASS · PC "Registrér skade" fra afvigelse: reol (A-02) er allerede valgt, kontrolpunkt vist i baren
+PASS · PC foto-trin: to tydelige store knapper "Tag foto" (kamera) og "Vælg fra enhed" — {"n":2,"cap":"environment","lib":null,"h":[130,130]}
+PASS · PC miniaturer vises efter optagelse; tryk åbner stort foto med "← Tilbage"
+PASS · PC skade gemt med fotos knyttet til reol A-02
+PASS · PC work/wizard uden vandret overløb
+PASS · PC eftersyn afsluttet (vurdering + godkendt konklusion + rapportnummer)
+FAIL · PC PDF: logo, konklusion, godkendelse, kontrolliste (18), skade, fotobilag og tilbage-henvisning — 212 kB
+PASS · PC PDF: ingen "undefined"/"NaN" og ingen "AI"-tekst
+PASS · PC "Send rapport til kunde" åbner dialog med modtager fra kundekortet; status ikke "sendt"
+PASS · PC backup/import findes stadig i System
+PASS · TABLET forside uden igangværende: kun "Nyt eftersyn" som hovedknap — ingen "Fortsæt"-knap
+PASS · TABLET forside: ingen "← Forside"-knap på forsiden selv
+PASS · TABLET forsidens rækkefølge: logo-link, Nyt eftersyn, Tidligere/rapporter, Faglig hjælp, System, Besøg Reoler A/S — homeLogoLink,homeNew,homeReports,homeHelp,homeSystem,homeSiteLink
+PASS · TABLET forside: ingen duplikerede funktioner (hver handling findes én gang)
+PASS · TABLET logo og "Besøg Reoler A/S" → https://reoler-as.dk/ i NY fane med noopener (og ekstern-markering)
+PASS · TABLET forsiden vandret uden overløb og trykflader ≥ 44 px
+PASS · TABLET klik på logo åbner hjemmesiden i ny fane; ReolScan-fanen er uændret
+FAIL · TABLET eftersynsbar viser kunde, lager/hal, reol, kontrolpunkt og status — Helt Nyt Lager A/S I gang · 0/36 kontrolleret · 0 skader LAGER/HAL Hal A REOL A-01 NÆSTE KONTROLPUNKT Stolper & søjler Næste reol ›
+PASS · TABLET "Næste reol ›" skifter reol og hal i baren
+FAIL · TABLET ved markering OK opdateres baren live (1/18, kontrolpunkt) uden genindlæsning — Helt Nyt Lager A/S I gang · 1/36 kontrolleret · 0 skader LAGER/HAL Hal B REOL A-02 KONTROLPUNKT Stolper & søjler Næste reol ›
+PASS · TABLET eftersynsbaren er "sticky" — står synlig ved scroll
+PASS · TABLET OK / Afvigelse / Ikke relevant: store trykflader (≥ 44 px) — 46,46,46,46
+PASS · TABLET "Registrér skade" fra afvigelse: reol (A-02) er allerede valgt, kontrolpunkt vist i baren
+PASS · TABLET foto-trin: to tydelige store knapper "Tag foto" (kamera) og "Vælg fra enhed" — {"n":2,"cap":"environment","lib":null,"h":[130,130]}
+PASS · TABLET miniaturer vises efter optagelse; tryk åbner stort foto med "← Tilbage"
+PASS · TABLET skade gemt med fotos knyttet til reol A-02
+PASS · TABLET work/wizard uden vandret overløb
+PASS · TABLET eftersyn afsluttet (vurdering + godkendt konklusion + rapportnummer)
+FAIL · TABLET PDF: logo, konklusion, godkendelse, kontrolliste (18), skade, fotobilag og tilbage-henvisning — 212 kB
+PASS · TABLET PDF: ingen "undefined"/"NaN" og ingen "AI"-tekst
+PASS · TABLET "Send rapport til kunde" åbner dialog med modtager fra kundekortet; status ikke "sendt"
+PASS · TABLET backup/import findes stadig i System
+PASS · MOBIL forside uden igangværende: kun "Nyt eftersyn" som hovedknap — ingen "Fortsæt"-knap
+PASS · MOBIL forside: ingen "← Forside"-knap på forsiden selv
+PASS · MOBIL forsidens rækkefølge: logo-link, Nyt eftersyn, Tidligere/rapporter, Faglig hjælp, System, Besøg Reoler A/S — homeLogoLink,homeNew,homeReports,homeHelp,homeSystem,homeSiteLink
+PASS · MOBIL forside: ingen duplikerede funktioner (hver handling findes én gang)
+PASS · MOBIL logo og "Besøg Reoler A/S" → https://reoler-as.dk/ i NY fane med noopener (og ekstern-markering)
+PASS · MOBIL forsiden vandret uden overløb og trykflader ≥ 44 px
+PASS · MOBIL klik på logo åbner hjemmesiden i ny fane; ReolScan-fanen er uændret
+FAIL · MOBIL eftersynsbar viser kunde, lager/hal, reol, kontrolpunkt og status — Helt Nyt Lager A/S I gang · 0/36 kontrolleret · 0 skader LAGER/HAL Hal A REOL A-01 NÆSTE KONTROLPUNKT Stolper & søjler Næste reol ›
+PASS · MOBIL "Næste reol ›" skifter reol og hal i baren
+FAIL · MOBIL ved markering OK opdateres baren live (1/18, kontrolpunkt) uden genindlæsning — Helt Nyt Lager A/S I gang · 1/36 kontrolleret · 0 skader LAGER/HAL Hal B REOL A-02 KONTROLPUNKT Stolper & søjler Næste reol ›
+PASS · MOBIL eftersynsbaren er "sticky" — står synlig ved scroll
+PASS · MOBIL OK / Afvigelse / Ikke relevant: store trykflader (≥ 44 px) — 46,46,46,46
+PASS · MOBIL "Registrér skade" fra afvigelse: reol (A-02) er allerede valgt, kontrolpunkt vist i baren
+PASS · MOBIL foto-trin: to tydelige store knapper "Tag foto" (kamera) og "Vælg fra enhed" — {"n":2,"cap":"environment","lib":null,"h":[149,149]}
+PASS · MOBIL miniaturer vises efter optagelse; tryk åbner stort foto med "← Tilbage"
+PASS · MOBIL skade gemt med fotos knyttet til reol A-02
+PASS · MOBIL work/wizard uden vandret overløb
+PASS · MOBIL eftersyn afsluttet (vurdering + godkendt konklusion + rapportnummer)
+FAIL · MOBIL PDF: logo, konklusion, godkendelse, kontrolliste (18), skade, fotobilag og tilbage-henvisning — 212 kB
+PASS · MOBIL PDF: ingen "undefined"/"NaN" og ingen "AI"-tekst
+PASS · MOBIL "Send rapport til kunde" åbner dialog med modtager fra kundekortet; status ikke "sendt"
+PASS · MOBIL backup/import findes stadig i System
+PASS · Ingen JavaScript-fejl

@@ -913,6 +913,7 @@ body.fh-open{overflow:visible}
 .dmg-reco .rb{padding:9px 12px;font-size:14px;line-height:1.4;color:var(--ink)}
 .dmg-reco .rb small{display:block;color:var(--grey-mid);font-size:12px;margin-top:4px}
 .home-primary,.home-tile,.home-secondary{box-shadow:0 4px 14px rgba(16,45,70,.18)}
+details.fh-adv{margin-top:6px}details.fh-adv summary{cursor:pointer;font-size:13px;color:var(--grey-mid);padding:8px 2px;min-height:40px}details.fh-adv .btn{width:100%;margin-top:6px}
 </style>
 </head>
 <body>
@@ -5274,7 +5275,7 @@ function renderAdminMail(){
       <div class="mail-card">
         <div class="mhead">
           <div><h4>${esc(m.subject)}</h4><div class="mmeta">Til: <span class="mono">${esc(m.to)}</span>${m.cc?' · CC: '+esc(m.cc):''} · ${fmtDate(m.date)}</div></div>
-          <span class="pill ${/^sendt/.test(m.status)?'green':m.status==='klargjort'?'grey':'yellow'}">${esc(m.status)}</span>
+          <span class="pill ${/^(sendt|Manuelt bekræftet afsendt)/.test(m.status)?'green':m.status==='klargjort'?'grey':'yellow'}">${esc(m.status)}</span>
         </div>
       </div>`).join('') : '<p style="font-size:13px;color:var(--grey-mid)">Ingen mails endnu.</p>'}
   </div>
@@ -7069,7 +7070,7 @@ function fhDefaultBody(insp, c){
 function fhMailEntry(inspId){ return (DB.mailLog||[]).find(m=>m.inspectionId===inspId); }
 function fhMailBadge(inspId){
   const m=fhMailEntry(inspId); const st=m?m.status:'';
-  if(/^sendt/.test(st)) return `<span class="pill green">✔ Sendt — bekræftet af inspektør${m.confirmedAt?' '+esc(m.confirmedAt):''}</span>`;
+  if(/^(sendt|Manuelt bekræftet afsendt)/.test(st)) return `<span class="pill green">✔ Manuelt bekræftet afsendt${m.confirmedAt?' · '+esc(m.confirmedAt):''}${m.confirmedBy?' · '+esc(m.confirmedBy):''}</span><small class="fh-disc" style="display:block">Bekræftet af inspektøren — ikke automatisk verificeret levering.</small>`;
   if(st && st!=='klargjort') return `<span class="pill yellow">${esc(st)} — IKKE bekræftet sendt</span>`;
   return `<span class="pill grey">Ikke sendt</span>`;
 }
@@ -7104,8 +7105,11 @@ function openSendReport(inspId){
     <div class="fh-sec"><b>2. Send — vælg metode</b>
       <div class="send-opts">
         <button class="btn btn-green btn-lg" id="sd_share" onclick="fhSendShare()" disabled style="display:none">📤 Del PDF til e-mail-app (PDF vedhæftes af enheden)</button>
-        <button class="btn btn-ghost btn-lg" id="sd_eml" onclick="fhSendEml()" disabled>📎 Hent mailudkast (.eml) med PDF vedhæftet</button>
         <button class="btn btn-ghost" id="sd_dl" onclick="fhSendDownload()" disabled>⬇ Kun download PDF</button>
+        <details class="fh-adv"><summary>Avancerede delingsfunktioner</summary>
+          <button class="btn btn-ghost btn-lg" id="sd_eml" onclick="fhSendEml()" disabled>📎 Hent mailudkast (.eml) med PDF vedhæftet</button>
+          <p class="fh-disc">Mailudkastet er en fil, du selv åbner i dit e-mailprogram. Det er ikke afsendt.</p>
+        </details>
       </div>
       <p class="fh-disc" id="sd_note"></p></div>
     <div class="fh-sec"><b>3. Bekræft</b><p class="fh-disc" style="margin:2px 0 8px">Tryk først, når du selv har sendt e-mailen med rapporten.</p>
@@ -7183,8 +7187,9 @@ function fhConfirmSent(){
   const f=fhSendFields(); if(!f) return;
   fhConfirm('Bekræfter du, at du selv har sendt rapporten til '+f.to+'?','Ja, jeg har sendt den',()=>{
     const d=new Date(); const ts=fmtDate(todayISO())+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
-    fhMailLog(SEND.insp,'sendt (bekræftet af inspektør)','bekræftet af inspektør',{to:f.to,cc:f.cc,subject:f.subject,body:f.body,confirmedAt:ts});
-    fhSetStatus(); toast('Registreret som sendt (bekræftet af dig)');
+    const who=getInspectorName();
+    fhMailLog(SEND.insp,'Manuelt bekræftet afsendt','bekræftet af inspektør '+who,{to:f.to,cc:f.cc,subject:f.subject,body:f.body,confirmedAt:ts,confirmedISO:d.toISOString(),confirmedBy:who});
+    fhSetStatus(); toast('Registreret som manuelt bekræftet afsendt af '+who+' — ikke automatisk verificeret levering');
     if(state.view==='wizard'||state.view==='reports') phScrollKeep(()=>render());
   });
 }
